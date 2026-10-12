@@ -62,8 +62,6 @@
     "embla-carousel-react": "^8.3.0",
     "eslint": "^8.57.0",
     "eslint-config-next": "^13.5.11",
-    "firebase": "^12.8.0",
-    "firebase-admin": "^13.6.0",
     "html-react-parser": "^5.2.12",
     "html2pdf.js": "^0.14.0",
     "input-otp": "^1.2.4",
