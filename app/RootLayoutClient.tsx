@@ -149,6 +149,16 @@ export default function RootLayoutClient({
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: theme.colors.background.DEFAULT }}>
+      {/* Google AdSense — re-enabled 2026-09-13 with fresh blog ad units. */}
+      {shouldLoadAds && adsUnlocked && (
+        <Script
+          async
+          strategy="afterInteractive"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1119289641389825"
+          crossOrigin="anonymous"
+        />
+      )}
+
       {/* Top header with the mobile menu — shown on every page */}
       <Header />
 
