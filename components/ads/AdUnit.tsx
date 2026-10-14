@@ -67,6 +67,9 @@ export default function AdUnit({
     }
   }, [slot]);
 
+  // AdSense disabled — restore the block below to re-enable.
+  return null;
+  /*
   return (
     <ins
       ref={adRef}
@@ -88,4 +91,6 @@ export default function AdUnit({
       {...(format === 'auto' ? { 'data-full-width-responsive': 'true' } : {})}
     />
   );
+
+  */
 }
