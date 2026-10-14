@@ -113,15 +113,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta name="google-adsense-account" content="ca-pub-1119289641389825" />
         <meta name="monetag" content="4b1183cf39f1445fa33423f15417cc21" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://qyuzuooxenyjqnjplrya.supabase.co" />
-
-        {/* Google AdSense script now loads conditionally from
-            RootLayoutClient.tsx, excluding auth/onboarding/talent pages —
-            see comment there for why. */}
 
         {/* Google Analytics */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-315B0S5RGE"></script>
