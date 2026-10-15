@@ -4,8 +4,15 @@ import type { NextRequest } from 'next/server';
 import { safeLimit, getClientIp, RATE_LIMIT_ENFORCE } from '@/lib/rate-limit';
 import { claimsToBeCrawler, getCachedCrawlerRanges } from '@/lib/crawler-allowlist';
 import { decideRateLimitAction } from '@/lib/rate-limit-decision';
+import { bumpLocalHits } from '@/lib/local-hit-counter';
 
 const BLOCKED_COUNTRIES = new Set(['SG']);
+
+// Redis is only consulted once an IP has made more than LOCAL_TRIGGER requests
+// to this instance within LOCAL_WINDOW_MS. Everyone below that (i.e. nearly all
+// real visitors) is allowed through with zero network calls. Tunable via env.
+const LOCAL_TRIGGER = Number(process.env.RATE_LIMIT_LOCAL_TRIGGER ?? 20);
+const LOCAL_WINDOW_MS = Number(process.env.RATE_LIMIT_LOCAL_WINDOW_MS ?? 60_000);
 
 // Matches a valid job/country slug segment: lowercase letters, numbers, and
 // hyphens only. Real slugs on this site never contain "://", "www.", "tel:",
@@ -53,20 +60,31 @@ export async function middleware(request: NextRequest) {
   // reaches here at all. This is a second layer for whatever gets through —
   // scrapers hammering individual job/company pages faster than a human
   // could, from an IP Cloudflare didn't flag.
+  // Tripwire: count this IP in memory first. Below the trigger, no Redis read
+  // (limiter OR crawler list) happens at all — the request is allowed
+  // immediately, unless the visitor is from a blocked country.
+  const now = Date.now();
+  const bucket = pathname.startsWith('/company') ? 'company' : 'jobs';
+  const localHits = ip === 'unknown' ? 0 : bumpLocalHits(`${ip}:${bucket}`, now, LOCAL_WINDOW_MS);
+  const blockedCountry = BLOCKED_COUNTRIES.has(country) && pathname.startsWith('/jobs');
+
+  if (!blockedCountry && localHits <= LOCAL_TRIGGER) {
+    return NextResponse.next();
+  }
+
   const action = await decideRateLimitAction({
     pathname,
     country,
     ip,
     userAgent,
     blockedCountries: BLOCKED_COUNTRIES,
-    now: Date.now(),
+    now,
     rateLimitEnforce: RATE_LIMIT_ENFORCE,
-    // Only spend the Redis read + CIDR scan when the UA at least claims to
-    // be a known crawler — avoids an unconditional Redis round trip on every
-    // single request.
+    // Only reached for IPs past the tripwire. The verified-crawler check lives
+    // here so Googlebot/Bingbot bursts still bypass the limiter, but the Redis
+    // read for the CIDR list only happens for already-suspicious traffic.
     crawlerRanges: claimsToBeCrawler(userAgent) ? await getCachedCrawlerRanges() : [],
-    runLimiter: () =>
-      safeLimit(`${ip}:${pathname.startsWith('/company') ? 'company' : 'jobs'}`),
+    runLimiter: () => safeLimit(`${ip}:${bucket}`),
   });
 
   switch (action.type) {
