@@ -494,19 +494,30 @@ export default function JobList({ siteType = 'global', initialJobs, initialCount
       }
       const hasVisited = localStorage.getItem('has_visited_jobs');
       if (!hasVisited) {
-        try {
-          const response = await fetch('/api/geo');
-          const data = await response.json();
-          // api/geo now returns null when the visitor's country isn't
-          // recognized, rather than guessing 'Nigeria' for everyone it
-          // can't place — leave detectedCountry unset so the popup defaults
-          // to 'Global' instead of confidently showing the wrong country.
-          if (data.country) {
-            setDetectedCountry(data.country);
-            setFilters(prev => ({ ...prev, country: data.country }));
+        // /api/geo is called ONCE per browser. The result (even "unknown") is
+        // remembered in localStorage, so later visits never hit the server
+        // again — even if the visitor closes the popup without saving.
+        let geoCountry: string | null = null;
+        if (localStorage.getItem('geo_checked') === 'true') {
+          geoCountry = localStorage.getItem('geo_country') || null;
+        } else {
+          try {
+            const response = await fetch('/api/geo');
+            const data = await response.json();
+            // api/geo returns null when the visitor's country isn't
+            // recognized — leave detectedCountry unset so the popup
+            // defaults to 'Global' instead of showing the wrong country.
+            geoCountry = data.country || null;
+            localStorage.setItem('geo_country', geoCountry || '');
+            localStorage.setItem('geo_checked', 'true');
+          } catch {
+            // Network/API failure — don't guess, and don't mark as checked
+            // so a later visit can try again.
           }
-        } catch {
-          // Network/API failure — same reasoning, don't guess a country.
+        }
+        if (geoCountry) {
+          setDetectedCountry(geoCountry);
+          setFilters(prev => ({ ...prev, country: geoCountry as string }));
         }
         setShowCountryPopup(true);
       } else {

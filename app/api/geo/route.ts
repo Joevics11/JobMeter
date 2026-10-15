@@ -5,7 +5,8 @@ import { COUNTRY_CODE_TO_NAME } from '@/lib/countries';
 
 export async function GET(request: NextRequest) {
   // Vercel automatically injects geo data into request headers
-  const countryCode = request.headers.get('x-vercel-ip-country') || '';
+  // Behind Cloudflare, x-vercel-ip-country is Cloudflare's edge, not the visitor.
+  const countryCode = request.headers.get('cf-ipcountry') || request.headers.get('x-vercel-ip-country') || '';
   const country = COUNTRY_CODE_TO_NAME[countryCode] || null;
 
   // Previously this defaulted every unrecognized country code to 'Nigeria',
@@ -18,8 +19,9 @@ export async function GET(request: NextRequest) {
     { country, countryCode },
     {
       headers: {
-        // Cache at CDN for 24hrs — country rarely changes per visitor
-        'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=3600',
+        // Per-visitor answer: cache in the visitor's browser only, never at the
+        // shared CDN (that would serve one visitor's country to everyone).
+        'Cache-Control': 'private, max-age=86400',
       },
     }
   );
