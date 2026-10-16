@@ -70,7 +70,7 @@ export default function QatarGratuityPage() {
           </div>
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 py-4"><AdUnit slot="1769800630" format="auto" /></div>
+        <div className="max-w-6xl mx-auto px-6 py-4"><AdUnit slot="5366052830" format="auto" /></div>
 
         <div className="max-w-6xl mx-auto px-6 pb-8">
           <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 px-8 py-5 shadow-sm">
@@ -87,7 +87,7 @@ export default function QatarGratuityPage() {
           <RelatedToolsStrip />
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 py-6"><AdUnit slot="3434236090" format="auto" /></div>
+        <div className="max-w-6xl mx-auto px-6 py-6"><AdUnit slot="1324981453" format="auto" /></div>
 
         <div className="max-w-6xl mx-auto px-6 pb-16">
           <div className="bg-white dark:bg-gray-900 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">

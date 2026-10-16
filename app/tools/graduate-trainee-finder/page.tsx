@@ -70,7 +70,7 @@ export default async function GraduateTraineeFinderPage() {
       <div className="px-4 md:px-6 py-6 max-w-7xl mx-auto">
         <GraduateTraineeFinderClient />
 
-        <AdUnit slot="1769800630" format="auto" />
+        <AdUnit slot="5366052830" format="auto" />
 
         {/* ── Related Tools ── */}
         <div className="mt-12 mb-8">
@@ -145,7 +145,7 @@ export default async function GraduateTraineeFinderPage() {
           </article>
         </div>
 
-        <AdUnit slot="3434236090" format="auto" />
+        <AdUnit slot="1324981453" format="auto" />
 
         {/* ── Schema Markup ── */}
         <script

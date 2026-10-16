@@ -161,7 +161,7 @@ export default function SaudiDependentLevyPage() {
 
         {/* Top Ad */}
         <div className="max-w-6xl mx-auto px-6 py-4">
-          <AdUnit slot="1769800630" format="auto" />
+          <AdUnit slot="5366052830" format="auto" />
         </div>
 
         {/* Condensed intro container before the tool inside white content card */}
@@ -182,7 +182,7 @@ export default function SaudiDependentLevyPage() {
 
         {/* Ad */}
         <div className="max-w-6xl mx-auto px-6 py-6">
-          <AdUnit slot="3434236090" format="auto" />
+          <AdUnit slot="1324981453" format="auto" />
         </div>
 
         {/* SEO Content Section — Designed perfectly around tools framework */}

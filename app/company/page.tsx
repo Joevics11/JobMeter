@@ -192,10 +192,10 @@ export default async function CompanyDirectoryPage({ searchParams }: Props) {
           </div>
         </div>
 
-        {/* ── Display ad — top (slot 1769800630) ── */}
+        {/* ── Display ad — top (slot 5366052830) ── */}
         <div className="bg-white border-b border-gray-100">
           <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 py-2">
-            <AdUnit slot="1769800630" format="auto" />
+            <AdUnit slot="5366052830" format="auto" />
           </div>
         </div>
 
@@ -328,14 +328,14 @@ export default async function CompanyDirectoryPage({ searchParams }: Props) {
                       {/* In-feed ad after every 9th company */}
                       {index % 9 === 8 && (
                         <div className="col-span-1 sm:col-span-2 lg:col-span-3">
-                          <AdUnit slot="7181909415" format="fluid" layoutKey="-6t+ed+2i-1n-4w" />
+                          <AdUnit slot="4791337767" format="fluid" layoutKey="-6t+ed+2i-1n-4w" />
                         </div>
                       )}
 
                       {/* In-article ad after every 18th company */}
                       {index % 18 === 17 && (
                         <div className="col-span-1 sm:col-span-2 lg:col-span-3 bg-white rounded-lg p-2">
-                          <AdUnit slot="8855092895" format="fluid" layout="in-article" />
+                          <AdUnit slot="3647892463" format="fluid" layout="in-article" />
                         </div>
                       )}
                     </React.Fragment>
@@ -345,12 +345,12 @@ export default async function CompanyDirectoryPage({ searchParams }: Props) {
 
               {/* Middle display ad — below company list */}
               <div className="my-6">
-                <AdUnit slot="1178418475" format="auto" />
+                <AdUnit slot="4348484635" format="auto" />
               </div>
 
               {/* Second in-article ad — bottom of list */}
               <div className="my-6 bg-white rounded-lg p-2">
-                <AdUnit slot="1633803336" format="auto" />
+                <AdUnit slot="7936375857" format="auto" />
               </div>
             </div>
 
@@ -361,13 +361,13 @@ export default async function CompanyDirectoryPage({ searchParams }: Props) {
                 {/* Sidebar display ad 1 — middle display slot */}
                 <div className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
                   <p className="text-[10px] text-gray-400 text-center pt-1">Advertisement</p>
-                  <AdUnit slot="3434236090" format="auto" />
+                  <AdUnit slot="1324981453" format="auto" />
                 </div>
 
                 {/* Sidebar in-feed ad */}
                 <div className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
                   <p className="text-[10px] text-gray-400 text-center pt-1">Advertisement</p>
-                  <AdUnit slot="5327662455" format="fluid" layoutKey="-6t+ed+2i-1n-4w" />
+                  <AdUnit slot="3261888818" format="fluid" layoutKey="-gw-3+1f-3d+2z" />
                 </div>
               </div>
             </aside>

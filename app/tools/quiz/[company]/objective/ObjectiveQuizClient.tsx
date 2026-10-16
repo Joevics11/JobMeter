@@ -255,7 +255,7 @@ export default function ObjectiveQuizClient({ company }: { company: string }) {
 
           {/* Ad between score summary and question review */}
           <div className="mb-6">
-            <AdUnit slot="1769800630" format="auto" />
+            <AdUnit slot="5366052830" format="auto" />
           </div>
 
           <div className="space-y-4 mb-8">
@@ -299,7 +299,7 @@ export default function ObjectiveQuizClient({ company }: { company: string }) {
 
           {/* Ad after question review, before Try Again */}
           <div className="mb-6">
-            <AdUnit slot="3434236090" format="auto" />
+            <AdUnit slot="1324981453" format="auto" />
           </div>
 
           <button 
@@ -397,7 +397,7 @@ export default function ObjectiveQuizClient({ company }: { company: string }) {
             instance across questions, which is the correct behavior (no
             refresh without a genuine new page view). */}
         <div className="mb-4">
-          <AdUnit slot="1633803336" format="auto" key={`quiz-${adSegment}`} />
+          <AdUnit slot="7936375857" format="auto" key={`quiz-${adSegment}`} />
         </div>
 
         <div className="flex gap-3">

@@ -190,7 +190,7 @@ export default function IELTSCheckerPage() {
 
       {/* Top Ad */}
       <div className="max-w-6xl mx-auto px-6 py-6">
-        <AdUnit slot="1769800630" format="auto" />
+        <AdUnit slot="5366052830" format="auto" />
       </div>
 
       {/* Intro text box */}
@@ -211,7 +211,7 @@ export default function IELTSCheckerPage() {
 
       {/* Middle Ad */}
       <div className="max-w-6xl mx-auto px-6 py-8">
-        <AdUnit slot="8855092895" format="fluid" layout="in-article" />
+        <AdUnit slot="3647892463" format="fluid" layout="in-article" />
       </div>
 
       {/* SEO Content */}
@@ -422,7 +422,7 @@ export default function IELTSCheckerPage() {
 
       {/* Bottom Ad */}
       <div className="max-w-6xl mx-auto px-6 py-12">
-        <AdUnit slot="3434236090" format="auto" />
+        <AdUnit slot="1324981453" format="auto" />
       </div>
     </div>
   );

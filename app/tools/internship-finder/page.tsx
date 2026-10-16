@@ -73,7 +73,7 @@ export default async function InternshipFinderPage() {
 
         <RelatedToolsStrip />
 
-        <AdUnit slot="1769800630" format="auto" />
+        <AdUnit slot="5366052830" format="auto" />
 
         <div className="mt-12 mb-8">
           <h2 className="text-xl font-bold text-gray-900 mb-1">Explore More Job Finder Tools</h2>
@@ -146,7 +146,7 @@ export default async function InternshipFinderPage() {
           </article>
         </div>
 
-        <AdUnit slot="3434236090" format="auto" />
+        <AdUnit slot="1324981453" format="auto" />
 
         <script
           type="application/ld+json"

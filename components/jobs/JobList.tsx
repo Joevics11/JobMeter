@@ -26,13 +26,38 @@ import { COUNTRIES } from '@/lib/countries';
 
 import { OrganizationSchema, WebSiteSchema } from '@/components/seo/StructuredData';
 
-// ─── Ad slot IDs (Sept 2026 units — old units are archived, never reuse) ──────
+// ─── Ad units (October 2026 set — each unit is used at most once per page) ────
+// Placed by card position (1-based) on the list; the bottom display sits above pagination.
+type CardAd = { slot: string; format: 'auto' | 'fluid'; layout?: string; layoutKey?: string };
+const CARD_ADS: Record<number, CardAd> = {
+  1:  { slot: '5366052830', format: 'auto' },                                // October Display Ad 1
+  5:  { slot: '4791337767', format: 'fluid', layoutKey: '-6t+ed+2i-1n-4w' }, // in-feed 1
+  10: { slot: '3647892463', format: 'fluid', layout: 'in-article' },         // in-article 1
+  15: { slot: '1324981453', format: 'auto' },                                // October Display Ad 2
+  20: { slot: '3261888818', format: 'fluid', layoutKey: '-gw-3+1f-3d+2z' },  // in-feed 2
+  25: { slot: '7553232473', format: 'fluid', layout: 'in-article' },         // in-article 2
+  30: { slot: '7936375857', format: 'auto' },                                // October Display Ad 3
+};
 const AD_SLOTS = {
-  AFTER_FIRST_CARD:    '1769800630',   // display, responsive
-  BOTTOM:              '3434236090',   // display, responsive (above pagination)
-  IN_FEED:             ['7181909415', '5327662455'] as const, // rotated on every 5th card
-  IN_FEED_LAYOUT_KEY:  '-6t+ed+2i-1n-4w',
+  BOTTOM: '4348484635', // October Display Ad 4 — above pagination
 } as const;
+
+function renderCardAd(position: number, keyPrefix: string) {
+  const ad = CARD_ADS[position];
+  if (!ad) return null;
+  return (
+    <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
+      <AdUnit
+        key={`${keyPrefix}-${position}`}
+        slot={ad.slot}
+        format={ad.format}
+        layout={ad.layout}
+        layoutKey={ad.layoutKey}
+        style={{ display: 'block' }}
+      />
+    </div>
+  );
+}
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Worker handles site filtering via ?site=global
@@ -1410,22 +1435,7 @@ if (filters.remote) {
                         </div>
                       )}
                       */}
-                      {index === 0 && (
-                        <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
-                          <AdUnit key={`first-match-${matchPage}`} slot={AD_SLOTS.AFTER_FIRST_CARD} format="auto" style={{ display: 'block' }} />
-                        </div>
-                      )}
-                      {(index + 1) % 5 === 0 && (
-                        <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
-                          <AdUnit
-                            key={`infeed-match-${matchPage}-${index}`}
-                            slot={AD_SLOTS.IN_FEED[((index + 1) / 5 - 1) % AD_SLOTS.IN_FEED.length]}
-                            format="fluid"
-                            layoutKey={AD_SLOTS.IN_FEED_LAYOUT_KEY}
-                            style={{ display: 'block' }}
-                          />
-                        </div>
-                      )}
+                      {renderCardAd(index + 1, `match-${matchPage}`)}
                     </React.Fragment>
                   );
                 })}
@@ -1668,22 +1678,7 @@ if (filters.remote) {
                             </div>
                           )}
                           */}
-                          {index === 0 && (
-                            <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
-                              <AdUnit key={`first-latest-${currentPage}`} slot={AD_SLOTS.AFTER_FIRST_CARD} format="auto" style={{ display: 'block' }} />
-                            </div>
-                          )}
-                          {(index + 1) % 5 === 0 && (
-                            <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
-                              <AdUnit
-                                key={`infeed-latest-${currentPage}-${index}`}
-                                slot={AD_SLOTS.IN_FEED[((index + 1) / 5 - 1) % AD_SLOTS.IN_FEED.length]}
-                                format="fluid"
-                                layoutKey={AD_SLOTS.IN_FEED_LAYOUT_KEY}
-                                style={{ display: 'block' }}
-                              />
-                            </div>
-                          )}
+                          {renderCardAd(index + 1, `latest-${currentPage}`)}
                         </React.Fragment>
                       ))}
                     </>

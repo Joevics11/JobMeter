@@ -169,7 +169,7 @@ export default function QuizPage() {
 
             {/* ── Ad 1: After How It Works ── */}
             <div className="mb-6">
-              <AdUnit slot="1769800630" format="auto" />
+              <AdUnit slot="5366052830" format="auto" />
             </div>
 
             {/* Select Company heading */}
@@ -186,7 +186,7 @@ export default function QuizPage() {
 
             {/* ── Ad 2: After Company Cards ── */}
             <div className="mt-8 mb-6">
-              <AdUnit slot="3434236090" format="auto" />
+              <AdUnit slot="1324981453" format="auto" />
             </div>
 
             <p className="text-xs text-gray-500 text-center mt-2 mb-6">
@@ -238,8 +238,8 @@ export default function QuizPage() {
 
           {/* ── Right: Desktop sidebar ads ──────────────────────────────── */}
           <aside className="hidden lg:flex flex-col gap-6 w-[300px] shrink-0 sticky top-20">
-            <AdUnit slot="1633803336" format="auto" style={{ display: 'block', width: '300px', minHeight: '250px' }} />
-            <AdUnit slot="1178418475" format="auto" style={{ display: 'block', width: '300px', minHeight: '250px' }} />
+            <AdUnit slot="7936375857" format="auto" style={{ display: 'block', width: '300px', minHeight: '250px' }} />
+            <AdUnit slot="4348484635" format="auto" style={{ display: 'block', width: '300px', minHeight: '250px' }} />
           </aside>
         </div>
 

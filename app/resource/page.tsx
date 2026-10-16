@@ -80,7 +80,7 @@ export default function ResourcePage() {
 
       {/* ── AD 1: Top banner — Sept 2026 ad unit ── */}
       <div className="px-4 md:px-6 pt-6 max-w-4xl mx-auto">
-        <AdUnit slot="1178418475" format="auto" />
+        <AdUnit slot="4348484635" format="auto" />
       </div>
 
       {/* Resource Cards */}
@@ -121,7 +121,7 @@ export default function ResourcePage() {
         {/* ── Conditional Middle AD ── */}
         {showMiddleAd && (
           <div className="mb-6">
-            <AdUnit slot="8855092895" format="fluid" layout="in-article" />
+            <AdUnit slot="3647892463" format="fluid" layout="in-article" />
           </div>
         )}
 
@@ -177,7 +177,7 @@ export default function ResourcePage() {
 
         {/* ── AD 3: Bottom banner — Sept 2026 ad unit ── */}
         <div className="mt-10">
-          <AdUnit slot="1633803336" format="auto" />
+          <AdUnit slot="7936375857" format="auto" />
         </div>
       </div>
     </div>

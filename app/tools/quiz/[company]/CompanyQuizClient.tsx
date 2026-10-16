@@ -203,7 +203,7 @@ export default function CompanyQuizClient({
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-8">
-        <div className="lg:hidden mb-6"><AdUnit slot="1633803336" format="auto" /></div>
+        <div className="lg:hidden mb-6"><AdUnit slot="7936375857" format="auto" /></div>
 
         <div className="text-center mb-8">
           <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-sm" style={{ backgroundColor: `${theme.colors.primary.DEFAULT}15` }}>
@@ -273,7 +273,7 @@ export default function CompanyQuizClient({
             too" / "Next Steps" reads as a distinct section rather than
             bleeding into the assessment picker above it. */}
         <div className="mt-10 pt-8 border-t border-gray-200">
-          <AdUnit slot="1178418475" format="auto" />
+          <AdUnit slot="4348484635" format="auto" />
         </div>
 
         <QuizCrossLinks currentCompany={company} />

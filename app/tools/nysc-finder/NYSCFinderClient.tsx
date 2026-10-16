@@ -531,7 +531,7 @@ export function NYSCFinderClient() {
         </div>
 
         <div className="mb-4">
-          <AdUnit slot="1633803336" format="auto" />
+          <AdUnit slot="7936375857" format="auto" />
         </div>
 
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 mb-6">
@@ -578,7 +578,7 @@ export function NYSCFinderClient() {
 
       {totalPages > 1 && (
         <div className="my-6">
-          <AdUnit slot="1178418475" format="auto" />
+          <AdUnit slot="4348484635" format="auto" />
         </div>
       )}
 

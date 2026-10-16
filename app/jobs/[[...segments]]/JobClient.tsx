@@ -31,7 +31,8 @@ import { theme } from '@/lib/theme';
 import UpgradeModal from '@/components/jobs/UpgradeModal';
 import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
-import AdUnit from '@/components/ads/AdUnit';
+// AdSense disabled on job details page (/jobs/[slug]) — re-enable by restoring the import and the commented ad blocks below.
+// import AdUnit from '@/components/ads/AdUnit';
 import AdsterraTopBanner from '@/components/ads/AdsterraTopBanner';
 import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import { ADSTERRA } from '@/lib/constants/adsterraKeys';
@@ -43,14 +44,14 @@ import { matchCacheService } from '@/lib/matching/matchCache';
 import MatchBreakdownModal from '@/components/jobs/MatchBreakdownModal';
 import MatchScoreCircle from '@/components/jobs/MatchScoreCircle';
 
-// ─── Ad slot IDs ───────────────────────────────────────────────────────────────
-// Trimmed down to a single mid-content placement to stay within the AdSense ad limit.
-const AD_SLOTS = {
-  IN_ARTICLE: '6922813139',        // after Job Description, before Required Skills
-  DISPLAY_MID: '7817006682',       // after Qualifications/Benefits, before How to Apply
-  DISPLAY_BOTTOM: '4927205184',    // above About the Company
-  DISPLAY_RESPONSIBILITIES: '1633803336', // between Key Responsibilities and Qualifications
-} as const;
+// // ─── Ad slot IDs ───────────────────────────────────────────────────────────────
+// // Trimmed down to a single mid-content placement to stay within the AdSense ad limit.
+// const AD_SLOTS = {
+//   IN_ARTICLE: '6922813139',        // after Job Description, before Required Skills
+//   DISPLAY_MID: '7817006682',       // after Qualifications/Benefits, before How to Apply
+//   DISPLAY_BOTTOM: '4927205184',    // above About the Company
+//   DISPLAY_RESPONSIBILITIES: '1633803336', // between Key Responsibilities and Qualifications
+// } as const;
 
 // Namespaced per site so saved/applied state doesn't bleed across subdomains
 // if a user ever visits multiple sites on the same browser.
@@ -854,9 +855,11 @@ export default function JobClient({ job, relatedJobs, companies, documentLinks, 
               </div>
 
               {/* Ad 1 — display, above About the Company */}
+              {/* AdSense disabled on job details
               <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
                 <AdUnit slot={AD_SLOTS.DISPLAY_BOTTOM} format="auto" />
               </div>
+              */}
 
               {job.about_company && (
                 <div className="bg-white rounded-xl shadow-sm p-6">
@@ -879,9 +882,11 @@ export default function JobClient({ job, relatedJobs, companies, documentLinks, 
               */}
 
               {/* Ad 2 — in-article, after Job Description */}
+              {/* AdSense disabled on job details
               <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
                 <AdUnit slot={AD_SLOTS.IN_ARTICLE} format="fluid" layout="in-article" />
               </div>
+              */}
 
               {((job.skills_required && Array.isArray(job.skills_required) && job.skills_required.length > 0) ||
                 (job.skills && Array.isArray(job.skills) && job.skills.length > 0)) && (
@@ -922,9 +927,11 @@ export default function JobClient({ job, relatedJobs, companies, documentLinks, 
               })()}
 
               {/* Ad 4 — display, between Key Responsibilities and Qualifications */}
+              {/* AdSense disabled on job details
               <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
                 <AdUnit slot={AD_SLOTS.DISPLAY_RESPONSIBILITIES} format="auto" />
               </div>
+              */}
 
               {(() => {
                 const qualificationsArray = Array.isArray(job.qualifications) ? job.qualifications : [];
@@ -973,9 +980,11 @@ export default function JobClient({ job, relatedJobs, companies, documentLinks, 
               })()}
 
               {/* Ad 3 — display, after Qualifications/Benefits, before How to Apply */}
+              {/* AdSense disabled on job details
               <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
                 <AdUnit slot={AD_SLOTS.DISPLAY_MID} format="auto" />
               </div>
+              */}
 
               {/* How to Apply */}
               {isExpired ? (
