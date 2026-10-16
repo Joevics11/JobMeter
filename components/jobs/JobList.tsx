@@ -33,10 +33,10 @@ const CARD_ADS: Record<number, CardAd> = {
   1:  { slot: '5366052830', format: 'auto' },                                // October Display Ad 1
   5:  { slot: '4791337767', format: 'fluid', layoutKey: '-6t+ed+2i-1n-4w' }, // in-feed 1
   10: { slot: '3647892463', format: 'fluid', layout: 'in-article' },         // in-article 1
-  15: { slot: '1324981453', format: 'auto' },                                // October Display Ad 2
-  20: { slot: '3261888818', format: 'fluid', layoutKey: '-gw-3+1f-3d+2z' },  // in-feed 2
-  25: { slot: '7553232473', format: 'fluid', layout: 'in-article' },         // in-article 2
-  30: { slot: '7936375857', format: 'auto' },                                // October Display Ad 3
+  //   15: { slot: '1324981453', format: 'auto' },                                // October Display Ad 2 // PAUSED 2026-10-16 — re-add in ~2 days
+  //   20: { slot: '3261888818', format: 'fluid', layoutKey: '-gw-3+1f-3d+2z' },  // in-feed 2 // PAUSED 2026-10-16 — re-add in ~2 days
+  //   25: { slot: '7553232473', format: 'fluid', layout: 'in-article' },         // in-article 2 // PAUSED 2026-10-16 — re-add in ~2 days
+  //   30: { slot: '7936375857', format: 'auto' },                                // October Display Ad 3 // PAUSED 2026-10-16 — re-add in ~2 days
 };
 const AD_SLOTS = {
   BOTTOM: '4348484635', // October Display Ad 4 — above pagination
