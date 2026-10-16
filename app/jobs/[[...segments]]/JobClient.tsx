@@ -45,13 +45,13 @@ import { matchCacheService } from '@/lib/matching/matchCache';
 import MatchBreakdownModal from '@/components/jobs/MatchBreakdownModal';
 import MatchScoreCircle from '@/components/jobs/MatchScoreCircle';
 
-// // ─── Ad slot IDs ───────────────────────────────────────────────────────────────
-// // Trimmed down to a single mid-content placement to stay within the AdSense ad limit.
+// // ─── Ad slot IDs (October 2026 units — currently disabled, see note at the import) ───
+// // Each unit is used once on this page. The old units are archived; never reuse them.
 // const AD_SLOTS = {
-//   IN_ARTICLE: '6922813139',        // after Job Description, before Required Skills
-//   DISPLAY_MID: '7817006682',       // after Qualifications/Benefits, before How to Apply
-//   DISPLAY_BOTTOM: '4927205184',    // above About the Company
-//   DISPLAY_RESPONSIBILITIES: '1633803336', // between Key Responsibilities and Qualifications
+//   IN_ARTICLE: '3647892463',               // in-article 1 — after Job Description, before Required Skills
+//   DISPLAY_MID: '7936375857',              // October Display Ad 3 — after Qualifications/Benefits, before How to Apply
+//   DISPLAY_BOTTOM: '5366052830',           // October Display Ad 1 — above About the Company
+//   DISPLAY_RESPONSIBILITIES: '1324981453', // October Display Ad 2 — between Key Responsibilities and Qualifications
 // } as const;
 
 // Namespaced per site so saved/applied state doesn't bleed across subdomains
