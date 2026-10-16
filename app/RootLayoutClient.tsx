@@ -11,6 +11,7 @@ import CookieModal from '@/components/CookieModal';
 import { theme } from '@/lib/theme';
 import ExitIntentPopup from '@/components/ExitIntentPopup';
 import { useAuth } from '@/context/AuthContext';
+import { useJobAdsState } from '@/lib/jobAdsGate';
 
 // One AuthModal instance for the entire site, mounted here and driven by
 // AuthContext. Every "sign in" trigger anywhere on the site should call
@@ -23,6 +24,9 @@ export default function RootLayoutClient({
     children: React.ReactNode;
   }) {
   const pathname = usePathname();
+  // Per-job ad gate: on a job detail page, the AdSense script must wait for 'on' (see lib/jobAdsGate.ts).
+  const jobAdsState = useJobAdsState();
+  const jobAdsBlocked = jobAdsState === 'pending' || jobAdsState === 'off';
   const { authModalOpen, authModalMode, closeAuthModal } = useAuth();
 
   // Force every route change to start at the top of the page. Next.js's
@@ -150,7 +154,7 @@ export default function RootLayoutClient({
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: theme.colors.background.DEFAULT }}>
       {/* Google AdSense — re-enabled 2026-09-13 with fresh blog ad units. */}
-      {/* {shouldLoadAds && adsUnlocked && (
+      {/* {shouldLoadAds && adsUnlocked && !jobAdsBlocked && (
         <Script
           async
           strategy="afterInteractive"

@@ -33,6 +33,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
 // AdSense disabled on job details page (/jobs/[slug]) — re-enable by restoring the import and the commented ad blocks below.
 // import AdUnit from '@/components/ads/AdUnit';
+import { useJobViewTracker } from '@/lib/jobAdsGate';
 import AdsterraTopBanner from '@/components/ads/AdsterraTopBanner';
 import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import { ADSTERRA } from '@/lib/constants/adsterraKeys';
@@ -177,6 +178,11 @@ export default function JobClient({ job, relatedJobs, companies, documentLinks, 
   const [showPhone, setShowPhone] = useState(false);
   const [showUrl, setShowUrl] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+
+  // Counts this job's views in Supabase and says whether ads are allowed for THIS job
+  // ('on' | 'off' | 'pending'). Ads stay off if this job is over its hourly/daily limit.
+  // When re-enabling the commented ad blocks below, keep their `jobAdsState === 'on'` check.
+  const jobAdsState = useJobViewTracker(job?.slug);
 
   const [randomBlogs, setRandomBlogs] = useState<typeof ALL_BLOGS>([]);
 
@@ -856,9 +862,11 @@ export default function JobClient({ job, relatedJobs, companies, documentLinks, 
 
               {/* Ad 1 — display, above About the Company */}
               {/* AdSense disabled on job details
-              <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
+              {jobAdsState === 'on' && (
+                <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
                 <AdUnit slot={AD_SLOTS.DISPLAY_BOTTOM} format="auto" />
-              </div>
+                </div>
+              )}
               */}
 
               {job.about_company && (
@@ -883,9 +891,11 @@ export default function JobClient({ job, relatedJobs, companies, documentLinks, 
 
               {/* Ad 2 — in-article, after Job Description */}
               {/* AdSense disabled on job details
-              <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
+              {jobAdsState === 'on' && (
+                <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
                 <AdUnit slot={AD_SLOTS.IN_ARTICLE} format="fluid" layout="in-article" />
-              </div>
+                </div>
+              )}
               */}
 
               {((job.skills_required && Array.isArray(job.skills_required) && job.skills_required.length > 0) ||
@@ -928,9 +938,11 @@ export default function JobClient({ job, relatedJobs, companies, documentLinks, 
 
               {/* Ad 4 — display, between Key Responsibilities and Qualifications */}
               {/* AdSense disabled on job details
-              <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
+              {jobAdsState === 'on' && (
+                <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
                 <AdUnit slot={AD_SLOTS.DISPLAY_RESPONSIBILITIES} format="auto" />
-              </div>
+                </div>
+              )}
               */}
 
               {(() => {
@@ -981,9 +993,11 @@ export default function JobClient({ job, relatedJobs, companies, documentLinks, 
 
               {/* Ad 3 — display, after Qualifications/Benefits, before How to Apply */}
               {/* AdSense disabled on job details
-              <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
+              {jobAdsState === 'on' && (
+                <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
                 <AdUnit slot={AD_SLOTS.DISPLAY_MID} format="auto" />
-              </div>
+                </div>
+              )}
               */}
 
               {/* How to Apply */}
