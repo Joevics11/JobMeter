@@ -26,7 +26,10 @@ export default function RootLayoutClient({
   const pathname = usePathname();
   // Per-job ad gate: on a job detail page, the AdSense script must wait for 'on' (see lib/jobAdsGate.ts).
   const jobAdsState = useJobAdsState();
-  const jobAdsBlocked = jobAdsState === 'pending' || jobAdsState === 'off';
+  // Job detail pages: keep ads OFF for now. Flip to true (once the per-job counter has a day or two of data)
+  // to let job pages show ads when their own views are under the limit.
+  const JOB_PAGE_ADS_ENABLED = false;
+  const jobAdsBlocked = jobAdsState !== 'none' && !(JOB_PAGE_ADS_ENABLED && jobAdsState === 'on');
   const { authModalOpen, authModalMode, closeAuthModal } = useAuth();
 
   // Force every route change to start at the top of the page. Next.js's
@@ -153,15 +156,15 @@ export default function RootLayoutClient({
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: theme.colors.background.DEFAULT }}>
-      {/* Google AdSense — re-enabled 2026-09-13 with fresh blog ad units. */}
-      {/* {shouldLoadAds && adsUnlocked && !jobAdsBlocked && (
+      {/* Google AdSense — re-enabled 2026-10-17 with the October ad units. */}
+      {shouldLoadAds && adsUnlocked && !jobAdsBlocked && (
         <Script
           async
           strategy="afterInteractive"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1119289641389825"
           crossOrigin="anonymous"
         />
-      )} */}
+      )}
 
       {/* Top header with the mobile menu — shown on every page */}
       <Header />
