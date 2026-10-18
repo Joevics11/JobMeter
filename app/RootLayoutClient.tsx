@@ -26,9 +26,9 @@ export default function RootLayoutClient({
   const pathname = usePathname();
   // Per-job ad gate: on a job detail page, the AdSense script must wait for 'on' (see lib/jobAdsGate.ts).
   const jobAdsState = useJobAdsState();
-  // Job detail pages: keep ads OFF for now. Flip to true (once the per-job counter has a day or two of data)
-  // to let job pages show ads when their own views are under the limit.
-  const JOB_PAGE_ADS_ENABLED = false;
+  // Job detail pages: ads ON while the individual job is under its view limit (200/hr, 1000/day).
+  // Set to false to switch job-page ads off again.
+  const JOB_PAGE_ADS_ENABLED = true;
   const jobAdsBlocked = jobAdsState !== 'none' && !(JOB_PAGE_ADS_ENABLED && jobAdsState === 'on');
   const { authModalOpen, authModalMode, closeAuthModal } = useAuth();
 
