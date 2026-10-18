@@ -38,7 +38,6 @@ import AdsterraTopBanner from '@/components/ads/AdsterraTopBanner';
 import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import { ADSTERRA } from '@/lib/constants/adsterraKeys';
 import { TOOLS_NAV } from '@/lib/toolsNav';
-import type { DocumentLink, CvTemplateMatch } from './page';
 import { useAuth } from '@/context/AuthContext';
 import { scoreJob, JobRow, UserOnboardingData } from '@/lib/matching/matchEngine';
 import { matchCacheService } from '@/lib/matching/matchCache';
@@ -147,13 +146,10 @@ function buildSearchUrl(keyword: string): string {
   return `/jobs?sort=match&search=${encodeURIComponent(keyword)}`;
 }
 
-export default function JobClient({ job, relatedJobs, companies, documentLinks, documentsCountryLabel, cvTemplateMatch }: { 
+export default function JobClient({ job, relatedJobs, companies }: { 
   job: any; 
   relatedJobs?: any[]; 
   companies?: any[]; 
-  documentLinks?: DocumentLink[];
-  documentsCountryLabel?: string | null;
-  cvTemplateMatch?: CvTemplateMatch | null;
 }) {
   const router = useRouter();
   const jobId = job.id;
@@ -1440,58 +1436,6 @@ export default function JobClient({ job, relatedJobs, companies, documentLinks, 
                   </div>
                 </div>
               </div>
-
-              {/* Documents by country — only renders if getMatchingDocuments()
-                  found published templates for this job's country. */}
-              {documentLinks && documentLinks.length > 0 && (
-                <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-                  <div className="px-5 py-4 font-semibold text-base flex items-center gap-2" style={{ backgroundColor: `${theme.colors.primary.DEFAULT}10`, color: theme.colors.primary.DEFAULT }}>
-                    <PenTool size={16} />
-                    {documentsCountryLabel ? `Documents for ${documentsCountryLabel}` : 'Document Templates'}
-                  </div>
-                  <div className="px-5 py-4">
-                    <ul className="space-y-3">
-                      {documentLinks.map((doc) => (
-                        <li key={`${doc.type}-${doc.country}`}>
-                          <a href={`/documents/${doc.type}/${doc.country}`} className="flex items-center gap-2 text-sm font-medium text-gray-800 hover:text-blue-600 transition-colors group">
-                            <ChevronRight size={14} className="text-gray-400 group-hover:text-blue-500 flex-shrink-0 transition-colors" />
-                            <span className="group-hover:underline">{doc.label}</span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-4 pt-3 border-t border-gray-100">
-                      <a href="/documents" className="flex items-center gap-1.5 text-sm font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
-                        See all documents
-                        <ChevronRight size={14} />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* CV template by role — only renders if getMatchingCvTemplate()
-                  found a published, matching /cv-templates/[role] page. */}
-              {cvTemplateMatch && (
-                <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-                  <div className="px-5 py-4 font-semibold text-base flex items-center gap-2" style={{ backgroundColor: `${theme.colors.primary.DEFAULT}10`, color: theme.colors.primary.DEFAULT }}>
-                    <PenTool size={16} />
-                    Build Your CV
-                  </div>
-                  <div className="px-5 py-4">
-                    <a href={`/cv-templates/${cvTemplateMatch.slug}`} className="flex items-center gap-2 text-sm font-medium text-gray-800 hover:text-blue-600 transition-colors group">
-                      <ChevronRight size={14} className="text-gray-400 group-hover:text-blue-500 flex-shrink-0 transition-colors" />
-                      <span className="group-hover:underline">Free {cvTemplateMatch.label} CV Template</span>
-                    </a>
-                    <div className="mt-4 pt-3 border-t border-gray-100">
-                      <a href="/cv-templates" className="flex items-center gap-1.5 text-sm font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
-                        See all CV templates
-                        <ChevronRight size={14} />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              )}
 
               {/* Blog Articles — 5 random picks */}
               {randomBlogs.length > 0 && (
