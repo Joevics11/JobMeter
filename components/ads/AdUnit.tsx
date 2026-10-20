@@ -30,6 +30,9 @@ export default function AdUnit({
   style,
   className,
 }: AdUnitProps) {
+  // AdSense disabled — restore the block below to re-enable.
+  return null;
+  /*
   const adRef = useRef<HTMLModElement>(null);
 
   useEffect(() => {
@@ -88,4 +91,5 @@ export default function AdUnit({
       {...(format === 'auto' ? { 'data-full-width-responsive': 'true' } : {})}
     />
   );
+  */
 }
