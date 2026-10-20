@@ -156,15 +156,15 @@ export default function RootLayoutClient({
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: theme.colors.background.DEFAULT }}>
-      {/* Google AdSense — DISABLED. Restore the block below to re-enable. */}
-      {/* {shouldLoadAds && adsUnlocked && !jobAdsBlocked && (
+      {/* Google AdSense — re-enabled 2026-10-17 with the October ad units. */}
+      {shouldLoadAds && adsUnlocked && !jobAdsBlocked && (
         <Script
           async
           strategy="afterInteractive"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1119289641389825"
           crossOrigin="anonymous"
         />
-      )} */}
+      )}
 
       {/* Top header with the mobile menu — shown on every page */}
       <Header />
