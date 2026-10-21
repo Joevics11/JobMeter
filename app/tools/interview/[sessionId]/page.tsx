@@ -408,7 +408,7 @@ Rules:
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <p className="text-gray-600 mb-4">Session not found</p>
-          <Link href="/tools/interview" className="text-blue-600 hover:underline">
+          <Link prefetch={false} href="/tools/interview" className="text-blue-600 hover:underline">
             Return to interview history
           </Link>
         </div>
@@ -423,7 +423,7 @@ Rules:
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <Link
+              <Link prefetch={false}
                 href="/tools/interview"
                 className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
               >
@@ -617,7 +617,7 @@ Rules:
                   Great job practicing! Review your responses above and consider what you learned.
                 </p>
                 <div className="flex gap-4 justify-center">
-                  <Link
+                  <Link prefetch={false}
                     href="/tools/interview"
                     className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                   >

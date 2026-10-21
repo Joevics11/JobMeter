@@ -211,7 +211,7 @@ export default function ScreeningPage() {
               : ''}
           </p>
           {existingAttempt.passed ? (
-            <Link
+            <Link prefetch={false}
               href={`/apply/${jobId}`}
               className="inline-block px-6 py-3 rounded-lg text-white font-medium"
               style={{ backgroundColor: theme.colors.primary.DEFAULT }}
@@ -259,7 +259,7 @@ export default function ScreeningPage() {
             Overall: {result.overallScore}% (pass mark: {result.passMark}%)
           </p>
           {result.passed ? (
-            <Link
+            <Link prefetch={false}
               href={`/apply/${jobId}`}
               className="inline-block px-6 py-3 rounded-lg text-white font-medium"
               style={{ backgroundColor: theme.colors.primary.DEFAULT }}
@@ -267,7 +267,7 @@ export default function ScreeningPage() {
               Continue to application
             </Link>
           ) : (
-            <Link href="/jobs" className="text-blue-600 font-medium hover:underline">
+            <Link prefetch={false} href="/jobs" className="text-blue-600 font-medium hover:underline">
               Browse more jobs
             </Link>
           )}

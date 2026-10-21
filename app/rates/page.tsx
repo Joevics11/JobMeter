@@ -74,7 +74,7 @@ export default function RatesPage() {
                 'Significantly higher visibility than a standard listing',
               ]}
               cta={
-                <Link
+                <Link prefetch={false}
                   href="/dashboard/recruiter/jobs"
                   className="mt-4 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl font-semibold text-sm text-white"
                   style={{ backgroundColor: theme.colors.primary.DEFAULT }}
@@ -85,7 +85,7 @@ export default function RatesPage() {
             />
           </div>
           <p className="text-xs text-gray-500 mt-3">
-            Feature an existing job from your <Link href="/dashboard/recruiter/jobs" className="underline">jobs list</Link> — pay per job, no plan required.
+            Feature an existing job from your <Link prefetch={false} href="/dashboard/recruiter/jobs" className="underline">jobs list</Link> — pay per job, no plan required.
           </p>
         </section>
 
@@ -113,14 +113,14 @@ export default function RatesPage() {
 
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row gap-3 justify-center mt-10">
-          <Link
+          <Link prefetch={false}
             href="/submit"
             className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-white font-semibold text-sm"
             style={{ backgroundColor: theme.colors.primary.DEFAULT }}
           >
             <Send size={16} /> Post a Job <ArrowRight size={16} />
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/talent"
             className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm border"
             style={{ borderColor: theme.colors.primary.DEFAULT, color: theme.colors.primary.DEFAULT }}

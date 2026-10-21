@@ -179,7 +179,7 @@ export default function DocumentGeneratorPage() {
                 { href: '/tools/ats-review', label: 'ATS CV Review', color: 'violet' },
                 { href: '/tools/career', label: 'Career Coach', color: 'emerald' },
               ].map(({ href, label, color }) => (
-                <Link key={href} href={href} className={`flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-${color}-50 dark:bg-${color}-500/10 border border-${color}-200 dark:border-${color}-500/20 hover:bg-${color}-100 dark:hover:bg-${color}-500/20 transition-all`}>
+                <Link prefetch={false} key={href} href={href} className={`flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-${color}-50 dark:bg-${color}-500/10 border border-${color}-200 dark:border-${color}-500/20 hover:bg-${color}-100 dark:hover:bg-${color}-500/20 transition-all`}>
                   <p className={`text-sm font-bold text-${color}-700 dark:text-${color}-400`}>{label}</p>
                   <ChevronRight className={`h-4 w-4 text-${color}-500`} />
                 </Link>

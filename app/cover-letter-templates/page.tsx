@@ -25,7 +25,7 @@ export default async function CoverLetterTemplatesHub() {
       <main className="max-w-5xl mx-auto px-4 py-6">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold">Browse by Role</h1>
-          <Link href="/cover-letter-templates/history" className="text-sm text-blue-600 font-medium">Cover Letter History</Link>
+          <Link prefetch={false} href="/cover-letter-templates/history" className="text-sm text-blue-600 font-medium">Cover Letter History</Link>
         </div>
         {pages.length === 0 ? (
           <p className="text-muted-foreground">No templates published yet.</p>
@@ -33,7 +33,7 @@ export default async function CoverLetterTemplatesHub() {
           <ul className="grid sm:grid-cols-2 gap-4">
             {pages.map((p) => (
               <li key={p.id}>
-                <Link
+                <Link prefetch={false}
                   href={`/cover-letter-templates/${p.role_slug}`}
                   className="block border rounded-lg p-4 hover:border-blue-600"
                 >

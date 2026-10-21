@@ -310,7 +310,7 @@ export default function HomePage({ jobs: initialJobs, blogPosts, companies = [] 
       <div className="min-h-screen" style={{ backgroundColor: theme.colors.background.muted }}>
         {/* ── Post Jobs & Advertise banner ── */}
         {showAdBanner && (
-          <Link
+          <Link prefetch={false}
             href="/rates"
             className="relative flex items-center justify-center gap-2 sm:gap-3 px-10 py-2.5 text-center text-white text-xs sm:text-sm"
             style={{ background: `linear-gradient(90deg, ${theme.colors.primary.dark}, ${theme.colors.primary.DEFAULT})` }}
@@ -503,7 +503,7 @@ export default function HomePage({ jobs: initialJobs, blogPosts, companies = [] 
                     : 'Latest opportunities from top companies'}
                 </p>
               </div>
-              <Link
+              <Link prefetch={false}
                 href="/jobs"
                 className="text-sm font-semibold flex items-center gap-1"
                 style={{ color: theme.colors.primary.DEFAULT }}
@@ -516,7 +516,7 @@ export default function HomePage({ jobs: initialJobs, blogPosts, companies = [] 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {processedJobs.length > 0 ? (
                 processedJobs.map((job) => (
-                  <Link
+                  <Link prefetch={false}
                     key={job.id}
                     href={`/jobs/${job.slug}`}
                     className="bg-white rounded-xl p-5 border border-gray-200 hover:border-blue-300 hover:shadow-md transition-all"
@@ -593,7 +593,7 @@ export default function HomePage({ jobs: initialJobs, blogPosts, companies = [] 
                   Work from anywhere with these remote opportunities
                 </p>
               </div>
-              <Link
+              <Link prefetch={false}
                 href="/jobs?remote=true"
                 className="text-sm font-semibold flex items-center gap-1"
                 style={{ color: theme.colors.primary.DEFAULT }}
@@ -637,7 +637,7 @@ export default function HomePage({ jobs: initialJobs, blogPosts, companies = [] 
                 </div>
               </div>
 
-              <Link
+              <Link prefetch={false}
                 href="/jobs?remote=true"
                 className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium"
               >
@@ -661,7 +661,7 @@ export default function HomePage({ jobs: initialJobs, blogPosts, companies = [] 
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Jobs by Country</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {COUNTRIES.map((country) => (
-                <Link
+                <Link prefetch={false}
                   key={country.slug}
                   href={`/jobs?sort=match&search=${encodeURIComponent(country.searchTerm)}`}
                   className="text-blue-600 hover:underline text-sm flex items-center gap-2"
@@ -670,7 +670,7 @@ export default function HomePage({ jobs: initialJobs, blogPosts, companies = [] 
                   {country.title}
                 </Link>
               ))}
-              <Link
+              <Link prefetch={false}
                 href="/jobs"
                 className="text-blue-600 hover:underline font-semibold mt-2 text-sm"
               >
@@ -738,7 +738,7 @@ export default function HomePage({ jobs: initialJobs, blogPosts, companies = [] 
                 <h2 className="text-2xl font-bold text-gray-900 mb-1">Career Insights & Tips</h2>
                 <p className="text-sm text-gray-600">Guides, salary data, and career advice from around the world</p>
               </div>
-              <Link
+              <Link prefetch={false}
                 href="/blog"
                 className="text-sm font-semibold flex items-center gap-1"
                 style={{ color: theme.colors.primary.DEFAULT }}
@@ -749,7 +749,7 @@ export default function HomePage({ jobs: initialJobs, blogPosts, companies = [] 
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {FEATURED_POSTS.map((post) => (
-                <Link
+                <Link prefetch={false}
                   key={post.slug}
                   href={`/blog/${post.slug}`}
                   className="bg-white rounded-xl p-4 border border-gray-200 hover:border-blue-300 transition-colors"
@@ -780,47 +780,47 @@ export default function HomePage({ jobs: initialJobs, blogPosts, companies = [] 
         Explore job opportunities in major cities, browse by industry sector, search by job type (full-time, part-time, contract, remote), and access resources including salary guides, resume tips, and interview strategies. JobMeter is committed to making your job search journey seamless, productive, and successful. Join thousands of professionals who have found their ideal careers through our platform.
       </p>
       <div className="flex flex-wrap gap-4 text-sm">
-        <Link href="/jobs" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
+        <Link prefetch={false} href="/jobs" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
           Browse Jobs
         </Link>
         <span className="text-gray-400">•</span>
-        <Link href="/category" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
+        <Link prefetch={false} href="/category" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
           Browse by Category
         </Link>
         <span className="text-gray-400">•</span>
-        <Link href="/tools" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
+        <Link prefetch={false} href="/tools" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
           Career Tools
         </Link>
         <span className="text-gray-400">•</span>
-        <Link href="/cv-templates" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
+        <Link prefetch={false} href="/cv-templates" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
           CV Templates
         </Link>
         <span className="text-gray-400">•</span>
-        <Link href="/resource" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
+        <Link prefetch={false} href="/resource" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
           Resources
         </Link>
         <span className="text-gray-400">•</span>
-        <Link href="/blog" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
+        <Link prefetch={false} href="/blog" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
           blog
         </Link>
         <span className="text-gray-400">•</span>
-        <Link href="/company" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
+        <Link prefetch={false} href="/company" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
           Companies
         </Link>
         <span className="text-gray-400">•</span>
-        <Link href="/about" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
+        <Link prefetch={false} href="/about" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
           About Us
         </Link>
         <span className="text-gray-400">•</span>
-        <Link href="/submit" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
+        <Link prefetch={false} href="/submit" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
           Post a Job
         </Link>
         <span className="text-gray-400">•</span>
-        <Link href="/privacy-policy" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
+        <Link prefetch={false} href="/privacy-policy" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
           Privacy
         </Link>
         <span className="text-gray-400">•</span>
-        <Link href="/terms-of-service" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
+        <Link prefetch={false} href="/terms-of-service" className="font-semibold hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
           Terms
         </Link>
       </div>

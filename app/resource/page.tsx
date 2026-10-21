@@ -91,7 +91,7 @@ export default function ResourcePage() {
           {resources.slice(0, Math.ceil(resources.length / 2)).map((resource) => {
             const Icon = resource.icon;
             return (
-              <Link
+              <Link prefetch={false}
                 key={resource.id}
                 href={resource.route}
                 className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-200 flex items-start gap-4 group"
@@ -130,7 +130,7 @@ export default function ResourcePage() {
           {resources.slice(Math.ceil(resources.length / 2)).map((resource) => {
             const Icon = resource.icon;
             return (
-              <Link
+              <Link prefetch={false}
                 key={resource.id}
                 href={resource.route}
                 className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-200 flex items-start gap-4 group"
@@ -164,7 +164,7 @@ export default function ResourcePage() {
           <h2 className="text-lg font-bold text-gray-900 mb-4">Popular Tools</h2>
           <div className="flex flex-wrap gap-2">
             {FEATURED_TOOLS.map((tool) => (
-              <Link
+              <Link prefetch={false}
                 key={tool.id}
                 href={tool.route}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 bg-white text-sm text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all"

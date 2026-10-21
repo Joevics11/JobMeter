@@ -123,9 +123,9 @@ export default function DocumentGeneratorClient() {
       <div className="max-w-screen-md mx-auto px-4 sm:px-6 py-6 space-y-6">
         {/* Breadcrumb */}
         <div className="flex items-center gap-1.5 text-sm text-muted-foreground no-print">
-          <Link href="/" className="hover:text-foreground flex items-center gap-1"><Home className="h-3.5 w-3.5" />Home</Link>
+          <Link prefetch={false} href="/" className="hover:text-foreground flex items-center gap-1"><Home className="h-3.5 w-3.5" />Home</Link>
           <ChevronRight className="h-3.5 w-3.5" />
-          <Link href="/tools" className="hover:text-foreground">Tools</Link>
+          <Link prefetch={false} href="/tools" className="hover:text-foreground">Tools</Link>
           <ChevronRight className="h-3.5 w-3.5" />
           <span className="text-foreground font-medium">Document Generator</span>
         </div>
@@ -140,7 +140,7 @@ export default function DocumentGeneratorClient() {
             Pick a document and a country. We research the real legal requirements for that jurisdiction, then draft a complete, formatted document you can edit and download.
           </p>
           <p className="text-xs text-muted-foreground/80 mt-2 no-print">{SHORT_DISCLAIMER}</p>
-          <Link
+          <Link prefetch={false}
             href="/documents"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline mt-3 no-print"
           >
@@ -148,7 +148,7 @@ export default function DocumentGeneratorClient() {
             Prefer a fixed template instead? Browse free templates →
           </Link>
           <div className="flex justify-end">
-            <Link
+            <Link prefetch={false}
               href="/documents/my-documents"
               className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 border border-blue-600 text-white text-xs font-semibold rounded-lg px-3 py-1.5 transition-colors mt-3 no-print"
             >

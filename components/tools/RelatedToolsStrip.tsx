@@ -48,7 +48,7 @@ export default function RelatedToolsStrip() {
         </div>
         <div className="divide-y" style={{ borderColor: '#DBEAFE' }}>
           {picks.map((tool) => (
-            <Link
+            <Link prefetch={false}
               key={tool.id}
               href={tool.route}
               className="flex items-center justify-between px-4 py-2.5 text-sm text-gray-700 bg-white/60 hover:bg-white transition-colors"
@@ -58,7 +58,7 @@ export default function RelatedToolsStrip() {
             </Link>
           ))}
         </div>
-        <Link
+        <Link prefetch={false}
           href="/tools"
           className="block px-4 py-2 text-xs font-medium text-blue-700 hover:bg-white transition-colors text-center border-t"
           style={{ borderColor: '#BFDBFE' }}

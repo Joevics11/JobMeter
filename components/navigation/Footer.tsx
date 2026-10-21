@@ -68,7 +68,7 @@ export default function Footer() {
               <ul className="space-y-2">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link
+                    <Link prefetch={false}
                       href={link.href}
                       className={`text-sm text-gray-600 hover:text-blue-600 transition-colors ${
                         pathname === link.href ? 'text-blue-600 font-medium' : ''
@@ -87,7 +87,7 @@ export default function Footer() {
           <p className="text-xs text-gray-500">© {new Date().getFullYear()} JobMeter. All rights reserved.</p>
           <nav className="flex flex-wrap justify-center gap-4 text-xs">
             {legalLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="text-gray-500 hover:text-blue-600 transition-colors">
+              <Link prefetch={false} key={link.href} href={link.href} className="text-gray-500 hover:text-blue-600 transition-colors">
                 {link.label}
               </Link>
             ))}

@@ -21,7 +21,7 @@ export default async function DocumentsIndexPage() {
     <div className="min-h-screen bg-background">
       <div className="max-w-screen-lg mx-auto px-4 sm:px-6 py-6 space-y-6">
         <nav className="flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-foreground flex items-center gap-1"><Home className="h-3.5 w-3.5" />Home</Link>
+          <Link prefetch={false} href="/" className="hover:text-foreground flex items-center gap-1"><Home className="h-3.5 w-3.5" />Home</Link>
           <ChevronRight className="h-3.5 w-3.5" />
           <span className="text-foreground font-medium">Document Templates</span>
         </nav>
@@ -34,7 +34,7 @@ export default async function DocumentsIndexPage() {
           <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Document Templates</h1>
           <p className="text-muted-foreground leading-relaxed">
             Ready-made, country-specific document templates. Fill in your details and download as PDF or Word — instantly, no AI wait. Need a document that isn't listed here yet?{' '}
-            <Link href="/tools/document-generator" className="text-blue-500 hover:underline">Try the AI Document Generator</Link> instead.
+            <Link prefetch={false} href="/tools/document-generator" className="text-blue-500 hover:underline">Try the AI Document Generator</Link> instead.
           </p>
         </div>
 

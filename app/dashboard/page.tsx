@@ -45,7 +45,7 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen px-4 py-6" style={{ backgroundColor: theme.colors.background.muted }}>
       <div className="max-w-3xl mx-auto">
-        <Link href="/settings" className="text-sm mb-3 inline-block hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
+        <Link prefetch={false} href="/settings" className="text-sm mb-3 inline-block hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
           ← Settings
         </Link>
         <h1 className="text-2xl font-bold mb-1" style={{ color: theme.colors.text.primary }}>
@@ -57,7 +57,7 @@ export default function DashboardPage() {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {features.map(({ label, desc, href, icon: Icon, color }) => (
-            <Link
+            <Link prefetch={false}
               key={href}
               href={href}
               className="flex flex-col gap-3 rounded-2xl p-4 bg-white border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"

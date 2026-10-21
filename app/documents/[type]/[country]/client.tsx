@@ -102,13 +102,13 @@ export default function TemplateDocumentClient({ template, docType, docCountry }
         {/* Breadcrumb — same on both screens */}
         <div className="flex items-center justify-between gap-3 no-print flex-wrap">
           <nav className="flex items-center gap-1.5 text-sm text-muted-foreground flex-wrap">
-            <Link href="/" className="hover:text-foreground flex items-center gap-1"><Home className="h-3.5 w-3.5" />Home</Link>
+            <Link prefetch={false} href="/" className="hover:text-foreground flex items-center gap-1"><Home className="h-3.5 w-3.5" />Home</Link>
             <ChevronRight className="h-3.5 w-3.5" />
-            <Link href="/documents" className="hover:text-foreground">Documents</Link>
+            <Link prefetch={false} href="/documents" className="hover:text-foreground">Documents</Link>
             <ChevronRight className="h-3.5 w-3.5" />
             <span className="text-foreground font-medium">{docType.label} — {docCountry.name}</span>
           </nav>
-          <Link
+          <Link prefetch={false}
             href="/documents/my-documents"
             className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 border border-blue-600 text-white text-xs font-semibold rounded-lg px-3 py-1.5 transition-colors flex-shrink-0"
           >

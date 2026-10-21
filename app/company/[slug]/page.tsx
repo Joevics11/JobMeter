@@ -263,9 +263,9 @@ export default async function CompanyProfilePage({
         <div className="bg-white border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 py-2 sm:py-4">
             <nav className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-gray-600">
-              <Link href="/" className="hover:text-blue-600">Home</Link>
+              <Link prefetch={false} href="/" className="hover:text-blue-600">Home</Link>
               <span className="text-gray-400">/</span>
-              <Link href="/company" className="hover:text-blue-600">Companies</Link>
+              <Link prefetch={false} href="/company" className="hover:text-blue-600">Companies</Link>
               <span className="text-gray-400">/</span>
               <span className="text-gray-900 font-medium line-clamp-1">{company.name}</span>
             </nav>
@@ -298,7 +298,7 @@ export default async function CompanyProfilePage({
         <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 py-4 sm:py-6 lg:py-8">
 
           {/* ── Back button ── */}
-          <Link
+          <Link prefetch={false}
             href="/company"
             className="inline-flex items-center gap-1.5 sm:gap-2 text-blue-600 hover:text-blue-700 mb-4 sm:mb-6 font-medium text-sm sm:text-base"
           >
@@ -388,7 +388,7 @@ export default async function CompanyProfilePage({
                 <p className="text-blue-100 text-xs sm:text-sm mb-3 sm:mb-4">
                   {companyJobs.length} open {companyJobs.length === 1 ? 'position' : 'positions'}
                 </p>
-                <Link
+                <Link prefetch={false}
                   href={company.careers_page_url || `/jobs?company=${company.slug}`}
                   className="block w-full sm:w-auto sm:inline-block bg-white text-blue-600 text-center font-bold py-2 sm:py-3 px-6 rounded-lg hover:bg-blue-50 transition-colors text-sm sm:text-base"
                 >
@@ -527,7 +527,7 @@ export default async function CompanyProfilePage({
                       >
                         <div className="flex items-start justify-between gap-3 sm:gap-4">
                           <div className="flex-1 min-w-0">
-                            <Link
+                            <Link prefetch={false}
                               href={`/jobs/${job.slug}`}
                               className="text-sm sm:text-base lg:text-lg font-bold text-gray-900 hover:text-blue-600 transition-colors line-clamp-2"
                             >
@@ -583,7 +583,7 @@ export default async function CompanyProfilePage({
                               </p>
                             )}
                           </div>
-                          <Link
+                          <Link prefetch={false}
                             href={`/jobs/${job.slug}`}
                             className="px-3 sm:px-4 py-1.5 sm:py-2 bg-blue-600 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors flex-shrink-0"
                           >
@@ -595,7 +595,7 @@ export default async function CompanyProfilePage({
                   </div>
                   {companyJobs.length >= 10 && (
                     <div className="mt-4 sm:mt-6 text-center">
-                      <Link
+                      <Link prefetch={false}
                         href={`/jobs?company=${company.name}`}
                         className="inline-flex items-center gap-1.5 sm:gap-2 text-blue-600 hover:text-blue-700 font-medium text-xs sm:text-sm"
                       >
@@ -719,7 +719,7 @@ export default async function CompanyProfilePage({
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
                 {similarCompanies.map((similar) => (
-                  <Link
+                  <Link prefetch={false}
                     key={similar.slug}
                     href={`/company/${similar.slug}`}
                     className="block bg-white rounded-lg border border-gray-200 p-3 sm:p-4 lg:p-6 hover:border-blue-300 hover:shadow-md transition-all"

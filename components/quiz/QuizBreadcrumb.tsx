@@ -27,7 +27,7 @@ export default function QuizBreadcrumb({ items }: { items: Crumb[] }) {
                 {i === items.length - 1 ? (
                   <span className="text-gray-900 font-medium line-clamp-1">{item.name}</span>
                 ) : (
-                  <Link href={item.href} className="hover:text-blue-600">{item.name}</Link>
+                  <Link prefetch={false} href={item.href} className="hover:text-blue-600">{item.name}</Link>
                 )}
               </span>
             ))}

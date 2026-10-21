@@ -59,7 +59,7 @@ export default function CvAndDocsHubPage() {
     <div className="min-h-screen" style={{ backgroundColor: '#EEF1F7' }}>
       <div className="max-w-screen-lg mx-auto px-4 sm:px-6 py-6 pb-24 space-y-6">
         <nav className="flex items-center gap-1.5 text-sm text-gray-500">
-          <Link href="/" className="hover:text-gray-900 flex items-center gap-1"><Home className="h-3.5 w-3.5" />Home</Link>
+          <Link prefetch={false} href="/" className="hover:text-gray-900 flex items-center gap-1"><Home className="h-3.5 w-3.5" />Home</Link>
           <ChevronRight className="h-3.5 w-3.5" />
           <span className="text-gray-900 font-medium">CV &amp; Docs</span>
         </nav>
@@ -76,7 +76,7 @@ export default function CvAndDocsHubPage() {
           {cards.map((card) => {
             const Icon = card.icon;
             return (
-              <Link
+              <Link prefetch={false}
                 key={card.href}
                 href={card.href}
                 className="group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow"

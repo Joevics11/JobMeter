@@ -212,7 +212,7 @@ export default function CategoryContent({ page }: CategoryContentProps) {
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {page.related_categories.map((slug, index) => (
-                      <Link
+                      <Link prefetch={false}
                         key={index}
                         href={`/category/${slug}`}
                         className="inline-flex items-center gap-1 px-3 py-1.5 text-sm bg-blue-50 text-blue-700 rounded-full hover:bg-blue-100 transition-colors"
@@ -232,7 +232,7 @@ export default function CategoryContent({ page }: CategoryContentProps) {
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {page.related_locations.map((slug, index) => (
-                      <Link
+                      <Link prefetch={false}
                         key={index}
                         href={`/category/${slug}`}
                         className="inline-flex items-center gap-1 px-3 py-1.5 text-sm bg-green-50 text-green-700 rounded-full hover:bg-green-100 transition-colors"

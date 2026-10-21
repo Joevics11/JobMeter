@@ -70,7 +70,7 @@ export default function MyApplicationsPage() {
         {applications.length === 0 ? (
           <div className="bg-white rounded-2xl border border-gray-100 p-8 text-center text-gray-500 shadow-sm">
             You haven&apos;t applied to any jobs yet.{' '}
-            <Link href="/jobs" className="font-medium underline" style={{ color: theme.colors.primary.DEFAULT }}>
+            <Link prefetch={false} href="/jobs" className="font-medium underline" style={{ color: theme.colors.primary.DEFAULT }}>
               Browse jobs
             </Link>
           </div>
@@ -84,7 +84,7 @@ export default function MyApplicationsPage() {
                 <div key={app.id} className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     {app.job ? (
-                      <Link href={buildJobUrl(app.job.slug, app.job.country)} className="font-medium text-gray-900 hover:underline truncate block">
+                      <Link prefetch={false} href={buildJobUrl(app.job.slug, app.job.country)} className="font-medium text-gray-900 hover:underline truncate block">
                         {app.job.title}
                       </Link>
                     ) : (

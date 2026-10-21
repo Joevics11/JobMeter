@@ -227,7 +227,7 @@ export default function TalentPoolPage() {
           </p>
           <p className="text-xs" style={{ color: theme.colors.text.muted }}>
             Looking to get discovered instead? Turn on "Join the Talent Pool" from your{' '}
-            <Link href="/edit" className="underline" style={{ color: theme.colors.primary.DEFAULT }}>profile</Link>.
+            <Link prefetch={false} href="/edit" className="underline" style={{ color: theme.colors.primary.DEFAULT }}>profile</Link>.
           </p>
         </div>
       </div>

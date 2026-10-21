@@ -212,9 +212,9 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         <div className="bg-white border-b border-gray-200">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <nav className="flex items-center gap-2 text-sm text-gray-600">
-              <Link href="/" className="hover:text-blue-600">Home</Link>
+              <Link prefetch={false} href="/" className="hover:text-blue-600">Home</Link>
               <span>/</span>
-              <Link href="/blog" className="hover:text-blue-600">Blog</Link>
+              <Link prefetch={false} href="/blog" className="hover:text-blue-600">Blog</Link>
               <span>/</span>
               <span className="text-gray-900 font-medium line-clamp-1">{post.title}</span>
             </nav>
@@ -222,7 +222,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         </div>
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <Link href="/blog" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-6 font-medium">
+          <Link prefetch={false} href="/blog" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-6 font-medium">
             <ArrowLeft size={20} />
             Back to Blog
           </Link>
@@ -310,7 +310,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
               <h2 className="text-2xl font-bold text-gray-900 mb-6">Related Articles</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {relatedPosts.map((related) => (
-                  <Link
+                  <Link prefetch={false}
                     key={related.slug}
                     href={`/blog/${related.slug}`}
                     className="group flex gap-4 bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md hover:border-blue-200 transition-all"
@@ -340,19 +340,19 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
           <div className="mt-10 pt-8 border-t border-gray-200">
             <h2 className="text-lg font-bold text-gray-900 mb-4">Keep Exploring</h2>
             <div className="flex flex-wrap gap-3 text-sm">
-              <Link href="/jobs" className="px-4 py-2 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
+              <Link prefetch={false} href="/jobs" className="px-4 py-2 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
                 Browse open jobs
               </Link>
-              <Link href="/category" className="px-4 py-2 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
+              <Link prefetch={false} href="/category" className="px-4 py-2 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
                 Jobs by location & role
               </Link>
-              <Link href="/tools/ats-review" className="px-4 py-2 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
+              <Link prefetch={false} href="/tools/ats-review" className="px-4 py-2 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
                 Free ATS CV review
               </Link>
-              <Link href="/cv-templates" className="px-4 py-2 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
+              <Link prefetch={false} href="/cv-templates" className="px-4 py-2 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
                 Free CV templates
               </Link>
-              <Link href="/tools" className="px-4 py-2 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
+              <Link prefetch={false} href="/tools" className="px-4 py-2 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
                 All career tools
               </Link>
             </div>

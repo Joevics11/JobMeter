@@ -64,7 +64,7 @@ export default function InvitationsPage() {
             <p className="font-semibold text-gray-700 mb-1">No invitations yet</p>
             <p className="text-sm text-gray-500 max-w-xs mx-auto">
               Recruiters browsing the Talent Pool can invite you to apply directly. Make sure "Join the Talent Pool" is turned on in your{' '}
-              <Link href="/edit" className="underline" style={{ color: theme.colors.primary.DEFAULT }}>profile</Link>.
+              <Link prefetch={false} href="/edit" className="underline" style={{ color: theme.colors.primary.DEFAULT }}>profile</Link>.
             </p>
           </div>
         ) : (

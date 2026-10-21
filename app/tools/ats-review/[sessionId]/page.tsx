@@ -125,7 +125,7 @@ export default function ATSReviewSessionPage() {
           <XCircle size={48} className="mx-auto text-red-500 mb-4" />
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Session Not Found</h2>
           <p className="text-gray-600 mb-4">The review session you&apos;re looking for doesn&apos;t exist.</p>
-          <Link
+          <Link prefetch={false}
             href="/tools"
             className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium"
           >
@@ -145,7 +145,7 @@ export default function ATSReviewSessionPage() {
       <div className="bg-white border-b border-gray-200 sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div className="flex items-center gap-4">
-              <Link
+              <Link prefetch={false}
                 href="/tools/ats-review"
                 className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
               >

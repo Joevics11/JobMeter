@@ -215,7 +215,7 @@ export default function SettingsPage() {
     <div className="min-h-screen" style={{ backgroundColor: theme.colors.background.muted }}>
       {/* Header */}
       <div className="pt-12 pb-8 px-6" style={{ backgroundColor: theme.colors.primary.DEFAULT }}>
-        <Link href="/jobs" className="text-sm text-white/80 hover:text-white transition-colors self-start">← Back to Jobs</Link>
+        <Link prefetch={false} href="/jobs" className="text-sm text-white/80 hover:text-white transition-colors self-start">← Back to Jobs</Link>
         <h1 className="text-xl font-bold mb-2 text-white">Settings</h1>
         <p className="text-sm text-white/80">Manage your account and preferences</p>
       </div>
@@ -235,7 +235,7 @@ export default function SettingsPage() {
                 {profileData?.email && <p className="text-sm text-gray-600 truncate">{profileData.email}</p>}
               </div>
             </div>
-            <Link href="/edit"
+            <Link prefetch={false} href="/edit"
               className="px-4 py-2 rounded-lg border text-sm font-semibold transition-colors"
               style={{ backgroundColor: theme.colors.primary.light + '20', borderColor: theme.colors.primary.DEFAULT, color: theme.colors.primary.DEFAULT }}>
               Edit
@@ -351,7 +351,7 @@ export default function SettingsPage() {
         <div className="mb-6">
           <h2 className="text-base font-semibold mb-2 px-1 text-gray-700">My Activity</h2>
           <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden divide-y divide-gray-100">
-            <Link href="/dashboard" className="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors">
+            <Link prefetch={false} href="/dashboard" className="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
                   style={{ backgroundColor: theme.colors.primary.DEFAULT + '15' }}>
@@ -365,7 +365,7 @@ export default function SettingsPage() {
               <ChevronRight size={20} className="text-gray-400" />
             </Link>
             {isRecruiter && (
-              <Link href="/dashboard/recruiter" className="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors">
+              <Link prefetch={false} href="/dashboard/recruiter" className="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
                     style={{ backgroundColor: theme.colors.accent.gold + '15' }}>
@@ -379,7 +379,7 @@ export default function SettingsPage() {
                 <ChevronRight size={20} className="text-gray-400" />
               </Link>
             )}
-            <Link href="/saved" className="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors">
+            <Link prefetch={false} href="/saved" className="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
                   style={{ backgroundColor: theme.colors.accent.blue + '15' }}>
@@ -392,7 +392,7 @@ export default function SettingsPage() {
               </div>
               <ChevronRight size={20} className="text-gray-400" />
             </Link>
-            <Link href="/invitations" className="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors">
+            <Link prefetch={false} href="/invitations" className="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
                   style={{ backgroundColor: theme.colors.primary.DEFAULT + '15' }}>
@@ -427,7 +427,7 @@ export default function SettingsPage() {
             <h2 className="text-base font-semibold mb-2 px-1 text-gray-700">Services</h2>
             <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
               {applyLinks.map((link, i) => (
-                <Link
+                <Link prefetch={false}
                   key={link.href}
                   href={link.href}
                   className={`flex items-center justify-between p-4 hover:bg-gray-50 transition-colors ${i < applyLinks.length - 1 ? 'border-b border-gray-100' : ''}`}
@@ -497,7 +497,7 @@ export default function SettingsPage() {
               { href: '/terms-of-service', icon: <HelpCircle size={20} style={{ color: theme.colors.text.secondary }} />, bg: theme.colors.text.secondary + '15', label: 'Terms of Service', desc: 'Read our terms and conditions' },
               { href: '/disclaimer', icon: <HelpCircle size={20} style={{ color: theme.colors.accent.gold }} />, bg: theme.colors.accent.gold + '15', label: 'Disclaimer', desc: 'Important legal disclaimers' },
             ].map((item, i, arr) => (
-              <Link key={item.href} href={item.href}
+              <Link prefetch={false} key={item.href} href={item.href}
                 className={`flex items-center justify-between p-4 hover:bg-gray-50 transition-colors ${i < arr.length - 1 ? 'border-b border-gray-100' : ''}`}>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: item.bg }}>{item.icon}</div>

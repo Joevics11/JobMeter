@@ -49,7 +49,7 @@ export default function ATSReviewPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <Link
+              <Link prefetch={false}
                 href="/tools"
                 className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
               >
@@ -199,7 +199,7 @@ export default function ATSReviewPage() {
               <span className="text-sm text-gray-500">– Build and optimize your CV</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <Link href="/cv" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
+              <Link prefetch={false} href="/cv" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#EFF6FF' }}>
                   <FileText size={20} style={{ color: '#2563EB' }} />
                 </div>
@@ -208,7 +208,7 @@ export default function ATSReviewPage() {
                   <p className="text-sm text-gray-500">Build professional CVs and cover letters in minutes</p>
                 </div>
               </Link>
-              <Link href="/tools/keyword-checker" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
+              <Link prefetch={false} href="/tools/keyword-checker" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#ECFDF5' }}>
                   <Search size={20} style={{ color: '#10B981' }} />
                 </div>
@@ -228,7 +228,7 @@ export default function ATSReviewPage() {
               <span className="text-sm text-gray-500">– Tools to help advance your career</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <Link href="/tools/interview" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
+              <Link prefetch={false} href="/tools/interview" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#F5F3FF' }}>
                   <MessageCircle size={20} style={{ color: '#8B5CF6' }} />
                 </div>
@@ -237,7 +237,7 @@ export default function ATSReviewPage() {
                   <p className="text-sm text-gray-500">Practice with personalized questions based on job descriptions</p>
                 </div>
               </Link>
-              <Link href="/tools/career" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
+              <Link prefetch={false} href="/tools/career" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#FFFBEB' }}>
                   <GraduationCap size={20} style={{ color: '#F59E0B' }} />
                 </div>
@@ -246,7 +246,7 @@ export default function ATSReviewPage() {
                   <p className="text-sm text-gray-500">Get personalized career guidance and advice</p>
                 </div>
               </Link>
-              <Link href="/tools/role-finder" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
+              <Link prefetch={false} href="/tools/role-finder" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#ECFEFF' }}>
                   <Search size={20} style={{ color: '#06B6D4' }} />
                 </div>
@@ -255,7 +255,7 @@ export default function ATSReviewPage() {
                   <p className="text-sm text-gray-500">Discover new career paths based on your skills</p>
                 </div>
               </Link>
-              <Link href="/tools/quiz" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
+              <Link prefetch={false} href="/tools/quiz" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#FDF2F8' }}>
                   <Brain size={20} style={{ color: '#EC4899' }} />
                 </div>
@@ -275,7 +275,7 @@ export default function ATSReviewPage() {
               <span className="text-sm text-gray-500">– Stay safe from job scams</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <Link href="/tools/scam-detector" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
+              <Link prefetch={false} href="/tools/scam-detector" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#FEF2F2' }}>
                   <Shield size={20} style={{ color: '#EF4444' }} />
                 </div>
@@ -284,7 +284,7 @@ export default function ATSReviewPage() {
                   <p className="text-sm text-gray-500">AI-powered analysis to detect job scams in any text</p>
                 </div>
               </Link>
-              <Link href="/tools/scam-checker" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
+              <Link prefetch={false} href="/tools/scam-checker" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#FEF2F2' }}>
                   <Shield size={20} style={{ color: '#DC2626' }} />
                 </div>
@@ -304,7 +304,7 @@ export default function ATSReviewPage() {
               <span className="text-sm text-gray-500">– Calculate and compare salaries</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <Link href="/tools/paye-calculator" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
+              <Link prefetch={false} href="/tools/paye-calculator" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#EFF6FF' }}>
                   <Calculator size={20} style={{ color: '#3B82F6' }} />
                 </div>

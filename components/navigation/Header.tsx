@@ -106,7 +106,7 @@ export default function Header() {
       >
         <div className="flex items-center justify-between h-16 px-4 md:px-6">
           {/* Logo */}
-          <Link href="/" className="text-xl font-bold" style={{ color: theme.colors.primary.DEFAULT }}>
+          <Link prefetch={false} href="/" className="text-xl font-bold" style={{ color: theme.colors.primary.DEFAULT }}>
             JobMeter
           </Link>
 
@@ -118,7 +118,7 @@ export default function Header() {
                 const Icon = item.icon;
                 const active = isActive(item.href);
                 return (
-                  <Link key={item.href} href={item.href} className={desktopLinkClass(active)} style={desktopLinkStyle(active)}>
+                  <Link prefetch={false} key={item.href} href={item.href} className={desktopLinkClass(active)} style={desktopLinkStyle(active)}>
                     <Icon size={18} className="hidden xl:block" />
                     <span className="text-sm font-medium">{item.label}</span>
                   </Link>
@@ -151,7 +151,7 @@ export default function Header() {
                     {employerNav.map((item) => {
                       const Icon = item.icon;
                       return (
-                        <Link
+                        <Link prefetch={false}
                           key={item.href}
                           href={item.href}
                           role="menuitem"
@@ -179,7 +179,7 @@ export default function Header() {
             {/* Desktop account area */}
             {!loading && isSignedIn && (
               <div className="hidden md:flex items-center gap-1 ml-1 pl-2 border-l" style={{ borderColor: theme.colors.border.DEFAULT }}>
-                <Link
+                <Link prefetch={false}
                   href="/dashboard"
                   className={desktopLinkClass(isActive('/dashboard'))}
                   style={desktopLinkStyle(isActive('/dashboard'))}
@@ -187,7 +187,7 @@ export default function Header() {
                   <LayoutDashboard size={18} className="hidden xl:block" />
                   <span className="text-sm font-medium">Dashboard</span>
                 </Link>
-                <Link
+                <Link prefetch={false}
                   href="/settings"
                   aria-label="Settings"
                   className={`relative p-2 rounded-lg transition-colors ${isActive('/settings') ? '' : 'hover:bg-gray-100'}`}
@@ -319,7 +319,7 @@ function MobileSection({
         const Icon = item.icon;
         const active = isActive(item.href);
         return (
-          <Link
+          <Link prefetch={false}
             key={item.href}
             href={item.href}
             onClick={onNavigate}

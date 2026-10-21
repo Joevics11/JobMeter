@@ -155,7 +155,7 @@ export default async function CompanyDirectoryPage({ searchParams }: Props) {
         <div className="text-white" style={{ backgroundColor: '#2563EB' }}>
           <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 py-6 sm:py-8 lg:py-12">
             <div className="mb-3 sm:mb-4">
-              <Link
+              <Link prefetch={false}
                 href="/jobs"
                 className="inline-flex items-center gap-1.5 sm:gap-2 text-white/80 hover:text-white transition-colors text-sm sm:text-base"
               >
@@ -185,7 +185,7 @@ export default async function CompanyDirectoryPage({ searchParams }: Props) {
         <div className="bg-white border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 py-2 sm:py-4">
             <nav className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-gray-600">
-              <Link href="/" className="hover:text-blue-600">Home</Link>
+              <Link prefetch={false} href="/" className="hover:text-blue-600">Home</Link>
               <span className="text-gray-400">/</span>
               <span className="text-gray-900 font-medium">Companies</span>
             </nav>
@@ -229,7 +229,7 @@ export default async function CompanyDirectoryPage({ searchParams }: Props) {
                 Search
               </button>
               {hasActiveFilter && (
-                <Link
+                <Link prefetch={false}
                   href="/company"
                   className="px-4 sm:px-6 py-2 sm:py-2.5 border border-gray-300 text-gray-700 text-sm sm:text-base rounded-lg hover:bg-gray-50 transition-colors font-medium whitespace-nowrap text-center"
                 >
@@ -250,7 +250,7 @@ export default async function CompanyDirectoryPage({ searchParams }: Props) {
                 </h2>
                 <p className="text-xs sm:text-sm text-gray-600">Register your company to attract top talent.</p>
               </div>
-              <Link
+              <Link prefetch={false}
                 href="/company/register"
                 className="w-1/2 sm:w-auto px-3 sm:px-6 py-2 sm:py-3 bg-blue-600 text-white text-sm sm:text-base rounded-lg hover:bg-blue-700 transition-colors font-medium whitespace-nowrap text-center"
               >
@@ -282,7 +282,7 @@ export default async function CompanyDirectoryPage({ searchParams }: Props) {
                 <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
                   {companies.map((company, index) => (
                     <React.Fragment key={company.id}>
-                      <Link
+                      <Link prefetch={false}
                         href={`/company/${company.slug}`}
                         className="bg-white rounded-lg shadow-sm border border-gray-200 p-3 sm:p-4 lg:p-6 hover:shadow-md hover:border-blue-300 transition-all"
                       >

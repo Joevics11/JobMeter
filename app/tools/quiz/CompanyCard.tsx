@@ -64,7 +64,7 @@ export default function CompanyCard({ company }: CompanyCardProps) {
   const showInitials = imgError || !imgLoaded;
 
   return (
-    <Link
+    <Link prefetch={false}
       href={`/tools/quiz/${slug}`}
       className="group flex flex-col items-center gap-2.5 bg-white rounded-2xl p-4 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
       style={{ border: '1px solid #E5E7EB' }}

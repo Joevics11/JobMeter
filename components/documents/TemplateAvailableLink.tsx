@@ -42,7 +42,7 @@ export default function TemplateAvailableLink({ documentTypeSlug, country }: Tem
   if (!available) return null;
 
   return (
-    <Link
+    <Link prefetch={false}
       href={`/documents/${documentTypeSlug}/${country}`}
       className="flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 text-blue-600 dark:text-blue-400 rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-blue-500/15 transition-colors"
     >

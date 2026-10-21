@@ -20,7 +20,7 @@ export default function QuizCrossLinks({ currentCompany }: { currentCompany: str
           <h3 className="text-sm font-bold text-gray-900 mb-3">Practice These Too</h3>
           <div className="flex flex-wrap gap-2">
             {related.map((company) => (
-              <Link
+              <Link prefetch={false}
                 key={company}
                 href={`/tools/quiz/${companyToSlug(company)}`}
                 className="px-3 py-1.5 rounded-full border border-gray-200 text-xs font-medium text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all"
@@ -35,19 +35,19 @@ export default function QuizCrossLinks({ currentCompany }: { currentCompany: str
       <div>
         <h3 className="text-sm font-bold text-gray-900 mb-3">Next Steps</h3>
         <div className="flex flex-wrap gap-2 text-sm">
-          <Link href={`/jobs?search=${encodeURIComponent(firstName)}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
+          <Link prefetch={false} href={`/jobs?search=${encodeURIComponent(firstName)}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
             {firstName} jobs <ArrowRight size={12} />
           </Link>
-          <Link href="/tools/interview" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
+          <Link prefetch={false} href="/tools/interview" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
             Interview practice <ArrowRight size={12} />
           </Link>
-          <Link href="/tools/ats-review" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
+          <Link prefetch={false} href="/tools/ats-review" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
             ATS CV review <ArrowRight size={12} />
           </Link>
-          <Link href="/cv-templates" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
+          <Link prefetch={false} href="/cv-templates" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
             CV templates <ArrowRight size={12} />
           </Link>
-          <Link href="/blog" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
+          <Link prefetch={false} href="/blog" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
             Career blog <ArrowRight size={12} />
           </Link>
         </div>

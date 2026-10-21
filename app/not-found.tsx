@@ -20,14 +20,14 @@ export default function NotFound() {
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Button asChild className="w-full sm:w-auto">
-            <Link href="/">
+            <Link prefetch={false} href="/">
               <Home className="mr-2 h-4 w-4" />
               Go Home
             </Link>
           </Button>
           
           <Button variant="outline" asChild className="w-full sm:w-auto">
-            <Link href="/jobs">
+            <Link prefetch={false} href="/jobs">
               <Search className="mr-2 h-4 w-4" />
               Browse Jobs
             </Link>

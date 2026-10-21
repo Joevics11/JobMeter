@@ -61,14 +61,14 @@ function BlogCard({ post, formatDate }: { post: BlogPost; formatDate: (d: string
   return (
     <article className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-gray-200 flex flex-col">
       {post.featured_image_url && (
-        <Link href={`/blog/${post.slug}`}>
+        <Link prefetch={false} href={`/blog/${post.slug}`}>
           <div className="relative w-full h-48 bg-gray-200">
             <Image src={post.featured_image_url} alt={post.title} fill className="object-cover" />
           </div>
         </Link>
       )}
       <div className="p-6 flex-1 flex flex-col">
-        <Link href={`/blog/${post.slug}`}>
+        <Link prefetch={false} href={`/blog/${post.slug}`}>
           <h3 className="text-xl font-bold text-gray-900 mb-2 hover:text-blue-600 transition-colors line-clamp-2">
             {post.title}
           </h3>
@@ -89,7 +89,7 @@ function BlogCard({ post, formatDate }: { post: BlogPost; formatDate: (d: string
               </div>
             )}
           </div>
-          <Link href={`/blog/${post.slug}`} className="flex items-center gap-1 text-blue-600 hover:text-blue-700 font-medium text-sm">
+          <Link prefetch={false} href={`/blog/${post.slug}`} className="flex items-center gap-1 text-blue-600 hover:text-blue-700 font-medium text-sm">
             Read <ArrowRight size={16} />
           </Link>
         </div>
@@ -124,7 +124,7 @@ export default async function BlogPage() {
         <div className="bg-white border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <nav className="flex items-center gap-2 text-sm text-gray-600">
-              <Link href="/" className="hover:text-blue-600">Home</Link>
+              <Link prefetch={false} href="/" className="hover:text-blue-600">Home</Link>
               <span>/</span>
               <span className="text-gray-900 font-medium">Blog</span>
             </nav>

@@ -52,7 +52,7 @@ export default function RolePageClient({ page }: { page: CoverLetterRolePage }) 
       <main className="max-w-5xl mx-auto px-4 py-6 pb-28">
         <div className="flex items-center justify-between mb-4 text-sm text-muted-foreground">
           <span>{page.role_label}</span>
-          <Link href="/cover-letter-templates/history" className="text-blue-600 font-medium">Cover Letter History</Link>
+          <Link prefetch={false} href="/cover-letter-templates/history" className="text-blue-600 font-medium">Cover Letter History</Link>
         </div>
 
         <h1 className="text-3xl font-bold mb-4">
@@ -101,22 +101,22 @@ export default function RolePageClient({ page }: { page: CoverLetterRolePage }) 
         <section className="mb-10 pt-8 border-t border-border">
           <h2 className="text-lg font-bold mb-4">Next Steps</h2>
           <div className="flex flex-wrap gap-3 text-sm">
-            <Link
+            <Link prefetch={false}
               href={`/jobs?search=${encodeURIComponent(page.role_label)}`}
               className="px-4 py-2 rounded-full border border-border text-muted-foreground hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all"
             >
               {page.role_label} jobs
             </Link>
-            <Link href="/cv-templates" className="px-4 py-2 rounded-full border border-border text-muted-foreground hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
+            <Link prefetch={false} href="/cv-templates" className="px-4 py-2 rounded-full border border-border text-muted-foreground hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
               Build a matching CV
             </Link>
-            <Link href="/tools/interview" className="px-4 py-2 rounded-full border border-border text-muted-foreground hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
+            <Link prefetch={false} href="/tools/interview" className="px-4 py-2 rounded-full border border-border text-muted-foreground hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
               Practice interview questions
             </Link>
-            <Link href="/cover-letter-templates" className="px-4 py-2 rounded-full border border-border text-muted-foreground hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
+            <Link prefetch={false} href="/cover-letter-templates" className="px-4 py-2 rounded-full border border-border text-muted-foreground hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
               Browse all cover letter templates
             </Link>
-            <Link href="/blog" className="px-4 py-2 rounded-full border border-border text-muted-foreground hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
+            <Link prefetch={false} href="/blog" className="px-4 py-2 rounded-full border border-border text-muted-foreground hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
               Career advice
             </Link>
           </div>
@@ -159,10 +159,10 @@ export default function RolePageClient({ page }: { page: CoverLetterRolePage }) 
               >
                 Quick Create
               </button>
-              <Link href={`${base}&start=sample`} className="text-center border border-blue-600 text-blue-600 rounded-lg py-2.5 px-2 text-sm font-semibold">
+              <Link prefetch={false} href={`${base}&start=sample`} className="text-center border border-blue-600 text-blue-600 rounded-lg py-2.5 px-2 text-sm font-semibold">
                 Edit
               </Link>
-              <Link href={`${base}&start=blank`} className="text-center border border-border rounded-lg py-2.5 px-2 text-sm font-semibold text-foreground">
+              <Link prefetch={false} href={`${base}&start=blank`} className="text-center border border-border rounded-lg py-2.5 px-2 text-sm font-semibold text-foreground">
                 Clear
               </Link>
             </div>

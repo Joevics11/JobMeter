@@ -298,14 +298,14 @@ export default function BuildClient({
       <BackButton title={`Build Your ${roleLabel} CV`} href={roleSlug ? `/cv-templates/${roleSlug}` : '/cv-templates'} />
       <main className="max-w-3xl mx-auto px-4 py-6">
         <div className="flex items-center justify-end mb-4">
-          <Link href="/cv-templates/history" className="text-sm text-blue-600 font-medium">CV History</Link>
+          <Link prefetch={false} href="/cv-templates/history" className="text-sm text-blue-600 font-medium">CV History</Link>
         </div>
 
         {error && (
           <p className="text-red-600 text-sm mb-4">
             {error}
             {error.includes('No profile data found') && (
-              <> <Link href="/edit" className="underline font-medium">Complete your profile</Link> to use Quick Create.</>
+              <> <Link prefetch={false} href="/edit" className="underline font-medium">Complete your profile</Link> to use Quick Create.</>
             )}
           </p>
         )}

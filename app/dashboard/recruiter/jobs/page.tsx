@@ -88,7 +88,7 @@ export default function RecruiterDashboardPage() {
   return (
     <div className="min-h-screen bg-gray-50 py-8 px-4">
       <div className="max-w-3xl mx-auto">
-        <Link
+        <Link prefetch={false}
           href="/dashboard/recruiter"
           className="flex items-center gap-1.5 text-sm text-gray-500 mb-4 hover:underline"
         >
@@ -96,7 +96,7 @@ export default function RecruiterDashboardPage() {
         </Link>
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-xl font-semibold text-gray-900">Your jobs</h1>
-          <Link
+          <Link prefetch={false}
             href="/submit"
             className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-white text-sm font-medium"
             style={{ backgroundColor: theme.colors.primary.DEFAULT }}
@@ -139,14 +139,14 @@ export default function RecruiterDashboardPage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap justify-end">
-                    <Link
+                    <Link prefetch={false}
                       href={`/dashboard/recruiter/edit/${job.submissionId}`}
                       className="flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-lg border border-gray-200 hover:bg-gray-50"
                     >
                       <Pencil size={14} /> Edit
                     </Link>
                     {job.jobId && (
-                      <Link
+                      <Link prefetch={false}
                         href={`/dashboard/recruiter/jobs/${job.jobId}/applicants`}
                         className="flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-lg border border-gray-200 hover:bg-gray-50"
                       >

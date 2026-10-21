@@ -313,7 +313,7 @@ function RelatedLinks({ title, links }: { title: string; links: LinkRow[] }) {
       <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">{title}</p>
       <div className="flex flex-wrap gap-2">
         {links.map((link, i) => (
-          <Link key={i} href={`/category/${link.slug}`}
+          <Link prefetch={false} key={i} href={`/category/${link.slug}`}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 text-sm text-gray-600 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 transition-all">
             {link.label} <ArrowRight size={12} />
           </Link>
@@ -333,7 +333,7 @@ function ExpiredBadge() {
 
 function JobCard({ job }: { job: JobUI }) {
   return (
-    <Link href={`/jobs/${job.slug}`}
+    <Link prefetch={false} href={`/jobs/${job.slug}`}
       className={`group block rounded-xl border border-gray-100 bg-white p-4 shadow-sm hover:border-blue-200 hover:shadow-md transition-all duration-200 ${job.isExpired ? 'opacity-70' : ''}`}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
@@ -467,7 +467,7 @@ function JobsWidget({ page, rawJobs, loading }: { page: CategoryJobPage; rawJobs
       )}
 
       <div className="mt-8 text-center">
-        <Link href="/jobs"
+        <Link prefetch={false} href="/jobs"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors">
           Browse All Gulf Jobs <ChevronRight size={16} />
         </Link>
@@ -549,9 +549,9 @@ export default function CategoryPageClient({ page }: { page: CategoryJobPage }) 
       <div className="bg-white border-b border-gray-100">
         <div className="max-w-4xl mx-auto px-4 py-3">
           <nav className="flex items-center gap-1.5 text-xs text-gray-400">
-            <Link href="/" className="hover:text-blue-600 transition-colors">Home</Link>
+            <Link prefetch={false} href="/" className="hover:text-blue-600 transition-colors">Home</Link>
             <ChevronRight size={12} />
-            <Link href="/category" className="hover:text-blue-600 transition-colors">Categories</Link>
+            <Link prefetch={false} href="/category" className="hover:text-blue-600 transition-colors">Categories</Link>
             <ChevronRight size={12} />
             <span className="text-gray-600 truncate">{page.h1}</span>
           </nav>
@@ -715,7 +715,7 @@ export default function CategoryPageClient({ page }: { page: CategoryJobPage }) 
           <section className="mt-10">
             <div className="rounded-xl bg-blue-50 border border-blue-100 p-6">
               <Prose html={page.conclusion_html} />
-              <Link href="/jobs"
+              <Link prefetch={false} href="/jobs"
                 className="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors">
                 Browse All Gulf Jobs <ArrowRight size={16} />
               </Link>

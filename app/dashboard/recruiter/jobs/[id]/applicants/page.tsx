@@ -122,7 +122,7 @@ export default function ApplicantsPage() {
   return (
     <div className="min-h-screen bg-gray-50 py-8 px-4">
       <div className="max-w-3xl mx-auto">
-        <Link href="/dashboard/recruiter" className="flex items-center gap-1.5 text-sm text-gray-500 mb-4 hover:underline">
+        <Link prefetch={false} href="/dashboard/recruiter" className="flex items-center gap-1.5 text-sm text-gray-500 mb-4 hover:underline">
           <ArrowLeft size={15} /> Back to dashboard
         </Link>
         <h1 className="text-xl font-semibold text-gray-900 mb-4">
@@ -166,7 +166,7 @@ export default function ApplicantsPage() {
         ) : (
           <div className="space-y-3">
             {applicants.map((a) => (
-              <Link
+              <Link prefetch={false}
                 key={a.id}
                 href={`/dashboard/recruiter/jobs/${jobId}/applicants/${a.id}`}
                 className="block bg-white rounded-xl border border-gray-200 p-5 hover:border-gray-300 hover:shadow-sm transition-all"

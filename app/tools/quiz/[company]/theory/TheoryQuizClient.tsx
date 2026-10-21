@@ -207,7 +207,7 @@ export default function TheoryQuizClient({ company }: { company: string }) {
       <div className="min-h-screen" style={{ backgroundColor: theme.colors.background.muted }}>
         <div className="px-4 py-3" style={{ backgroundColor: theme.colors.primary.DEFAULT }}>
           <div className="max-w-4xl mx-auto">
-            <Link href={`/tools/quiz/${company.toLowerCase().replace(/\s+/g, '-')}`} className="flex items-center gap-2 text-white/80 hover:text-white text-sm">
+            <Link prefetch={false} href={`/tools/quiz/${company.toLowerCase().replace(/\s+/g, '-')}`} className="flex items-center gap-2 text-white/80 hover:text-white text-sm">
               <ArrowLeft size={18} />
               Back
             </Link>
@@ -232,7 +232,7 @@ export default function TheoryQuizClient({ company }: { company: string }) {
       <div className="min-h-screen" style={{ backgroundColor: theme.colors.background.muted }}>
         <div className="px-4 py-3" style={{ backgroundColor: theme.colors.primary.DEFAULT }}>
           <div className="max-w-4xl mx-auto flex items-center justify-between">
-            <Link href={`/tools/quiz/${company.toLowerCase().replace(/\s+/g, '-')}`} className="flex items-center gap-2 text-white/80 hover:text-white text-sm">
+            <Link prefetch={false} href={`/tools/quiz/${company.toLowerCase().replace(/\s+/g, '-')}`} className="flex items-center gap-2 text-white/80 hover:text-white text-sm">
               <ArrowLeft size={18} />
               Exit
             </Link>
@@ -337,7 +337,7 @@ export default function TheoryQuizClient({ company }: { company: string }) {
       {/* Header */}
       <div className="px-4 py-3 sticky top-0 z-10" style={{ backgroundColor: theme.colors.primary.DEFAULT }}>
         <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <Link href={`/tools/quiz/${company.toLowerCase().replace(/\s+/g, '-')}`} className="flex items-center gap-2 text-white/80 hover:text-white text-sm">
+          <Link prefetch={false} href={`/tools/quiz/${company.toLowerCase().replace(/\s+/g, '-')}`} className="flex items-center gap-2 text-white/80 hover:text-white text-sm">
             <ArrowLeft size={18} />
             Exit
           </Link>

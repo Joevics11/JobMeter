@@ -162,7 +162,7 @@ export default function ApplyPage() {
             Your application for <span className="font-medium">{job.title}</span>
             {companyName ? ` at ${companyName}` : ''} has been sent.
           </p>
-          <Link href="/dashboard/applications" className="text-blue-600 font-medium hover:underline">
+          <Link prefetch={false} href="/dashboard/applications" className="text-blue-600 font-medium hover:underline">
             View your applications
           </Link>
         </div>
@@ -179,7 +179,7 @@ export default function ApplyPage() {
           <p className="text-gray-600 mb-6">
             You already have an application on file for <span className="font-medium">{job.title}</span>.
           </p>
-          <Link href="/jobs" className="text-blue-600 font-medium hover:underline">
+          <Link prefetch={false} href="/jobs" className="text-blue-600 font-medium hover:underline">
             Browse more jobs
           </Link>
         </div>
@@ -198,7 +198,7 @@ export default function ApplyPage() {
             This employer requires applicants to pass a short screening quiz for{' '}
             <span className="font-medium">{job.title}</span> before applying.
           </p>
-          <Link
+          <Link prefetch={false}
             href={`/screening/${jobId}`}
             className="inline-block px-6 py-3 rounded-lg text-white font-medium"
             style={{ backgroundColor: theme.colors.primary.DEFAULT }}

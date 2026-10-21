@@ -291,7 +291,7 @@ export default function CareerPage() {
         <div className="bg-white border-b border-gray-200 sticky top-0 z-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div className="flex items-center gap-4">
-              <Link href="/tools" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+              <Link prefetch={false} href="/tools" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
                 <ArrowLeft size={20} className="text-gray-600" />
               </Link>
               <div>
@@ -390,7 +390,7 @@ export default function CareerPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <Link href="/tools" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+              <Link prefetch={false} href="/tools" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
                 <ArrowLeft size={20} className="text-gray-600" />
               </Link>
               <div>

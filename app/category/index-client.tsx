@@ -19,7 +19,7 @@ function CategoryRow({ page }: { page: CategoryPageMeta }) {
     : [page.filter_city, page.filter_country].filter(Boolean).join(', ') || page.filter_country;
 
   return (
-    <Link
+    <Link prefetch={false}
       href={`/category/${page.slug}`}
       className="group flex items-center gap-4 py-3.5 px-1 border-b border-gray-100 last:border-b-0 hover:bg-gray-50 transition-colors"
     >
@@ -96,7 +96,7 @@ export default function CategoryIndexClient({ groups }: { groups: GroupedCategor
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-3xl mx-auto px-4 pt-8 pb-16">
         <nav className="flex items-center gap-1.5 text-xs text-gray-400 mb-6">
-          <Link href="/" className="hover:text-blue-600 transition-colors">Home</Link>
+          <Link prefetch={false} href="/" className="hover:text-blue-600 transition-colors">Home</Link>
           <ChevronRight size={12} />
           <span className="text-gray-600">Categories</span>
         </nav>
@@ -167,7 +167,7 @@ export default function CategoryIndexClient({ groups }: { groups: GroupedCategor
             <h2 className="font-bold text-gray-900">Looking for something specific?</h2>
             <p className="text-sm text-gray-500">Browse every open role on the job board, updated daily.</p>
           </div>
-          <Link
+          <Link prefetch={false}
             href="/jobs"
             className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors shrink-0"
           >

@@ -86,9 +86,9 @@ export default function MyDocumentsClient() {
     <div className="min-h-screen bg-background">
       <div className="max-w-screen-lg mx-auto px-4 sm:px-6 py-6 space-y-6">
         <nav className="flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-foreground">Home</Link>
+          <Link prefetch={false} href="/" className="hover:text-foreground">Home</Link>
           <span>/</span>
-          <Link href="/documents" className="hover:text-foreground">Documents</Link>
+          <Link prefetch={false} href="/documents" className="hover:text-foreground">Documents</Link>
           <span>/</span>
           <span className="text-foreground font-medium">My Documents</span>
         </nav>
@@ -109,9 +109,9 @@ export default function MyDocumentsClient() {
           <div className="bg-card border border-dashed border-border rounded-xl p-8 text-center space-y-3">
             <p className="text-sm text-muted-foreground">You haven&apos;t saved any documents on this browser yet.</p>
             <div className="flex items-center justify-center gap-3">
-              <Link href="/documents" className="text-sm font-semibold text-blue-500 hover:underline">Browse Templates</Link>
+              <Link prefetch={false} href="/documents" className="text-sm font-semibold text-blue-500 hover:underline">Browse Templates</Link>
               <span className="text-muted-foreground">·</span>
-              <Link href="/tools/document-generator" className="text-sm font-semibold text-blue-500 hover:underline">Try AI Writer</Link>
+              <Link prefetch={false} href="/tools/document-generator" className="text-sm font-semibold text-blue-500 hover:underline">Try AI Writer</Link>
             </div>
           </div>
         ) : (

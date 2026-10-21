@@ -159,7 +159,7 @@ export default function CompanyRegisterPage() {
       {/* Header */}
       <div style={{ backgroundColor: '#2563EB' }} className="text-white pt-12 pb-8 px-6">
         <div className="max-w-3xl mx-auto">
-          <Link
+          <Link prefetch={false}
             href="/"
             className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6"
           >

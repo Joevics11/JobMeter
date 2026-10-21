@@ -386,7 +386,7 @@ export default function SavedPage() {
       }
 
       items.push(
-        <Link key={job.id} href={`/jobs/${job.id}`}>
+        <Link prefetch={false} key={job.id} href={`/jobs/${job.id}`}>
           <div className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1 min-w-0">

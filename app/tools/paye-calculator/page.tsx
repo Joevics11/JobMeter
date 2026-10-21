@@ -16,7 +16,7 @@ export default function PAYECalculatorPage() {
         style={{ backgroundColor: theme.colors.primary.DEFAULT }}
       >
         <div className="max-w-4xl mx-auto">
-          <Link href="/tools" className="text-sm text-white/80 hover:text-white transition-colors self-start inline-block mb-2">
+          <Link prefetch={false} href="/tools" className="text-sm text-white/80 hover:text-white transition-colors self-start inline-block mb-2">
             ← Back to Tools
           </Link>
           <h1 className="text-2xl font-bold" style={{ color: theme.colors.text.light }}>

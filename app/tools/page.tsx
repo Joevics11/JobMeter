@@ -168,7 +168,7 @@ export default function ToolsPage() {
                     {category.tools.map((tool) => {
                       const Icon = tool.icon;
                       return (
-                        <Link
+                        <Link prefetch={false}
                           key={tool.id}
                           href={tool.route || '#'}
                           className="bg-white rounded-2xl p-5 shadow-sm hover:shadow-lg transition-all duration-200 flex items-start gap-4 group"

@@ -71,7 +71,7 @@ export default function DocumentsIndexClient({ templates }: DocumentsIndexClient
     <div className="space-y-6">
       {/* My Documents entry point */}
       <div className="flex justify-end">
-        <Link
+        <Link prefetch={false}
           href="/documents/my-documents"
           className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 border border-blue-600 text-white text-sm font-semibold rounded-lg px-4 py-2 transition-colors"
         >
@@ -147,7 +147,7 @@ export default function DocumentsIndexClient({ templates }: DocumentsIndexClient
 
 function TemplateCard({ e, showUpdated }: { e: EnrichedTemplate; showUpdated?: boolean }) {
   return (
-    <Link
+    <Link prefetch={false}
       href={`/documents/${e.row.document_type}/${e.row.country}`}
       className="bg-card border border-border hover:border-foreground/30 rounded-xl p-4 transition-colors"
     >
