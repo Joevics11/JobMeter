@@ -127,8 +127,9 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Only /jobs has logic now (slug check + SG block). /company was only
+    // Job detail pages only (/jobs/<slug>, /jobs/<country>/<slug>). The bare /jobs list is
+    // a static page (app/jobs/page.tsx) and must NOT invoke middleware. /company was only
     // used by the rate limiter, so it no longer invokes middleware at all.
-    '/jobs/:path*',
+    '/jobs/:path+',
   ],
 };
