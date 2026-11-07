@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import Script from 'next/script';
+// import Script from 'next/script'; // AdSense disabled 2026-10-31 (only used by the AdSense script below)
 import BottomNavigation from '@/components/navigation/BottomNavigation';
 import Header from '@/components/navigation/Header';
 import Footer from '@/components/navigation/Footer';
@@ -156,7 +156,8 @@ export default function RootLayoutClient({
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: theme.colors.background.DEFAULT }}>
-      {/* Google AdSense — re-enabled 2026-10-17 with the October ad units. */}
+      {/* Google AdSense DISABLED 2026-10-31 (switched off for now).
+          To re-enable: restore the `import Script from 'next/script'` line at the top and uncomment this block.
       {shouldLoadAds && adsUnlocked && !jobAdsBlocked && (
         <Script
           async
@@ -165,6 +166,7 @@ export default function RootLayoutClient({
           crossOrigin="anonymous"
         />
       )}
+      */}
 
       {/* Top header with the mobile menu — shown on every page */}
       <Header />
