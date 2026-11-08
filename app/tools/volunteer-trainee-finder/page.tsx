@@ -26,7 +26,7 @@ const FAQ = [
   },
   {
     q: 'How do I post a listing?',
-    a: 'Go to Post a Job, choose Volunteer or Trainee at the top of the form, and fill in the details. Volunteer and trainee listings are non-paid, so no salary is shown.',
+    a: 'Go to Post a Job, choose Volunteer / Trainee at the top of the form, and fill in the details. Volunteer and trainee listings are non-paid, so no salary is shown.',
   },
 ];
 
