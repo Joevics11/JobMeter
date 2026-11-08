@@ -451,7 +451,7 @@ export default function HomePage({ jobs: initialJobs, blogPosts, companies = [] 
         {/* ── AD 1: Top banner — high visibility after hero ── */}
         <section className="px-6 py-4" style={{ backgroundColor: theme.colors.background.muted }}>
           <div className="max-w-4xl mx-auto">
-            <AdUnit slot="5366052830" format="auto" />
+            <AdUnit slot="1719496414" format="auto" />
           </div>
         </section>
 
@@ -651,7 +651,7 @@ export default function HomePage({ jobs: initialJobs, blogPosts, companies = [] 
         {/* ── AD 2: In-article mid-page — natural break before countries ── */}
         <section className="px-6 py-4 bg-white">
           <div className="max-w-4xl mx-auto">
-            <AdUnit slot="3647892463" format="fluid" layout="in-article" />
+            <AdUnit slot="3150008485" format="fluid" layout="in-article" />
           </div>
         </section>
 
@@ -831,7 +831,7 @@ export default function HomePage({ jobs: initialJobs, blogPosts, companies = [] 
         {/* ── AD 3: Bottom banner — final impression before footer ── */}
         <section className="px-6 py-4 bg-gray-50">
           <div className="max-w-4xl mx-auto">
-            <AdUnit slot="1324981453" format="auto" />
+            <AdUnit slot="2733195180" format="auto" />
           </div>
         </section>
 

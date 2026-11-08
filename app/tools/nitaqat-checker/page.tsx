@@ -137,7 +137,7 @@ export default function NitaqatCheckerPage() {
 
         {/* Ad Unit */}
         <div className="max-w-6xl mx-auto px-6 pt-8">
-          <AdUnit slot="5366052830" format="auto" />
+          <AdUnit slot="1719496414" format="auto" />
         </div>
 
         {/* Container with text before the tool (Under the ad) */}

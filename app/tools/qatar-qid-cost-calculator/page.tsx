@@ -50,7 +50,7 @@ export default function QatarQIDCostPage() {
             <p className="mt-4 text-blue-100 text-lg">Doha • Al Rayyan • Al Wakrah • Lusail</p>
           </div>
         </div>
-        <div className="max-w-6xl mx-auto px-6 py-4"><AdUnit slot="5366052830" format="auto" /></div>
+        <div className="max-w-6xl mx-auto px-6 py-4"><AdUnit slot="1719496414" format="auto" /></div>
         <div className="max-w-6xl mx-auto px-6 pb-8">
           <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 px-8 py-5 shadow-sm">
             <p className="text-[15px] text-center leading-snug text-gray-600 dark:text-gray-400">
@@ -62,7 +62,7 @@ export default function QatarQIDCostPage() {
         <div className="max-w-6xl mx-auto px-6 pb-8"><QatarQIDCostCalculator />
 
         <RelatedToolsStrip /></div>
-        <div className="max-w-6xl mx-auto px-6 py-6"><AdUnit slot="1324981453" format="auto" /></div>
+        <div className="max-w-6xl mx-auto px-6 py-6"><AdUnit slot="2733195180" format="auto" /></div>
         <div className="max-w-6xl mx-auto px-6 pb-16">
           <div className="bg-white dark:bg-gray-900 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
             <div className="px-10 pt-10 pb-8">

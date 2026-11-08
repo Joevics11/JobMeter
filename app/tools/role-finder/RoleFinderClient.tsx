@@ -305,7 +305,7 @@ export default function RoleFinderClient() {
           </div>
 
           {/* ── [AD: between summary and role cards] ─────────────────── */}
-          <AdUnit slot="3647892463" format="fluid" layout="in-article" />
+          <AdUnit slot="3150008485" format="fluid" layout="in-article" />
 
           <div className="flex items-center gap-2 pt-2">
             <Target size={20} className="text-blue-600" />

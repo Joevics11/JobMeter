@@ -30,16 +30,16 @@ import { OrganizationSchema, WebSiteSchema } from '@/components/seo/StructuredDa
 // Placed by card position (1-based) on the list; the bottom display sits above pagination.
 type CardAd = { slot: string; format: 'auto' | 'fluid'; layout?: string; layoutKey?: string };
 const CARD_ADS: Record<number, CardAd> = {
-  1:  { slot: '5366052830', format: 'auto' },                                // October Display Ad 1
-  5:  { slot: '4791337767', format: 'fluid', layoutKey: '-6t+ed+2i-1n-4w' }, // in-feed 1
-  10: { slot: '3647892463', format: 'fluid', layout: 'in-article' },         // in-article 1
-  15: { slot: '1324981453', format: 'auto' },                                // October Display Ad 2
-  20: { slot: '3261888818', format: 'fluid', layoutKey: '-gw-3+1f-3d+2z' },  // in-feed 2
-  25: { slot: '7553232473', format: 'fluid', layout: 'in-article' },         // in-article 2
-  30: { slot: '7936375857', format: 'auto' },                                // October Display Ad 3
+  1:  { slot: '1719496414', format: 'auto' },                                // November Banner ads 3
+  5:  { slot: '2541623491', format: 'fluid', layoutKey: '-6t+ed+2i-1n-4w' }, // in-feed 1
+  10: { slot: '3150008485', format: 'fluid', layout: 'in-article' },         // in-article 1
+  15: { slot: '2733195180', format: 'auto' },                                // November Banner ads 2
+  20: { slot: '4417636931', format: 'fluid', layoutKey: '-gw-3+1f-3d+2z' },  // in-feed 2
+  25: { slot: '8252940164', format: 'fluid', layout: 'in-article' },         // in-article 2
+  30: { slot: '8444511859', format: 'auto' },                                // November Banner ads  
 };
 const AD_SLOTS = {
-  BOTTOM: '4348484635', // October Display Ad 4 — above pagination
+  BOTTOM: '7131430189', // November Banner ads 5 — above pagination
 } as const;
 
 function renderCardAd(position: number, keyPrefix: string) {

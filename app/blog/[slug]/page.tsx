@@ -260,7 +260,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
               </div>
 
               <div className="mb-8 min-h-[280px] flex items-center justify-center bg-gray-50 rounded">
-                <AdUnit slot="5366052830" format="auto" />
+                <AdUnit slot="1719496414" format="auto" />
               </div>
 
               <BlogMarkdownRenderer content={hasMidContent ? contentTop : post.content} />
@@ -269,14 +269,14 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                 <>
                   <div className="my-10 w-full">
                     {/* Sept 2026 ad unit — fluid in-article */}
-                    <AdUnit slot="3261888818" format="fluid" layoutKey="-gw-3+1f-3d+2z" style={{ display: 'block' }} />
+                    <AdUnit slot="4417636931" format="fluid" layoutKey="-gw-3+1f-3d+2z" style={{ display: 'block' }} />
                   </div>
                   <BlogMarkdownRenderer content={contentBottom} />
                 </>
               )}
 
               <div className="my-10 min-h-[280px] flex items-center justify-center bg-gray-50 rounded">
-                <AdUnit slot="1324981453" format="auto" />
+                <AdUnit slot="2733195180" format="auto" />
               </div>
 
               {post.faqs && Array.isArray(post.faqs) && post.faqs.length > 0 && (

@@ -43,7 +43,7 @@ export default function ScamDetectorPage() {
 
       {/* Ad 1: Display Top - After How It Works */}
       <div className="px-6 py-6 max-w-4xl mx-auto">
-        <AdUnit slot="5366052830" format="auto" />
+        <AdUnit slot="1719496414" format="auto" />
       </div>
 
       <ScamDetectorClient />
@@ -153,7 +153,7 @@ export default function ScamDetectorPage() {
         </div>
 
         {/* Ad 4: Display Bottom */}
-        <AdUnit slot="1324981453" format="auto" />
+        <AdUnit slot="2733195180" format="auto" />
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org", "@type": "WebApplication", "name": "Job Scam Detector",

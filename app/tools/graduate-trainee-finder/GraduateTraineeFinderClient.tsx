@@ -503,7 +503,7 @@ export function GraduateTraineeFinderClient() {
       </div>
 
       <div className="mb-4">
-        <AdUnit slot="7936375857" format="auto" />
+        <AdUnit slot="8444511859" format="auto" />
       </div>
 
       {/* Results Summary */}
@@ -569,7 +569,7 @@ export function GraduateTraineeFinderClient() {
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="my-6">
-          <AdUnit slot="4348484635" format="auto" />
+          <AdUnit slot="7131430189" format="auto" />
         </div>
       )}
 

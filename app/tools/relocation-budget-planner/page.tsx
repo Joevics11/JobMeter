@@ -163,7 +163,7 @@ export default function RelocationBudgetPlannerPage() {
 
         {/* Top Ad */}
         <div className="max-w-6xl mx-auto px-6 py-6">
-          <AdUnit slot="5366052830" format="auto" />
+          <AdUnit slot="1719496414" format="auto" />
         </div>
 
         {/* Global Intro */}
@@ -184,7 +184,7 @@ export default function RelocationBudgetPlannerPage() {
 
         {/* Middle Ad */}
         <div className="max-w-6xl mx-auto px-6 py-8">
-          <AdUnit slot="3647892463" format="fluid" layout="in-article" />
+          <AdUnit slot="3150008485" format="fluid" layout="in-article" />
         </div>
 
         {/* SEO & EDUCATIONAL CONTENT (Expanded to ~2000 words) */}
@@ -347,7 +347,7 @@ export default function RelocationBudgetPlannerPage() {
 
         {/* Bottom Ad */}
         <div className="max-w-6xl mx-auto px-6 pb-16">
-          <AdUnit slot="1324981453" format="auto" />
+          <AdUnit slot="2733195180" format="auto" />
         </div>
       </div>
     </>

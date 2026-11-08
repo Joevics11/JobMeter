@@ -120,8 +120,8 @@ export default async function CompanyQuizPage({ params }: Props) {
 
         {/* ── Right: Desktop sidebar ads ──────────────────────────────── */}
         <aside className="hidden lg:flex flex-col gap-6 w-[300px] shrink-0 sticky top-20 pt-6">
-          <AdUnit slot="5366052830" format="auto" style={{ display: 'block', width: '300px', minHeight: '250px' }} />
-          <AdUnit slot="1324981453" format="auto" style={{ display: 'block', width: '300px', minHeight: '250px' }} />
+          <AdUnit slot="1719496414" format="auto" style={{ display: 'block', width: '300px', minHeight: '250px' }} />
+          <AdUnit slot="2733195180" format="auto" style={{ display: 'block', width: '300px', minHeight: '250px' }} />
         </aside>
       </div>
 

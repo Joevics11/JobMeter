@@ -66,7 +66,7 @@ export default async function EntryLevelFinderPage() {
 
       <EntryLevelFinderClient />
 
-      <AdUnit slot="5366052830" format="auto" />
+      <AdUnit slot="1719496414" format="auto" />
 
       <div className="px-4 md:px-6 py-6 max-w-7xl mx-auto">
         <div className="mt-12 mb-8">
@@ -141,7 +141,7 @@ export default async function EntryLevelFinderPage() {
           </article>
         </div>
 
-        <AdUnit slot="1324981453" format="auto" />
+        <AdUnit slot="2733195180" format="auto" />
 
         <script
           type="application/ld+json"

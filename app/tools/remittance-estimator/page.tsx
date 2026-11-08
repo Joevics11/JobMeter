@@ -148,7 +148,7 @@ export default function RemittanceEstimatorPage() {
 
         {/* Top Ad */}
         <div className="max-w-6xl mx-auto px-6 py-6">
-          <AdUnit slot="5366052830" format="auto" />
+          <AdUnit slot="1719496414" format="auto" />
         </div>
 
         {/* Condensed intro container */}
@@ -169,7 +169,7 @@ export default function RemittanceEstimatorPage() {
 
         {/* Middle Ad */}
         <div className="max-w-6xl mx-auto px-6 py-8">
-          <AdUnit slot="3647892463" format="fluid" layout="in-article" />
+          <AdUnit slot="3150008485" format="fluid" layout="in-article" />
         </div>
 
         {/* SEO & Educational Content */}

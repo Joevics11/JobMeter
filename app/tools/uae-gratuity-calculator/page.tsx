@@ -118,7 +118,7 @@ export default function UAEGratuityPage() {
 
         {/* Ad Unit Component */}
         <div className="mb-6">
-          <AdUnit slot="4348484635" format="auto" />
+          <AdUnit slot="7131430189" format="auto" />
         </div>
 
         {/* Summary Introduction Container */}

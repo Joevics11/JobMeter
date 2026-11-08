@@ -248,7 +248,7 @@ export default function SaudiVisaPage() {
 
         {/* Top Ad Area */}
         <div className="max-w-6xl mx-auto px-6 py-4">
-          <AdUnit slot="5366052830" format="auto" className="my-4" />
+          <AdUnit slot="1719496414" format="auto" className="my-4" />
         </div>
 
         {/* Condensed Intro Container */}
@@ -269,7 +269,7 @@ export default function SaudiVisaPage() {
 
         {/* Middle Ad Area */}
         <div className="max-w-6xl mx-auto px-6 py-4">
-          <AdUnit slot="3647892463" format="fluid" layout="in-article" className="my-6" />
+          <AdUnit slot="3150008485" format="fluid" layout="in-article" className="my-6" />
         </div>
 
         {/* Extended Strategic Search Layout */}
@@ -536,7 +536,7 @@ export default function SaudiVisaPage() {
 
         {/* Bottom Ad Area */}
         <div className="max-w-6xl mx-auto px-6 py-4">
-          <AdUnit slot="1324981453" format="auto" className="my-4" />
+          <AdUnit slot="2733195180" format="auto" className="my-4" />
         </div>
       </div>
     </>

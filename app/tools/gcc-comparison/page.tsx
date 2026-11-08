@@ -114,7 +114,7 @@ export default function GCCComparisonPage() {
 
         {/* Ad Unit - Exactly as per Sample */}
         <div className="max-w-6xl mx-auto px-6 py-4">
-          <AdUnit slot="1324981453" format="auto" />
+          <AdUnit slot="2733195180" format="auto" />
         </div>
 
  
@@ -204,7 +204,7 @@ export default function GCCComparisonPage() {
 
         {/* Bottom Ad Unit */}
         <div className="my-12">
-          <AdUnit slot="7936375857" format="auto" />
+          <AdUnit slot="8444511859" format="auto" />
         </div>
       </div>
     </>

@@ -137,7 +137,7 @@ export default function IqamaCostCalculatorPage() {
 
         {/* Top Ad Unit */}
         <div className="max-w-5xl mx-auto px-6 py-4">
-          <AdUnit slot="1324981453" format="auto" />
+          <AdUnit slot="2733195180" format="auto" />
         </div>
 
         {/* Intro Container - Before Tool */}
@@ -158,7 +158,7 @@ export default function IqamaCostCalculatorPage() {
 
         {/* Bottom Ad Unit */}
         <div className="max-w-5xl mx-auto px-6 py-6">
-          <AdUnit slot="7936375857" format="auto" />
+          <AdUnit slot="8444511859" format="auto" />
         </div>
 
 {/* SEO Content Section - Approx 2000 words */}

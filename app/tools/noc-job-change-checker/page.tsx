@@ -114,7 +114,7 @@ export default function NOCJobChangePage() {
 
         {/* Top Ad */}
         <div className="max-w-6xl mx-auto px-6 py-4">
-          <AdUnit slot="5366052830" format="auto" />
+          <AdUnit slot="1719496414" format="auto" />
         </div>
 
         {/* Condensed intro */}
@@ -137,7 +137,7 @@ export default function NOCJobChangePage() {
 
         {/* In-article Ad 1 */}
         <div className="max-w-6xl mx-auto px-6 py-8">
-          <AdUnit slot="3647892463" format="fluid" layout="in-article" />
+          <AdUnit slot="3150008485" format="fluid" layout="in-article" />
         </div>
 
 {/* SEO Content Section */}
@@ -315,7 +315,7 @@ export default function NOCJobChangePage() {
 
         {/* Bottom Ad */}
         <div className="py-8 border-t border-gray-200 dark:border-gray-800">
-          <AdUnit slot="1324981453" format="auto" />
+          <AdUnit slot="2733195180" format="auto" />
         </div>
       </div>
     </>
