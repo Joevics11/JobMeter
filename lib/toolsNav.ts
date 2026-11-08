@@ -23,6 +23,7 @@ export const TOOLS_NAV: ToolNavItem[] = [
   { id: 'graduate-trainee-finder', title: 'Graduate & Trainee Jobs', route: '/tools/graduate-trainee-finder', group: 'job-finders', groupTitle: 'Job Finders' },
   { id: 'internship-finder', title: 'Internship Finder', route: '/tools/internship-finder', group: 'job-finders', groupTitle: 'Job Finders' },
   { id: 'nysc-finder', title: 'NYSC Jobs', route: '/tools/nysc-finder', group: 'job-finders', groupTitle: 'Job Finders' },
+  { id: 'volunteer-trainee-finder', title: 'Volunteer & Trainee', route: '/tools/volunteer-trainee-finder', group: 'job-finders', groupTitle: 'Job Finders' },
   { id: 'accommodation-finder', title: 'Jobs with Accommodation', route: '/tools/accommodation-finder', group: 'job-finders', groupTitle: 'Job Finders' },
   { id: 'visa-finder', title: 'Jobs with Visa Sponsorship', route: '/tools/visa-finder', group: 'job-finders', groupTitle: 'Job Finders' },
   { id: 'scam-checker', title: 'Job Scam Checker', route: '/tools/scam-checker', group: 'safety-tools', groupTitle: 'Safety Tools' },

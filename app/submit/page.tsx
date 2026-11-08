@@ -55,6 +55,12 @@ export default function SubmitJobPage() {
   const [pastedContent, setPastedContent] = useState('');
   const [submissionNotes, setSubmissionNotes] = useState('');
   const [applyInApp, setApplyInApp] = useState(false);
+  // Volunteer / Trainee listings are non-paid and in-app only.
+  const [listingType, setListingType] = useState<'job' | 'volunteer' | 'trainee'>('job');
+  const [stipendType, setStipendType] = useState<'none' | 'allowance'>('none');
+  const [durationText, setDurationText] = useState('');
+  const [offersCertificate, setOffersCertificate] = useState(false);
+  const isNonPaid = listingType !== 'job';
   const [applicationQuestions, setApplicationQuestions] = useState<string[]>([]);
   const MAX_APPLICATION_QUESTIONS = 10;
   const [quizObjective, setQuizObjective] = useState(false);
@@ -179,6 +185,30 @@ export default function SubmitJobPage() {
       });
     } catch (e) {
       console.error('Failed to attach screening config:', e);
+    }
+  };
+
+  // Same follow-up-patch pattern as attachScreeningConfig: the submit-job edge
+  // function doesn't know about listing_type, so tag the row it just created.
+  const attachListingType = async () => {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) return;
+      await fetch('/api/recruiter/attach-listing-type', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({
+          listingType,
+          stipendType,
+          durationText: durationText.trim(),
+          offersCertificate,
+        }),
+      });
+    } catch (e) {
+      console.error('Failed to attach listing type:', e);
     }
   };
 
@@ -377,11 +407,11 @@ Company: ${companyName}
 Company Website: ${selectedCompany?.website_url || 'Not specified'}
 Location: ${jobData.city.trim()}, ${jobData.state.trim()}
 Remote: ${jobData.remote ? 'Yes' : 'No'}
-Employment Type: ${jobData.employmentType || 'Not specified'}
+Employment Type: ${isNonPaid ? (listingType === 'volunteer' ? 'Volunteer (unpaid)' : 'Trainee (unpaid training programme)') : (jobData.employmentType || 'Not specified')}
 Experience Level: ${jobData.experienceLevel || 'Not specified'}
 Sector: ${jobData.sector}
 Skills Required: ${jobData.skills.trim()}
-Salary Range: ${jobData.salaryMin && jobData.salaryMax ? `${jobData.currency} ${jobData.salaryMin} - ${jobData.salaryMax} ${jobData.period}` : 'Not specified'}
+Salary Range: ${isNonPaid ? 'None - this is an unpaid ' + listingType + ' listing. Do not invent a salary.' : (jobData.salaryMin && jobData.salaryMax ? `${jobData.currency} ${jobData.salaryMin} - ${jobData.salaryMax} ${jobData.period}` : 'Not specified')}${isNonPaid && stipendType === 'allowance' ? '\nStipend: Small allowance offered (not a salary)' : ''}${isNonPaid && durationText.trim() ? '\nDuration: ' + durationText.trim() : ''}${isNonPaid && offersCertificate ? '\nCertificate of completion offered' : ''}
 Description: ${jobData.description.trim()}
 Responsibilities: ${jobData.responsibilities.trim() || 'Not specified'}
 Qualifications: ${jobData.qualifications.trim() || 'Not specified'}
@@ -408,9 +438,10 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
           companyName: (postAnonymously || !selectedCompanyId) ? 'Confidential Employer' : companyName,
           companyWebsite: (postAnonymously || !selectedCompanyId) ? null : (selectedCompany?.website_url || null),
           postAnonymously: postAnonymously || !selectedCompanyId,
-          applyInApp,
+          applyInApp: applyInApp || isNonPaid,
           screeningEnabled: applyInApp && screeningEnabled,
           screeningIncludesWritten: applyInApp && screeningEnabled && screeningIncludesWritten,
+          listingType,
         }),
       });
 
@@ -428,6 +459,9 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
 
       if (applyInApp && user) {
         await attachScreeningConfig(user.id);
+      }
+      if (isNonPaid && user) {
+        await attachListingType();
       }
 
       setShowSuccessModal(true);
@@ -594,6 +628,71 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
 
         {activeTab === 'form' ? (
           <div className="space-y-8">
+            {/* Listing type */}
+            <section className="bg-white rounded-2xl p-6 sm:p-7 shadow-md shadow-gray-200/60 border border-gray-100/80">
+              <h2 className="text-xl font-bold text-gray-900 mb-1">What are you posting?</h2>
+              <div className="flex flex-wrap gap-2 mt-3">
+                {([
+                  ['job', 'Job'],
+                  ['volunteer', 'Volunteer'],
+                  ['trainee', 'Trainee / Training'],
+                ] as const).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => {
+                      setListingType(value);
+                      if (value !== 'job') {
+                        // Non-paid listings are in-app only: no external links, no salary.
+                        setApplyInApp(true);
+                        setJobData((prev) => ({ ...prev, applicationEmail: '', applicationUrl: '', applicationPhone: '', salaryMin: '', salaryMax: '', employmentType: '' }));
+                      }
+                    }}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                      listingType === value ? 'text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    }`}
+                    style={listingType === value ? { backgroundColor: theme.colors.primary.DEFAULT } : {}}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              {isNonPaid && (
+                <div className="mt-4 space-y-4">
+                  <p className="text-xs text-gray-500">
+                    Volunteer and trainee listings are non-paid. Candidates apply directly on JobMeter, and no salary is shown.
+                    You can offer a small allowance, a certificate or mentorship. Candidates must never be asked to pay to apply.
+                  </p>
+                  <div>
+                    <label className="block text-sm font-semibold mb-2 text-gray-900">Duration</label>
+                    <Input
+                      placeholder="e.g., 3 months, weekends only"
+                      value={durationText}
+                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDurationText(e.target.value)}
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center gap-4 text-sm text-gray-700">
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={stipendType === 'allowance'}
+                        onChange={(e) => setStipendType(e.target.checked ? 'allowance' : 'none')}
+                      />
+                      Small allowance offered
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={offersCertificate}
+                        onChange={(e) => setOffersCertificate(e.target.checked)}
+                      />
+                      Certificate of completion
+                    </label>
+                  </div>
+                </div>
+              )}
+            </section>
+
             {/* Job Details */}
             <section className="bg-white rounded-2xl p-6 sm:p-7 shadow-md shadow-gray-200/60 border border-gray-100/80">
               <div className="flex items-center gap-2.5 mb-4">
@@ -741,6 +840,7 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
                   />
                 </div>
 
+                {!isNonPaid && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-semibold mb-2 text-gray-900">Min Salary</label>
@@ -761,6 +861,7 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
                     />
                   </div>
                 </div>
+                )}
               </div>
             </section>
 
@@ -940,7 +1041,8 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
           <label className="flex items-center gap-2 text-sm text-gray-700">
             <input
               type="checkbox"
-              checked={applyInApp}
+              checked={applyInApp || isNonPaid}
+              disabled={isNonPaid}
               onChange={(e) => {
                 setApplyInApp(e.target.checked);
                 if (e.target.checked) {
@@ -958,7 +1060,7 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
                 }
               }}
             />
-            Let candidates apply directly on JobMeter
+            Let candidates apply directly on JobMeter{isNonPaid ? ' (required for volunteer & trainee listings)' : ''}
           </label>
 
           {applyInApp && (
@@ -1403,6 +1505,10 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
                 });
                 setPastedContent('');
                 setSubmissionNotes('');
+                setListingType('job');
+                setStipendType('none');
+                setDurationText('');
+                setOffersCertificate(false);
                 setActiveTab('form');
               }}
               variant="outline"

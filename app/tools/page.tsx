@@ -3,8 +3,7 @@ import Link from 'next/link';
 import {
   FileText, FileCheck, Search, Shield, Calculator, MessageCircle, GraduationCap, ArrowRight, Briefcase, Brain,
   Globe, MapPin, DollarSign, Plane, Home, BookOpen, Award, BarChart2, Users, RefreshCw, CreditCard, Landmark,
-  Star, TrendingUp, ClipboardList, CheckSquare, Navigation, Flag, Wallet, Wifi, Rocket, FileSignature, Sparkles
-} from 'lucide-react';
+  Star, TrendingUp, ClipboardList, CheckSquare, Navigation, Flag, Wallet, Wifi, Rocket, FileSignature, Sparkles, HeartHandshake } from 'lucide-react';
 import { theme } from '@/lib/theme';
 import { Metadata } from 'next';
 import AdUnit from '@/components/ads/AdUnit';
@@ -68,6 +67,7 @@ export default function ToolsPage() {
         { id: 'remote-jobs-finder', title: 'Remote Jobs', description: 'Find remote job opportunities in Nigeria and worldwide', icon: Wifi, color: '#06B6D4', route: '/tools/remote-jobs-finder' },
         { id: 'entry-level-finder', title: 'Entry Level Jobs', description: 'Find entry-level job opportunities to start your career', icon: Rocket, color: '#0EA5E9', route: '/tools/entry-level-finder' },
         { id: 'graduate-trainee-finder', title: 'Graduate & Trainee Jobs', description: 'Find graduate trainee programmes at top companies', icon: GraduationCap, color: '#8B5CF6', route: '/tools/graduate-trainee-finder' },
+        { id: 'volunteer-trainee-finder', title: 'Volunteer & Trainee', description: 'Non-paid volunteer and trainee opportunities posted by organisations — apply in-app', icon: HeartHandshake, color: '#EC4899', route: '/tools/volunteer-trainee-finder' },
         { id: 'internship-finder', title: 'Internship Finder', description: 'Find internship opportunities to kickstart your career', icon: Briefcase, color: '#2563EB', route: '/tools/internship-finder' },
         { id: 'nysc-finder', title: 'NYSC Jobs', description: 'Find job opportunities for NYSC corpers', icon: Award, color: '#10B981', route: '/tools/nysc-finder' },
         { id: 'accommodation-finder', title: 'Jobs with Accommodation', description: 'Find jobs that include housing or accommodation', icon: Home, color: '#F59E0B', route: '/tools/accommodation-finder' },

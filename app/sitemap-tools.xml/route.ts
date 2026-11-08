@@ -16,6 +16,7 @@ const tools = [
   { slug: 'accommodation-finder', name: 'Accommodation Finder' },
   { slug: 'nysc-finder', name: 'NYSC Job Finder' },
   { slug: 'graduate-trainee-finder', name: 'Graduate Trainee Finder' },
+  { slug: 'volunteer-trainee-finder', name: 'Volunteer & Trainee Opportunities' },
   { slug: 'entry-level-finder', name: 'Entry Level Jobs Finder' },
   { slug: 'visa-finder', name: 'Visa Sponsorship Jobs Finder' },
   { slug: 'quiz', name: 'Company Quiz Platform' },
