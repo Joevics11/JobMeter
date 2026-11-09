@@ -26,7 +26,7 @@ import { COUNTRIES } from '@/lib/countries';
 
 import { OrganizationSchema, WebSiteSchema } from '@/components/seo/StructuredData';
 
-// ─── Ad units (October 2026 set — each unit is used at most once per page) ────
+// ─── Ad units (November 2026 set — each unit is used at most once per page) ────
 // Placed by card position (1-based) on the list; the bottom display sits above pagination.
 type CardAd = { slot: string; format: 'auto' | 'fluid'; layout?: string; layoutKey?: string };
 const CARD_ADS: Record<number, CardAd> = {

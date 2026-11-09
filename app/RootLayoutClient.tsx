@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-// import Script from 'next/script'; // AdSense disabled 2026-10-31 (only used by the AdSense script below)
+import Script from 'next/script';
 import BottomNavigation from '@/components/navigation/BottomNavigation';
 import Header from '@/components/navigation/Header';
 import Footer from '@/components/navigation/Footer';
@@ -27,8 +27,9 @@ export default function RootLayoutClient({
   // Per-job ad gate: on a job detail page, the AdSense script must wait for 'on' (see lib/jobAdsGate.ts).
   const jobAdsState = useJobAdsState();
   // Job detail pages: ads ON while the individual job is under its view limit (200/hr, 1000/day).
-  // Set to false to switch job-page ads off again.
-  const JOB_PAGE_ADS_ENABLED = true;
+  // PAUSED 2026-11-09: false keeps the AdSense script off job detail pages (their ad units are also
+  // commented out in JobClient.tsx). Set to true and uncomment those units to resume.
+  const JOB_PAGE_ADS_ENABLED = false;
   const jobAdsBlocked = jobAdsState !== 'none' && !(JOB_PAGE_ADS_ENABLED && jobAdsState === 'on');
   const { authModalOpen, authModalMode, closeAuthModal } = useAuth();
 
@@ -66,10 +67,8 @@ export default function RootLayoutClient({
   // Paystack checkout redirect mid-flow — moved here from the static
   // <head> in app/layout.tsx so it's conditional on the route.
   const adExcludedPrefixes = ['/auth', '/onboarding', '/talent'];
-  // AdSense re-enabled 2026-09-13 with fresh ad units on the blog pages
-  // (previous units retired after the restriction history). Manual
-  // <AdUnit/> placements elsewhere on the site remain individually
-  // commented out — only the two new blog units are live for now.
+  // AdSense re-enabled 2026-11-09 with the November ad units (see components/ads/AdUnit.tsx
+  // placements across the site). Job detail pages stay paused — see JOB_PAGE_ADS_ENABLED above.
   const shouldLoadAds = !adExcludedPrefixes.some((p) => pathname?.startsWith(p));
 
   // Engagement gate: hold off loading the Auto ads script until the
@@ -156,8 +155,7 @@ export default function RootLayoutClient({
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: theme.colors.background.DEFAULT }}>
-      {/* Google AdSense DISABLED 2026-10-31 (switched off for now).
-          To re-enable: restore the `import Script from 'next/script'` line at the top and uncomment this block.
+      {/* Google AdSense — re-enabled 2026-11-09 (not loaded on job detail pages while paused) */}
       {shouldLoadAds && adsUnlocked && !jobAdsBlocked && (
         <Script
           async
@@ -166,7 +164,6 @@ export default function RootLayoutClient({
           crossOrigin="anonymous"
         />
       )}
-      */}
 
       {/* Top header with the mobile menu — shown on every page */}
       <Header />

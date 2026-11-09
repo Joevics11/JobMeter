@@ -119,9 +119,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://qyuzuooxenyjqnjplrya.supabase.co" />
 
-        {/* Google AdSense is currently DISABLED (2026-10-31): the script is commented out in
-            RootLayoutClient.tsx. The google-adsense-account meta tag above is kept on purpose: it only
-            proves site ownership and does not load or show any ads. */}
+        {/* Google AdSense is re-enabled (2026-11-09): the script loads from RootLayoutClient.tsx (route- and
+            engagement-gated). The google-adsense-account meta tag above proves site ownership. */}
 
         {/* Google Analytics */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-315B0S5RGE"></script>
