@@ -47,7 +47,7 @@ function getJobCountrySlug(job: any): string {
   return 'global';
 }
 
-const getJob = cache(async (slug: string) => {
+const fetchJobBySlug = async (slug: string, fresh: boolean) => {
   const res = await fetch(
     `${SUPABASE_URL}/rest/v1/${JOBS_TABLE}?slug=eq.${slug}&select=*&limit=1`,
     {
@@ -55,12 +55,25 @@ const getJob = cache(async (slug: string) => {
         apikey: SUPABASE_ANON_KEY,
         Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
       },
-      next: { revalidate: false },
+      ...(fresh ? { cache: 'no-store' as const } : { next: { revalidate: false } }),
     }
   );
   if (!res.ok) return null;
   const data = await res.json();
   return data[0] || null;
+};
+
+const isDraft = (job: any) => job?.status === 'draft' || job?.approval_status === 'draft';
+
+// Drafts (posted but not yet published) must not be viewable by direct link.
+// The normal fetch is cached forever, so a cached draft row would keep a job
+// hidden even after it is published. When the cached row says "draft", re-check
+// uncached: if it has since been published we use the fresh row, otherwise 404.
+const getJob = cache(async (slug: string) => {
+  const job = await fetchJobBySlug(slug, false);
+  if (!job || !isDraft(job)) return job;
+  const fresh = await fetchJobBySlug(slug, true);
+  return fresh && !isDraft(fresh) ? fresh : null;
 });
 
 const getCompanies = cache(async () => {
@@ -83,6 +96,7 @@ const getRelatedJobs = cache(async (currentJob: any) => {
     select: 'id,title,company,location,country,category,slug,status,deadline,created_at',
     category: `eq.${currentJob.category}`,
     id: `neq.${currentJob.id}`,
+    status: 'neq.draft',
     created_at: `gte.${dateStr}`,
     order: 'created_at.desc',
     limit: '30',
