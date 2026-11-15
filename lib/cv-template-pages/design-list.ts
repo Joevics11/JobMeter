@@ -3,6 +3,8 @@
 // existing CV_TEMPLATES as a starting point only. Replace with the actual
 // designs once shared; each `id` must have a matching case in cv-renderer.ts.
 
+import { EXTRA_CV_DESIGN_META } from './cv-designs-extra-meta';
+
 export interface CVPageDesign {
   id: string;
   name: string;
@@ -10,7 +12,7 @@ export interface CVPageDesign {
   category: string;
 }
 
-export const CV_PAGE_DESIGNS: CVPageDesign[] = [
+const BASE_CV_PAGE_DESIGNS: CVPageDesign[] = [
   { id: 'template-5', name: 'Blue Professional', description: 'Sophisticated layout for senior leadership', category: 'Executive' },
   { id: 'template-6', name: 'Clean Professional', description: 'Academic-focused design', category: 'Academic' },
   { id: 'template-7', name: 'Executive Leadership', description: 'Comprehensive format for senior positions', category: 'Executive' },
@@ -20,3 +22,7 @@ export const CV_PAGE_DESIGNS: CVPageDesign[] = [
   { id: 'template-11', name: 'Creative Layout', description: 'Grid layout with a dark blue sidebar', category: 'Creative' },
   { id: 'template-12', name: 'Startup Bold', description: 'Two-column layout with an initials background', category: 'Bold' },
 ];
+
+// Extra designs (template-13+) are defined in cv-designs-extra.ts; metadata lives
+// in cv-designs-extra-meta.ts so this list stays cheap to import client-side.
+export const CV_PAGE_DESIGNS: CVPageDesign[] = [...BASE_CV_PAGE_DESIGNS, ...EXTRA_CV_DESIGN_META];

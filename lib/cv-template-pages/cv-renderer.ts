@@ -2,6 +2,7 @@
 // All templates enforce strict 1-page A4 format
 
 import { CVData } from '@/lib/cv-template-pages/cv-data-types';
+import { renderExtraCVTemplate } from '@/lib/cv-template-pages/cv-designs-extra';
 
 // Base CSS for A4 page (strict 1 page) - optimized for PDF conversion and responsive viewing
 const baseCss = `
@@ -2450,7 +2451,7 @@ export function renderCVTemplate(
       case 'template-10': html = renderTemplate10(data); break;
       case 'template-11': html = renderTemplate11(data); break;
       case 'template-12': html = renderTemplate12(data); break;
-      default: html = renderResponsiveTemplate5(data);
+      default: html = renderExtraCVTemplate(templateId, data) ?? renderResponsiveTemplate5(data);
     }
   } else {
     // PDF mode - strict 1-page enforcement
@@ -2463,7 +2464,7 @@ export function renderCVTemplate(
       case 'template-10': html = renderTemplate10(data); break;
       case 'template-11': html = renderTemplate11(data); break;
       case 'template-12': html = renderTemplate12(data); break;
-      default: html = renderTemplate5(data);
+      default: html = renderExtraCVTemplate(templateId, data) ?? renderTemplate5(data);
     }
   }
 

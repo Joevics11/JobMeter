@@ -3,6 +3,7 @@
 // same convention as lib/cv-template-pages/cv-renderer.ts.
 
 import type { CoverLetterData } from './cover-letter-data-types';
+import { renderExtraCoverLetterTemplate } from './cover-letter-designs-extra';
 
 function htmlEscape(text: string | undefined): string {
   if (!text) return '';
@@ -231,6 +232,6 @@ export function renderCoverLetterTemplate(designId: string, data: CoverLetterDat
     case 'cl-template-3': return renderMinimalSerif(data);
     case 'cl-template-4': return renderSidebarContact(data);
     case 'cl-template-5': return renderExecutive(data);
-    default: return renderClassicBlock(data);
+    default: return renderExtraCoverLetterTemplate(designId, data) ?? renderClassicBlock(data);
   }
 }
