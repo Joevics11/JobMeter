@@ -179,7 +179,7 @@ export default function JobOfferEvaluatorPage() {
         {/* Top Ad */}
         <div className="max-w-6xl mx-auto px-6 py-4">
           {/* Added 'slot' prop to fulfill AdUnitProps layout requirements */}
-          <AdUnit slot="1719496414" format="auto" />
+          <AdUnit slot="3186016550" format="auto" />
         </div>
 
         {/* Condensed intro — single line, smaller font */}
@@ -201,7 +201,7 @@ export default function JobOfferEvaluatorPage() {
         {/* Ad */}
         <div className="max-w-6xl mx-auto px-6 py-6">
           {/* Added 'slot' prop to fulfill AdUnitProps layout requirements */}
-          <AdUnit slot="2733195180" format="auto" />
+          <AdUnit slot="5285566285" format="auto" />
         </div>
 
         {/* SEO Content Section */}

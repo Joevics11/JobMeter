@@ -26,25 +26,29 @@ import { COUNTRIES } from '@/lib/countries';
 
 import { OrganizationSchema, WebSiteSchema } from '@/components/seo/StructuredData';
 
-// ─── Ad units (November 2026 set — each unit is used at most once per page) ────
+// ─── Ad units (Fourth set — each unit is used at most once per page) ────
 // Placed by card position (1-based) on the list; the bottom display sits above pagination.
 type CardAd = { slot: string; format: 'auto' | 'fluid'; layout?: string; layoutKey?: string };
 const CARD_ADS: Record<number, CardAd> = {
-  1:  { slot: '1719496414', format: 'auto' },                                // November Banner ads 3
-  5:  { slot: '2541623491', format: 'fluid', layoutKey: '-6t+ed+2i-1n-4w' }, // in-feed 1
-  10: { slot: '3150008485', format: 'fluid', layout: 'in-article' },         // in-article 1
-  15: { slot: '2733195180', format: 'auto' },                                // November Banner ads 2
-  20: { slot: '4417636931', format: 'fluid', layoutKey: '-gw-3+1f-3d+2z' },  // in-feed 2
-  25: { slot: '8252940164', format: 'fluid', layout: 'in-article' },         // in-article 2
-  30: { slot: '8444511859', format: 'auto' },                                // November Banner ads  
+  1:  { slot: '5285566285', format: 'auto' },                                // Fourth display ads 1
+  5:  { slot: '8699177625', format: 'fluid', layoutKey: '-gw-3+1f-3d+2z' }, // in-feed 1
+  10: { slot: '1848884152', format: 'fluid', layout: 'in-article' },         // in-article 1
+  15: { slot: '9639744264', format: 'auto' },                                // Fourth display ads 2
+  20: { slot: '8458524534', format: 'fluid', layoutKey: '-ef+6k-30-ac+ty' },  // in-feed 2
+  25: { slot: '2411990931', format: 'fluid', layout: 'in-article' },         // in-article 2
+  30: { slot: '9918945860', format: 'auto' },                                // Fourth display ads 3
 };
 const AD_SLOTS = {
-  BOTTOM: '7131430189', // November Banner ads 5 — above pagination
+  BOTTOM: '3186016550', // Fourth display ads 4 — above pagination
 } as const;
+
+// Only 3 of the 7 card positions are live for now (5 = in-feed 1, 20 = in-feed 2, 30 = display 3).
+// To switch more on, add their positions here. The bottom ad stays paused (see the PAUSED note near pagination).
+const ENABLED_CARD_ADS = new Set<number>([5, 20, 30]);
 
 function renderCardAd(position: number, keyPrefix: string) {
   const ad = CARD_ADS[position];
-  if (!ad) return null;
+  if (!ad || !ENABLED_CARD_ADS.has(position)) return null;
   return (
     <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
       <AdUnit
@@ -1698,11 +1702,13 @@ if (filters.remote) {
                   */}
 
                   {/* Display ad before pagination */}
+                  {/* PAUSED: JobList bottom display ad is off for now.
                   {!latestJobsLoading && sortedJobs.length > 0 && (
                     <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
                       <AdUnit key={`display-bottom-${currentPage}`} slot={AD_SLOTS.BOTTOM} format="auto" style={{ display: 'block' }} />
                     </div>
                   )}
+                  */}
 
                   {totalPages > 1 && !latestJobsLoading && (
                     <div className="flex items-center justify-center py-6 space-x-2">

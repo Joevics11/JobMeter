@@ -55,7 +55,7 @@ export default function PAYECalculatorPage() {
 
       {/* Ad 1: Display Top - After How It Works */}
       <div className="px-6 py-6 max-w-4xl mx-auto">
-        <AdUnit slot="1719496414" format="auto" />
+        <AdUnit slot="5285566285" format="auto" />
       </div>
 
       <div className="px-6 py-6 max-w-4xl mx-auto">
@@ -362,7 +362,7 @@ export default function PAYECalculatorPage() {
           </div>
 
           {/* Ad 4: Display Bottom */}
-          <AdUnit slot="2733195180" format="auto" />
+          <AdUnit slot="9639744264" format="auto" />
 
           {/* JSON-LD Schema */}
           <script

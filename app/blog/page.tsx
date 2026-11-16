@@ -132,7 +132,7 @@ export default async function BlogPage() {
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
           <div className="min-h-[280px] flex items-center justify-center bg-gray-50 rounded">
-            <AdUnit slot="1719496414" format="auto" />
+            <AdUnit slot="9639744264" format="auto" />
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
@@ -158,14 +158,14 @@ export default async function BlogPage() {
                     <div className="mt-10">
                       <div className="w-full">
                         {/* Sept 2026 ad unit — display banner */}
-                        <AdUnit slot="8444511859" format="auto" style={{ display: 'block' }} />
+                        <AdUnit slot="9918945860" format="auto" style={{ display: 'block' }} />
                       </div>
                     </div>
                   )}
                 </div>
               ))}
               <div className="min-h-[280px] flex items-center justify-center bg-gray-50 rounded">
-                <AdUnit slot="2733195180" format="auto" />
+                <AdUnit slot="3186016550" format="auto" />
               </div>
             </div>
           )}

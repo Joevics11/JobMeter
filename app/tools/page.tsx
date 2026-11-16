@@ -145,7 +145,7 @@ export default function ToolsPage() {
 
       {/* ── AD 1: Top banner — Sept 2026 ad unit ── */}
       <div className="px-4 md:px-6 pt-6 max-w-6xl mx-auto">
-        <AdUnit slot="7131430189" format="auto" />
+        <AdUnit slot="3186016550" format="auto" />
       </div>
 
       <div className="px-4 md:px-6 py-8 max-w-6xl mx-auto">
@@ -191,7 +191,7 @@ export default function ToolsPage() {
                 {/* ── Conditional Middle AD ── */}
                 {showMiddleAd && index === 1 && (
                   <div className="py-2">
-                    <AdUnit slot="3150008485" format="fluid" layout="in-article" />
+                    <AdUnit slot="1848884152" format="fluid" layout="in-article" />
                   </div>
                 )}
               </React.Fragment>
@@ -201,7 +201,7 @@ export default function ToolsPage() {
 
         {/* ── AD 3: Bottom banner — Sept 2026 ad unit ── */}
         <div className="mt-12">
-          <AdUnit slot="8444511859" format="auto" />
+          <AdUnit slot="5285566285" format="auto" />
         </div>
       </div>
     </div>

@@ -71,7 +71,7 @@ export default function KuwaitIndemnityPage() {
           </div>
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 py-4"><AdUnit slot="1719496414" format="auto" /></div>
+        <div className="max-w-6xl mx-auto px-6 py-4"><AdUnit slot="3186016550" format="auto" /></div>
 
         <div className="max-w-6xl mx-auto px-6 pb-8">
           <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 px-8 py-5 shadow-sm">
@@ -88,7 +88,7 @@ export default function KuwaitIndemnityPage() {
           <RelatedToolsStrip />
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 py-6"><AdUnit slot="2733195180" format="auto" /></div>
+        <div className="max-w-6xl mx-auto px-6 py-6"><AdUnit slot="5285566285" format="auto" /></div>
 
         <div className="max-w-6xl mx-auto px-6 pb-16">
           <div className="bg-white dark:bg-gray-900 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">

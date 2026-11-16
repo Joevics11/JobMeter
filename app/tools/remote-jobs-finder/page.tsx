@@ -77,7 +77,7 @@ export default async function RemoteJobsPage() {
 
         <RelatedToolsStrip />
 
-        <AdUnit slot="1719496414" format="auto" />
+        <AdUnit slot="9639744264" format="auto" />
 
         {/* Related Tools */}
         <div className="mt-12 mb-8">
@@ -153,7 +153,7 @@ export default async function RemoteJobsPage() {
           </article>
         </div>
 
-        <AdUnit slot="2733195180" format="auto" />
+        <AdUnit slot="9918945860" format="auto" />
 
         {/* Schema Markup */}
         <script

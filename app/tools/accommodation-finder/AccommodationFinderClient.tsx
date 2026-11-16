@@ -503,7 +503,7 @@ export function AccommodationFinderClient() {
       </div>
 
       <div className="mb-4">
-        <AdUnit slot="2733195180" format="auto" />
+        <AdUnit slot="9918945860" format="auto" />
       </div>
 
       {/* Results Summary */}
@@ -575,7 +575,7 @@ export function AccommodationFinderClient() {
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="my-6">
-          <AdUnit slot="7131430189" format="auto" />
+          <AdUnit slot="3186016550" format="auto" />
         </div>
       )}
 

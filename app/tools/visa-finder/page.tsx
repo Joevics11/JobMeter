@@ -53,7 +53,7 @@ export default async function VisaFinderPage() {
 
       {/* Ad 1: Display Top - After How It Works */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <AdUnit slot="1719496414" format="auto" />
+        <AdUnit slot="9918945860" format="auto" />
       </div>
 
       <VisaFinderClient />
@@ -98,7 +98,7 @@ export default async function VisaFinderPage() {
 
       {/* Ad 4: Display Bottom */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
-        <AdUnit slot="2733195180" format="auto" />
+        <AdUnit slot="3186016550" format="auto" />
       </div>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([

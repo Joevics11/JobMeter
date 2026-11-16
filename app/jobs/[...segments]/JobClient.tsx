@@ -43,13 +43,13 @@ import { matchCacheService } from '@/lib/matching/matchCache';
 import MatchBreakdownModal from '@/components/jobs/MatchBreakdownModal';
 import MatchScoreCircle from '@/components/jobs/MatchScoreCircle';
 
-// ─── Ad slot IDs (November 2026 units) ───
+// ─── Ad slot IDs (Fourth set — display ads 1-3 + in-article 1) ───
 // Each unit is used once on this page. The old units are archived; never reuse them.
 const AD_SLOTS = {
-  IN_ARTICLE: '3150008485',               // in-article 1 — after Job Description, before Required Skills
-  DISPLAY_MID: '8444511859',              // November Banner ads — after Qualifications/Benefits, before How to Apply
-  DISPLAY_BOTTOM: '1719496414',           // November Banner ads 3 — above About the Company
-  DISPLAY_RESPONSIBILITIES: '2733195180', // November Banner ads 2 — between Key Responsibilities and Qualifications
+  IN_ARTICLE: '1848884152',               // in-article 1 — after Job Description, before Required Skills
+  DISPLAY_MID: '9918945860',              // Fourth display ads 3 — after Qualifications/Benefits, before How to Apply
+  DISPLAY_BOTTOM: '5285566285',           // Fourth display ads 1 — above About the Company
+  DISPLAY_RESPONSIBILITIES: '9639744264', // Fourth display ads 2 — between Key Responsibilities and Qualifications
 } as const;
 
 // Namespaced per site so saved/applied state doesn't bleed across subdomains

@@ -482,7 +482,7 @@ export default function RemoteJobsFinderClient() {
 
       {/* Ad after search UI */}
       <div className="mb-4">
-        <AdUnit slot="8444511859" format="auto" />
+        <AdUnit slot="3186016550" format="auto" />
       </div>
 
       {/* Jobs List */}
@@ -530,7 +530,7 @@ export default function RemoteJobsFinderClient() {
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="my-6">
-          <AdUnit slot="7131430189" format="auto" />
+          <AdUnit slot="5285566285" format="auto" />
         </div>
       )}
       {totalPages > 1 && (

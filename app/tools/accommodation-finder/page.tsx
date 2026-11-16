@@ -68,7 +68,7 @@ export default async function AccommodationFinderPage() {
 
       {/* Ad 1: Display Top - After How It Works */}
       <div className="px-4 md:px-6 py-6 max-w-7xl mx-auto">
-        <AdUnit slot="1719496414" format="auto" />
+        <AdUnit slot="5285566285" format="auto" />
       </div>
 
       <div className="px-4 md:px-6 py-6 max-w-7xl mx-auto">

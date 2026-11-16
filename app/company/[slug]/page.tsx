@@ -208,10 +208,10 @@ export async function generateStaticParams() {
 //
 // AD INVENTORY — 4 unique slots, no duplicates, same 4 on mobile + desktop:
 //
-//  ① slot 1719496414  top display        below breadcrumb, full width
-//  ② slot 3150008485  in-article fluid   after company description
-//  ③ slot 8444511859  in-article fluid   before FAQ section
-//  ④ slot 2541623491  in-feed fluid      bottom of page
+//  ① slot 9918945860  top display        below breadcrumb, full width
+//  ② slot 1848884152  in-article fluid   after company description
+//  ③ slot 3186016550  in-article fluid   before FAQ section
+//  ④ slot 8699177625  in-feed fluid      bottom of page
 //
 // Total impressions per page-view: 4
 // No slot is used more than once.
@@ -273,13 +273,13 @@ export default async function CompanyProfilePage({
         </div>
 
         {/* ════════════════════════════════════════════════════════════════════
-            Ad ① — Top display · slot 1719496414
+            Ad ① — Top display · slot 9918945860
             Sits directly below breadcrumb, above cover image.
             Full width, format auto, both mobile and desktop.
         ════════════════════════════════════════════════════════════════════ */}
         <div className="bg-white border-b border-gray-100">
           <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 py-2">
-            <AdUnit slot="1719496414" format="auto" />
+            <AdUnit slot="9918945860" format="auto" />
           </div>
         </div>
 
@@ -438,11 +438,11 @@ export default async function CompanyProfilePage({
               </div>
 
               {/* ════════════════════════════════════════════════════════════
-                  Ad ② — In-article · slot 3150008485
+                  Ad ② — In-article · slot 1848884152
                   After the description block — highest dwell-time position.
               ════════════════════════════════════════════════════════════ */}
               <div className="bg-white rounded-lg overflow-hidden">
-                <AdUnit slot="3150008485" format="fluid" layout="in-article" />
+                <AdUnit slot="1848884152" format="fluid" layout="in-article" />
               </div>
 
               {/* ── Company values ── */}
@@ -483,12 +483,12 @@ export default async function CompanyProfilePage({
               )}
 
               {/* ════════════════════════════════════════════════════════════
-                  Ad ③ — In-article · slot 8444511859
+                  Ad ③ — In-article · slot 3186016550
                   Directly before FAQs — users pausing before reading Q&A
                   are highly engaged; strong viewability position.
               ════════════════════════════════════════════════════════════ */}
               <div className="bg-white rounded-lg overflow-hidden">
-                <AdUnit slot="8444511859" format="auto" />
+                <AdUnit slot="3186016550" format="auto" />
               </div>
 
               {/* ── FAQs ── */}
@@ -760,12 +760,12 @@ export default async function CompanyProfilePage({
           )}
 
           {/* ════════════════════════════════════════════════════════════════
-              Ad ④ — Bottom in-feed · slot 2541623491
+              Ad ④ — Bottom in-feed · slot 8699177625
               Full width, after similar companies, above anchor spacer.
               Last scroll-triggered impression before user leaves the page.
           ════════════════════════════════════════════════════════════════ */}
           <div className="mt-8 bg-white rounded-lg overflow-hidden">
-            <AdUnit slot="2541623491" format="fluid" layoutKey="-6t+ed+2i-1n-4w" />
+            <AdUnit slot="8699177625" format="fluid" layoutKey="-gw-3+1f-3d+2z" />
           </div>
 
         </div>

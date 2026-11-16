@@ -98,7 +98,7 @@ export default function SaudiProfessionClassifierPage() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
         {/* Top Display Ad */}
         <div className="max-w-5xl mx-auto px-4 pt-6">
-          <AdUnit slot="1719496414" format="auto" />
+          <AdUnit slot="3186016550" format="auto" />
         </div>
 
         {/* Hero Section */}
@@ -146,7 +146,7 @@ export default function SaudiProfessionClassifierPage() {
 
         {/* Ad 1 */}
         <div className="max-w-5xl mx-auto px-4 py-8">
-          <AdUnit slot="3150008485" format="fluid" layout="in-article" />
+          <AdUnit slot="1848884152" format="fluid" layout="in-article" />
         </div>
 
         {/* SEO Content Section - Matching Sample Structure */}
@@ -274,12 +274,12 @@ export default function SaudiProfessionClassifierPage() {
 
         {/* Ad 2 */}
         <div className="max-w-5xl mx-auto px-4 py-8">
-          <AdUnit slot="8444511859" format="auto" />
+          <AdUnit slot="5285566285" format="auto" />
         </div>
 
         {/* Bottom Ad */}
         <div className="max-w-5xl mx-auto px-4 pb-12">
-          <AdUnit slot="2733195180" format="auto" />
+          <AdUnit slot="9639744264" format="auto" />
         </div>
       </div>
     </>

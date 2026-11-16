@@ -564,7 +564,7 @@ export default function InternshipFinderClient() {
         </div>
 
         <div className="mb-4">
-          <AdUnit slot="8444511859" format="auto" />
+          <AdUnit slot="9639744264" format="auto" />
         </div>
 
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 mb-6">
@@ -610,7 +610,7 @@ export default function InternshipFinderClient() {
 
       {totalPages > 1 && (
         <div className="my-6">
-          <AdUnit slot="7131430189" format="auto" />
+          <AdUnit slot="9918945860" format="auto" />
         </div>
       )}
 

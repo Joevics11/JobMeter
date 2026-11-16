@@ -110,7 +110,7 @@ export default function KeywordCheckerClient() {
           </div>
 
           {/* ── [AD: between score and keyword grids] ────────────────── */}
-          <AdUnit slot="3150008485" format="fluid" layout="in-article" />
+          <AdUnit slot="1848884152" format="fluid" layout="in-article" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-white rounded-xl p-5 shadow-sm" style={{ border: `1px solid ${theme.colors.border.DEFAULT}` }}>

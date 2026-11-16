@@ -137,7 +137,7 @@ export default function CostOfLivingPage() {
 
         {/* Top Ad */}
         <div className="max-w-6xl mx-auto px-6 py-4">
-          <AdUnit slot="1719496414" format="auto" />
+          <AdUnit slot="3186016550" format="auto" />
         </div>
 
         {/* Intro Container */}
@@ -158,7 +158,7 @@ export default function CostOfLivingPage() {
 
         {/* Middle Ad */}
         <div className="max-w-6xl mx-auto px-6 py-6">
-          <AdUnit slot="7131430189" format="auto" />
+          <AdUnit slot="5285566285" format="auto" />
         </div>
 
         {/* SEO Content Section */}

@@ -165,7 +165,7 @@ export default function UAEJobSeekerVisaPage() {
 
         {/* Top Ad */}
         <div className="max-w-6xl mx-auto px-6 py-4">
-          <AdUnit slot="1719496414" format="auto" />
+          <AdUnit slot="9639744264" format="auto" />
         </div>
 
         {/* Condensed intro — single line, smaller font */}
@@ -185,7 +185,7 @@ export default function UAEJobSeekerVisaPage() {
 
         {/* Middle Ad */}
         <div className="max-w-6xl mx-auto px-6 py-6">
-          <AdUnit slot="3150008485" format="fluid" layout="in-article" />
+          <AdUnit slot="1848884152" format="fluid" layout="in-article" />
         </div>
 
         {/* Detailed SEO & Educational Content */}
@@ -379,7 +379,7 @@ export default function UAEJobSeekerVisaPage() {
 
         {/* Bottom Ad */}
         <div className="max-w-6xl mx-auto px-6 py-8">
-          <AdUnit slot="2733195180" format="auto" />
+          <AdUnit slot="9918945860" format="auto" />
         </div>
       </div>
     </>

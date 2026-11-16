@@ -174,7 +174,7 @@ export default function SalaryBenchmarkPage() {
 
         {/* Top Ad Unit */}
         <div className="max-w-6xl mx-auto px-6 py-4">
-          <AdUnit slot="1719496414" format="auto" />
+          <AdUnit slot="9639744264" format="auto" />
         </div>
 
         {/* Short Parameter Container Before Tool */}
@@ -195,7 +195,7 @@ export default function SalaryBenchmarkPage() {
 
         {/* Mid-Page Ad Unit */}
         <div className="max-w-6xl mx-auto px-6 py-6">
-          <AdUnit slot="2733195180" format="auto" />
+          <AdUnit slot="9918945860" format="auto" />
         </div>
 
         {/* High-Intent SEO Copy Layout Component */}

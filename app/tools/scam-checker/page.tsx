@@ -42,7 +42,7 @@ export default function ScamCheckerPage() {
 
       {/* Ad 1: Display Top - After How It Works */}
       <div className="max-w-4xl mx-auto px-6 py-6">
-        <AdUnit slot="1719496414" format="auto" />
+        <AdUnit slot="9918945860" format="auto" />
       </div>
 
       <ScamCheckerClient />
@@ -139,7 +139,7 @@ export default function ScamCheckerPage() {
 
         {/* Ad 4: Display Bottom - Before JSON-LD */}
         <div className="mt-6">
-          <AdUnit slot="2733195180" format="auto" />
+          <AdUnit slot="3186016550" format="auto" />
         </div>
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({

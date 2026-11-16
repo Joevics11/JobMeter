@@ -124,7 +124,7 @@ export default function CertificationRoadmapPage() {
         {/* Top Ad */}
         <div className="max-w-6xl mx-auto px-6 py-4">
           {/* Added the required slot prop here */}
-          <AdUnit slot="1719496414" format="auto" />
+          <AdUnit slot="9918945860" format="auto" />
         </div>
 
         {/* Condensed intro */}
@@ -146,7 +146,7 @@ export default function CertificationRoadmapPage() {
         {/* Ad */}
         <div className="max-w-6xl mx-auto px-6 py-6">
           {/* Added the required slot prop here */}
-          <AdUnit slot="2733195180" format="auto" />
+          <AdUnit slot="3186016550" format="auto" />
         </div>
 
         {/* SEO Content Section - Aiming for 2000 Words */}

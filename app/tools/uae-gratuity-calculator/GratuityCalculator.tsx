@@ -116,7 +116,7 @@ const GratuityCalculator: React.FC = () => {
 
   return (
     <div className="bg-white rounded-3xl shadow-xl p-8 max-w-4xl mx-auto">
-      <div className="mb-8"><AdUnit slot="8444511859" format="auto" /></div>
+      <div className="mb-8"><AdUnit slot="5285566285" format="auto" /></div>
 
       <div className="grid md:grid-cols-2 gap-10">
         {/* Form */}
@@ -207,7 +207,7 @@ const GratuityCalculator: React.FC = () => {
         </div>
       )}
 
-      <div className="mt-12"><AdUnit slot="2733195180" format="auto" /></div>
+      <div className="mt-12"><AdUnit slot="9639744264" format="auto" /></div>
     </div>
   );
 };

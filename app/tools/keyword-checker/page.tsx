@@ -44,7 +44,7 @@ export default function KeywordCheckerPage() {
 
       {/* Ad 1: Display Top - After How It Works */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <AdUnit slot="1719496414" format="auto" />
+        <AdUnit slot="5285566285" format="auto" />
       </div>
 
       <div className="border-t border-gray-200 pt-8 mb-10 mt-8">
@@ -248,7 +248,7 @@ export default function KeywordCheckerPage() {
 
       {/* Ad 4: Display Bottom - Before JSON-LD */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <AdUnit slot="2733195180" format="auto" />
+        <AdUnit slot="9639744264" format="auto" />
       </div>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({

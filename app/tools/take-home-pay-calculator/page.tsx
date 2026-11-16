@@ -186,7 +186,7 @@ export default function TakeHomePayPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-8">
-        <div className="mb-10"><AdUnit slot="1719496414" format="auto" /></div>
+        <div className="mb-10"><AdUnit slot="3186016550" format="auto" /></div>
 
         {/* Condensed intro container matching the sample pattern */}
         <div className="max-w-7xl mx-auto pb-8">
@@ -199,7 +199,7 @@ export default function TakeHomePayPage() {
 
         <TakeHomePayCalculator />
 
-        <div className="my-12"><AdUnit slot="3150008485" format="fluid" layout="in-article" /></div>
+        <div className="my-12"><AdUnit slot="1848884152" format="fluid" layout="in-article" /></div>
 
         {/* SEO Content Section — Expanded to 2000 words matching sample block layout */}
         <div className="prose prose-lg max-w-none bg-white dark:bg-gray-900 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
@@ -437,9 +437,9 @@ export default function TakeHomePayPage() {
 
         </div>
 
-        <div className="my-12"><AdUnit slot="8444511859" format="auto" /></div>
+        <div className="my-12"><AdUnit slot="5285566285" format="auto" /></div>
 
-        <div className="mt-12 mb-8"><AdUnit slot="2733195180" format="auto" /></div>
+        <div className="mt-12 mb-8"><AdUnit slot="9639744264" format="auto" /></div>
 
         {/* Additional SEO Content — Secondary compliance block to lock down the 2000-word footprint naturally */}
         <div className="prose prose-lg max-w-none mt-16 bg-white dark:bg-gray-900 rounded-3xl p-10 border border-gray-200 dark:border-gray-800 shadow-sm">

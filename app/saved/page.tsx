@@ -37,14 +37,14 @@ declare global {
 
 const AdTopDisplay = () => (
   <div className="mb-4">
-    <AdUnit slot="1719496414" format="auto" />
+    <AdUnit slot="9639744264" format="auto" />
   </div>
 );
 
 // Two in-feed units, each shown once per page (no unit repeats); later breaks get no ad
 const IN_FEED_UNITS = [
-  { slot: '2541623491', layoutKey: '-6t+ed+2i-1n-4w' },
-  { slot: '4417636931', layoutKey: '-gw-3+1f-3d+2z' },
+  { slot: '8699177625', layoutKey: '-gw-3+1f-3d+2z' },
+  { slot: '8458524534', layoutKey: '-ef+6k-30-ac+ty' },
 ];
 const AdInFeed = ({ index }: { index: number }) => {
   const unit = IN_FEED_UNITS[index];
@@ -59,7 +59,7 @@ const AdInFeed = ({ index }: { index: number }) => {
 // Currently unused on this page; kept for future in-article placements
 const AdInArticle = (_props: { nth: number }) => (
   <div className="my-2">
-    <AdUnit slot="3150008485" format="fluid" layout="in-article" />
+    <AdUnit slot="1848884152" format="fluid" layout="in-article" />
   </div>
 );
 

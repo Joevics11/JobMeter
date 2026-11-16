@@ -446,9 +446,9 @@ export default function ProfessionCountryMatchPage() {
 function AdSlot({ type }: { type: 'top' | 'middle' | 'bottom' }) {
   return (
     <div className="my-4">
-      {type === 'top' && <AdUnit slot="1719496414" format="auto" />}
-      {type === 'middle' && <AdUnit slot="3150008485" format="fluid" layout="in-article" />}
-      {type === 'bottom' && <AdUnit slot="2733195180" format="auto" />}
+      {type === 'top' && <AdUnit slot="9639744264" format="auto" />}
+      {type === 'middle' && <AdUnit slot="1848884152" format="fluid" layout="in-article" />}
+      {type === 'bottom' && <AdUnit slot="9918945860" format="auto" />}
     </div>
   );
 }

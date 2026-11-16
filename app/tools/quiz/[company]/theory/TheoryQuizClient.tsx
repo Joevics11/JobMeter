@@ -256,7 +256,7 @@ export default function TheoryQuizClient({ company }: { company: string }) {
 
           {/* Ad between score summary and question review */}
           <div className="mb-6">
-            <AdUnit slot="1719496414" format="auto" />
+            <AdUnit slot="3186016550" format="auto" />
           </div>
 
           <div className="space-y-4 mb-8">
@@ -297,7 +297,7 @@ export default function TheoryQuizClient({ company }: { company: string }) {
 
           {/* Ad after question review, before Try Again */}
           <div className="mb-6">
-            <AdUnit slot="2733195180" format="auto" />
+            <AdUnit slot="5285566285" format="auto" />
           </div>
 
           <button
@@ -383,7 +383,7 @@ export default function TheoryQuizClient({ company }: { company: string }) {
             itself only remounts (fresh ad request) when the segment changes
             at the midpoint push above. */}
         <div className="mb-4">
-          <AdUnit slot="8444511859" format="auto" key={`quiz-${adSegment}`} />
+          <AdUnit slot="9639744264" format="auto" key={`quiz-${adSegment}`} />
         </div>
 
         {/* Navigation */}
