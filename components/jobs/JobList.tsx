@@ -42,9 +42,9 @@ const AD_SLOTS = {
   BOTTOM: '3186016550', // Fourth display ads 4 — above pagination
 } as const;
 
-// Only 3 of the 7 card positions are live for now (5 = in-feed 1, 20 = in-feed 2, 30 = display 3).
-// To switch more on, add their positions here. The bottom ad stays paused (see the PAUSED note near pagination).
-const ENABLED_CARD_ADS = new Set<number>([5, 20, 30]);
+// All 7 card positions are live (1 display 1, 5 in-feed 1, 10 in-article 1, 15 display 2, 20 in-feed 2,
+// 25 in-article 2, 30 display 3). To pause one, remove its position from this set.
+const ENABLED_CARD_ADS = new Set<number>([1, 5, 10, 15, 20, 25, 30]);
 
 function renderCardAd(position: number, keyPrefix: string) {
   const ad = CARD_ADS[position];
@@ -1702,13 +1702,11 @@ if (filters.remote) {
                   */}
 
                   {/* Display ad before pagination */}
-                  {/* PAUSED: JobList bottom display ad is off for now.
                   {!latestJobsLoading && sortedJobs.length > 0 && (
                     <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
                       <AdUnit key={`display-bottom-${currentPage}`} slot={AD_SLOTS.BOTTOM} format="auto" style={{ display: 'block' }} />
                     </div>
                   )}
-                  */}
 
                   {totalPages > 1 && !latestJobsLoading && (
                     <div className="flex items-center justify-center py-6 space-x-2">
