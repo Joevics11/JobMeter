@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { theme } from '@/lib/theme';
+import { authFetch } from '@/lib/authFetch';
 
 interface Candidate {
   id: string;
@@ -189,7 +190,7 @@ export default function TalentPoolPage() {
     setInviteMessage('');
     if (!token) return;
     const { data: { session } } = await supabase.auth.getSession();
-    const res = await fetch(`/api/recruiter/my-jobs?userId=${session?.user.id}`);
+    const res = await authFetch(`/api/recruiter/my-jobs?userId=${session?.user.id}`);
     const data = await res.json();
     setRecruiterJobs((data.jobs || []).filter((j: any) => j.jobId && j.statusLabel === 'Live'));
   };

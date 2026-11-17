@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import { theme } from '@/lib/theme';
 import type { CVData } from '@/lib/cv-template-pages/cv-data-types';
+import { authFetch } from '@/lib/authFetch';
 import {
   Loader2,
   ArrowLeft,
@@ -82,7 +83,7 @@ export default function ApplicantDetailPage() {
         router.push('/auth?redirect=/dashboard/recruiter/jobs');
         return;
       }
-      const res = await fetch(`/api/recruiter/applicants/${applicationId}?userId=${session.user.id}`);
+      const res = await authFetch(`/api/recruiter/applicants/${applicationId}?userId=${session.user.id}`);
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || 'Failed to load applicant');

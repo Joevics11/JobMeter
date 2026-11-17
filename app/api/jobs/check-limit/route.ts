@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getJobQuota } from '@/lib/services/jobQuotaService';
+import { getAuthedUserId } from '@/lib/auth/serverAuth';
 
 export async function GET(req: NextRequest) {
   try {
-    const { searchParams } = new URL(req.url);
-    const userId = searchParams.get('userId');
+    const userId = await getAuthedUserId(req);
 
     if (!userId) {
-      return NextResponse.json({ error: 'Missing userId' }, { status: 400 });
+      return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
     }
 
     const quota = await getJobQuota(userId);

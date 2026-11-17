@@ -7,6 +7,7 @@ import { supabase } from '@/lib/supabase';
 import { theme } from '@/lib/theme';
 import { Loader2, Users, Plus, Pencil, Star, XCircle, ArrowLeft } from 'lucide-react';
 import FeatureJobModal from '@/components/jobs/FeatureJobModal';
+import { authFetch } from '@/lib/authFetch';
 
 interface RecruiterJob {
   submissionId: string;
@@ -35,7 +36,7 @@ export default function RecruiterDashboardPage() {
   const [featureModalJob, setFeatureModalJob] = useState<{ id: string; title: string } | null>(null);
 
   const loadJobs = async (uid: string) => {
-    const res = await fetch(`/api/recruiter/my-jobs?userId=${uid}`);
+    const res = await authFetch(`/api/recruiter/my-jobs?userId=${uid}`);
     const data = await res.json();
     if (res.ok) setJobs(data.jobs || []);
   };

@@ -89,9 +89,23 @@ export async function safeLimit(key: string): Promise<SafeLimitResult> {
  * together instead of one visitor at a time. cf-connecting-ip is the header
  * Cloudflare sets specifically to carry the true originating IP through.
  */
+// cf-connecting-ip is only set by Cloudflare. Anyone who reaches the app directly
+// (the *.vercel.app URL, or the origin IP) can send a fake one, so it's trusted only
+// when the request arrived on our public hostname. Everything else falls back to the
+// platform-set headers. Per-user limits (see /api/jobs/submit) don't depend on IPs.
+function isPublicHost(request: Request): boolean {
+  try {
+    const appHost = new URL(process.env.NEXT_PUBLIC_APP_URL || '').hostname.replace(/^www\./, '');
+    const host = (request.headers.get('host') || '').split(':')[0].replace(/^www\./, '');
+    return !!appHost && host === appHost;
+  } catch {
+    return false;
+  }
+}
+
 export function getClientIp(request: Request): string {
   const cfIp = request.headers.get('cf-connecting-ip');
-  if (cfIp) return cfIp;
+  if (cfIp && isPublicHost(request)) return cfIp;
 
   // Fallbacks for any path that somehow bypasses Cloudflare (e.g. direct
   // Vercel domain access, previews) — first entry in x-forwarded-for is the

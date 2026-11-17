@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { getAuthedUserId } from '@/lib/auth/serverAuth';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -8,10 +9,11 @@ export async function POST(req: NextRequest) {
   try {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const body = await req.json();
-    const { userId, applyInApp, screeningEnabled, screeningMode, screeningIncludesWritten, applicationQuestions } = body;
+    const userId = await getAuthedUserId(req);
+    const { applyInApp, screeningEnabled, screeningMode, screeningIncludesWritten, applicationQuestions } = body;
 
     if (!userId) {
-      return NextResponse.json({ error: 'Missing userId' }, { status: 400 });
+      return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
     }
 
     // Most recent submission for this user — the one /submit just created.

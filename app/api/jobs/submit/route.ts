@@ -1,12 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
 import { getJobQuota } from '@/lib/services/jobQuotaService';
 import { safeSubmitLimit, getClientIp } from '@/lib/rate-limit';
 import { getAuthedUserId } from '@/lib/auth/serverAuth';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
 // This sits in front of the submit-job edge function so we can enforce the
 // active-job limit BEFORE any AI processing happens (checking after would
@@ -29,6 +27,13 @@ export async function POST(req: NextRequest) {
     const userId = await getAuthedUserId(req);
     if (!userId) {
       return NextResponse.json({ error: 'Please sign in to post a job.' }, { status: 401 });
+    }
+    const userLimit = await safeSubmitLimit(`user:${userId}:submit`);
+    if (!userLimit.success) {
+      return NextResponse.json(
+        { error: 'RATE_LIMITED', message: 'Too many job submissions — please slow down and try again shortly.' },
+        { status: 429, headers: { 'Retry-After': '60' } }
+      );
     }
     const body = { ...(await req.json()), userId };
 
@@ -53,6 +58,11 @@ export async function POST(req: NextRequest) {
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${supabaseAnonKey}`,
+        // Lets the edge function tell "came through our proxy" from "called directly
+        // with the public anon key". See docs/submit-job-edge-function.md.
+        ...(process.env.SUBMIT_JOB_PROXY_SECRET
+          ? { 'x-proxy-secret': process.env.SUBMIT_JOB_PROXY_SECRET }
+          : {}),
       },
       body: JSON.stringify(body),
     });
@@ -63,17 +73,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(result, { status: edgeResponse.status });
     }
 
-    // Only consume the credit once the submission actually went through.
-    if (quota.willUseCredit) {
-      const supabase = createClient(supabaseUrl, supabaseServiceKey);
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('extra_job_slots')
-        .eq('id', userId)
-        .maybeSingle();
-      const remaining = Math.max(0, (profile?.extra_job_slots || 0) - 1);
-      await supabase.from('profiles').update({ extra_job_slots: remaining }).eq('id', userId);
-    }
+    // A single-post credit is now consumed inside the database (the
+    // enforce_job_limit_on_submission trigger), atomically with the insert, so
+    // concurrent requests can't spend one credit twice.
 
     return NextResponse.json(result, { status: edgeResponse.status });
   } catch (err: any) {

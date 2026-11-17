@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { getAuthedUserId } from '@/lib/auth/serverAuth';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -9,15 +10,18 @@ export async function GET(req: NextRequest) {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const { searchParams } = new URL(req.url);
     const jobId = searchParams.get('jobId');
-    const userId = searchParams.get('userId');
+    const userId = await getAuthedUserId(req);
     // 'newest' | 'oldest' | 'score' (score only meaningful when screening is on;
     // falls back to newest for applicants with no screening attempt)
     const sort = searchParams.get('sort') || 'newest';
     // 'visible' (default) | 'hidden' | 'all'
     const view = searchParams.get('view') || 'visible';
 
-    if (!jobId || !userId) {
-      return NextResponse.json({ error: 'Missing jobId or userId' }, { status: 400 });
+    if (!userId) {
+      return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
+    }
+    if (!jobId) {
+      return NextResponse.json({ error: 'Missing jobId' }, { status: 400 });
     }
 
     const { data: job, error: jobError } = await supabase

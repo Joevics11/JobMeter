@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import { theme } from '@/lib/theme';
 import { Loader2, ArrowLeft, CheckCircle2, XCircle, Mail, Phone, ChevronRight, EyeOff, Eye, ArrowUpDown } from 'lucide-react';
+import { authFetch } from '@/lib/authFetch';
 
 interface Applicant {
   id: string;
@@ -49,7 +50,7 @@ export default function ApplicantsPage() {
 
   const load = async (uid: string, sortOpt: SortOption, viewOpt: 'visible' | 'hidden') => {
     setLoading(true);
-    const res = await fetch(
+    const res = await authFetch(
       `/api/recruiter/applicants?jobId=${jobId}&userId=${uid}&sort=${sortOpt}&view=${viewOpt}`
     );
     const data = await res.json();
@@ -90,7 +91,7 @@ export default function ApplicantsPage() {
     if (!userId || pendingId) return;
     setPendingId(applicant.id);
     const nextHidden = !applicant.hiddenAt;
-    const res = await fetch(`/api/recruiter/applicants/${applicant.id}`, {
+    const res = await authFetch(`/api/recruiter/applicants/${applicant.id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ userId, hidden: nextHidden }),

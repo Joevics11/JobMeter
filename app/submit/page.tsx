@@ -15,6 +15,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { SECTORS } from '@/lib/sectors';
 import { shouldAutoVerifyCompany } from '@/lib/companyVerification';
+import { authFetch } from '@/lib/authFetch';
 
 const EMPLOYMENT_TYPES = ['Full-time', 'Part-time', 'Contract', 'Freelance', 'Internship'];
 const ANONYMOUS_OPTION = '__anonymous__';
@@ -131,7 +132,7 @@ export default function SubmitJobPage() {
         setSelectedCompanyId(userCompanies[0].id);
       }
 
-      fetch(`/api/jobs/check-limit?userId=${user.id}`)
+      authFetch(`/api/jobs/check-limit?userId=${user.id}`)
         .then((r) => r.json())
         .then((data) => {
           const planLabel =
@@ -163,7 +164,7 @@ export default function SubmitJobPage() {
   // submission for this user. Only called when applyInApp is actually turned on.
   const attachScreeningConfig = async (userId: string) => {
     try {
-      await fetch('/api/recruiter/attach-screening-config', {
+      await authFetch('/api/recruiter/attach-screening-config', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

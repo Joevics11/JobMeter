@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { mapOnboardingToCVData } from '@/lib/cv-template-pages/onboarding-fetch';
+import { getAuthedUserId } from '@/lib/auth/serverAuth';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -12,10 +13,14 @@ export async function PATCH(req: NextRequest, { params }: { params: { applicatio
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const applicationId = params.applicationId;
     const body = await req.json();
-    const { userId, hidden } = body as { userId?: string; hidden?: boolean };
+    const userId = await getAuthedUserId(req);
+    const { hidden } = body as { hidden?: boolean };
 
-    if (!userId || typeof hidden !== 'boolean') {
-      return NextResponse.json({ error: 'Missing userId or hidden' }, { status: 400 });
+    if (!userId) {
+      return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
+    }
+    if (typeof hidden !== 'boolean') {
+      return NextResponse.json({ error: 'Missing hidden' }, { status: 400 });
     }
 
     const { data: application, error: appError } = await supabase
@@ -57,12 +62,11 @@ export async function PATCH(req: NextRequest, { params }: { params: { applicatio
 export async function GET(req: NextRequest, { params }: { params: { applicationId: string } }) {
   try {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
-    const { searchParams } = new URL(req.url);
-    const userId = searchParams.get('userId');
+    const userId = await getAuthedUserId(req);
     const applicationId = params.applicationId;
 
     if (!userId) {
-      return NextResponse.json({ error: 'Missing userId' }, { status: 400 });
+      return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
     }
 
     const { data: application, error: appError } = await supabase
