@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import CompanyQuizClient from './CompanyQuizClient';
 import { COMPANIES, companyToSlug, slugToCompany } from '@/lib/quizCompanies';
 import { quizSupabase } from '@/lib/quizSupabase';
-import { getObjectiveCount, getSampleQuestions } from '@/lib/quizServer';
+import { getObjectiveCount, getSampleQuestions, getSections } from '@/lib/quizServer';
 import AdUnit from '@/components/ads/AdUnit';
 import QuizBreadcrumb from '@/components/quiz/QuizBreadcrumb';
 
@@ -85,10 +85,11 @@ export default async function CompanyQuizPage({ params }: Props) {
   const company = slugToCompany(slug);
   if (!company) notFound();
 
-  const [companyData, objectiveCount, samples] = await Promise.all([
+  const [companyData, objectiveCount, samples, sections] = await Promise.all([
     getCompanyData(company!),
     getObjectiveCount(company!),
     getSampleQuestions(company!, 4),
+    getSections(company!),
   ]);
   const short = shortName(company!);
 
@@ -122,7 +123,7 @@ export default async function CompanyQuizPage({ params }: Props) {
 
       <div className="flex gap-6 items-start max-w-screen-xl mx-auto">
         <div className="flex-1 min-w-0">
-          <CompanyQuizClient company={company!} companyData={companyData} objectiveCount={objectiveCount} />
+          <CompanyQuizClient company={company!} companyData={companyData} objectiveCount={objectiveCount} sections={sections} />
 
           {/* ── Server-rendered, crawlable content ─────────────────────── */}
           <div className="max-w-4xl mx-auto px-4 pb-12">
