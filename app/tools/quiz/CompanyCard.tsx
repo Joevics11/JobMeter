@@ -47,9 +47,10 @@ function getInitials(name: string): string {
 
 interface CompanyCardProps {
   company: string;
+  comingSoon?: boolean;
 }
 
-export default function CompanyCard({ company }: CompanyCardProps) {
+export default function CompanyCard({ company, comingSoon = false }: CompanyCardProps) {
   const slug = companyToSlug(company);
   const { bg, text } = getCompanyColor(company);
   const initials = getInitials(company);
@@ -107,6 +108,11 @@ export default function CompanyCard({ company }: CompanyCardProps) {
       <span className="text-xs font-semibold text-center text-gray-800 leading-snug group-hover:text-blue-700 transition-colors line-clamp-2">
         {shortName}
       </span>
+      {comingSoon && (
+        <span className="text-[10px] font-semibold uppercase tracking-wide text-amber-700 bg-amber-50 rounded-full px-2 py-0.5">
+          Coming soon
+        </span>
+      )}
     </Link>
   );
 }

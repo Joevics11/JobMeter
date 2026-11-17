@@ -28,10 +28,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${company} Objective Questions Quiz | Practice Online`,
     description: `Free ${company} objective aptitude test questions. Multiple choice quiz with ${firstName} recruitment test practice.`,
     keywords: [`${firstName} objective questions`, `${firstName} aptitude test`, 'multiple choice quiz'],
-    // Canonicalizes to the clean URL regardless of ?section=&count=&timer=
-    // query params, so the many practice-run permutations aren't indexed
-    // as separate duplicate pages.
-    alternates: { canonical: `${siteUrl}/tools/quiz/${companySlug}/objective` },
+    // Interactive, login-gated quiz runner with no standalone content: keep it out of the
+    // index and let the company landing page carry the rankings.
+    robots: { index: false, follow: true },
+    alternates: { canonical: `${siteUrl}/tools/quiz/${companySlug}` },
   };
 }
 

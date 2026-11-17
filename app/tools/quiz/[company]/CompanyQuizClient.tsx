@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { quizSupabase } from '@/lib/quizSupabase';
+import { companyToSlug } from '@/lib/quizCompanies';
 import { supabase } from '@/lib/supabase';
 import { getCached, setCached, CACHE_KEYS } from '@/lib/quizCache';
 import { theme } from '@/lib/theme';
@@ -16,12 +17,10 @@ import {
   ClipboardList,
   FileText,
   ArrowLeft,
-  Loader2,
   Crown,
   Zap,
   Target,
   CheckCircle2,
-  Info,
 } from 'lucide-react';
 
 interface CompanyData {
@@ -33,16 +32,17 @@ interface CompanyData {
 export default function CompanyQuizClient({
   company,
   companyData,
+  objectiveCount = 0,
 }: {
   company: string;
   companyData?: CompanyData | null;
+  objectiveCount?: number;
 }) {
   const router = useRouter();
   const { credits, isPro, loading: creditsLoading, deductCredit } = useCredits();
   const { openAuthModal } = useAuth();
   
-  const [loading, setLoading] = useState(true);
-  const [selectedType, setSelectedType] = useState<'objective' | 'theory' | null>(null);
+    const [selectedType, setSelectedType] = useState<'objective' | 'theory' | null>(null);
   const [sections, setSections] = useState<string[]>([]);
   const [useTimer, setUseTimer] = useState(false);
   const [questionCount, setQuestionCount] = useState<10 | 20>(10);
@@ -54,8 +54,6 @@ export default function CompanyQuizClient({
 
   useEffect(() => {
     fetchSections();
-    const timer = setTimeout(() => setLoading(false), 300);
-    return () => clearTimeout(timer);
   }, [company]);
 
   const fetchSections = async () => {
@@ -104,7 +102,7 @@ export default function CompanyQuizClient({
     }
 
     // 3. Proceed to Selection or Quiz
-    const slug = company.toLowerCase().replace(/\s+/g, '-');
+    const slug = companyToSlug(company);
     if (type === 'objective') {
       setQuestionCount(count as 10 | 20);
       if (sections.length > 0) {
@@ -119,17 +117,9 @@ export default function CompanyQuizClient({
   };
 
   const handleSectionSelect = (section: string) => {
-    const slug = company.toLowerCase().replace(/\s+/g, '-');
+    const slug = companyToSlug(company);
     router.push(`/tools/quiz/${slug}/objective?timer=${useTimer ? '1' : '0'}&section=${encodeURIComponent(section)}&count=${questionCount}`);
   };
-
-  if (loading || creditsLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: theme.colors.background.muted }}>
-        <Loader2 className="animate-spin text-primary" size={32} style={{ color: theme.colors.primary.DEFAULT }} />
-      </div>
-    );
-  }
 
   // --- View: Section selection (Restored) ---
   if (selectedType === 'objective' && sections.length > 0) {
@@ -196,7 +186,7 @@ export default function CompanyQuizClient({
           <div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full border border-white/20">
             {isPro ? <Crown size={14} className="text-amber-300" /> : <Zap size={14} className="text-blue-200" />}
             <span className="text-white text-xs font-bold tracking-tight">
-              {isPro ? 'PRO PLAN' : `${credits ?? 0} CREDITS`}
+              {creditsLoading ? '…' : isPro ? 'PRO PLAN' : `${credits ?? 0} CREDITS`}
             </span>
           </div>
         </div>
@@ -224,17 +214,17 @@ export default function CompanyQuizClient({
             title="Quick Sprint" 
             desc="10 Multiple Choice" 
             icon={<Target size={22} className="text-emerald-600" />} 
-            cost="Free"
+            cost={objectiveCount > 0 ? "Free" : "Coming soon"}
             onClick={() => handleQuizSelection('objective', 10)}
-            disabled={isProcessing}
+            disabled={isProcessing || objectiveCount === 0}
           />
           <ModeCard 
             title="Standard" 
             desc="20 Multiple Choice" 
             icon={<ClipboardList size={22} className="text-blue-600" />} 
-            cost="Free"
+            cost={objectiveCount > 0 ? "Free" : "Coming soon"}
             onClick={() => handleQuizSelection('objective', 20)}
-            disabled={isProcessing}
+            disabled={isProcessing || objectiveCount === 0}
           />
           <ModeCard 
             title="Theory AI" 
@@ -256,18 +246,6 @@ export default function CompanyQuizClient({
           </div>
         </div>
 
-        {/* SEO Description (Restored) */}
-        {companyData?.description && (
-          <div className="mt-8 pt-6 border-t border-gray-200">
-            <div className="bg-white rounded-xl p-6 border border-gray-100">
-              <h2 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
-                <Info size={18} className="text-gray-400" />
-                About {company}
-              </h2>
-              <div className="prose prose-sm max-w-none text-gray-600" dangerouslySetInnerHTML={{ __html: companyData.description }} />
-            </div>
-          </div>
-        )}
 
         {/* Clear ad break before the cross-link widget, so "Practice these
             too" / "Next Steps" reads as a distinct section rather than

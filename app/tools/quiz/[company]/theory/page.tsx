@@ -28,7 +28,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${company} Theory Questions Quiz | AI Graded`,
     description: `Practice ${company} theory and essay questions. Get AI-graded answers with feedback. Prepare for ${firstName} recruitment.`,
     keywords: [`${firstName} theory questions`, `${firstName} essay`, `${firstName} interview questions`, 'AI graded quiz'],
-    alternates: { canonical: `${siteUrl}/tools/quiz/${companySlug}/theory` },
+    // Interactive, login-gated quiz runner with no standalone content: keep it out of the
+    // index and let the company landing page carry the rankings.
+    robots: { index: false, follow: true },
+    alternates: { canonical: `${siteUrl}/tools/quiz/${companySlug}` },
   };
 }
 

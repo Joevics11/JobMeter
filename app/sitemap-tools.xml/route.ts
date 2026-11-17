@@ -1,4 +1,6 @@
 import { MetadataRoute } from 'next';
+import { companyToSlug } from '@/lib/quizCompanies';
+import { getCompaniesWithQuestions } from '@/lib/quizServer';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.jobmeter.app';
 
@@ -62,6 +64,18 @@ export async function GET() {
     priority: 0.8,
   }));
 
+  // Quiz company landing pages — only those that actually have questions
+  // (empty ones are noindex until content is added).
+  const quizCompanies = await getCompaniesWithQuestions();
+  for (const company of quizCompanies) {
+    routes.push({
+      url: `${siteUrl}/tools/quiz/${companyToSlug(company)}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    });
+  }
+
   routes.push({
     url: `${siteUrl}/tools`,
     lastModified: new Date(),
@@ -69,7 +83,7 @@ export async function GET() {
     priority: 0.9,
   });
 
-  console.log(`📄 Tools sitemap: ${routes.length} tools`);
+  console.log(`📄 Tools sitemap: ${routes.length} URLs (${quizCompanies.length} quiz pages)`);
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { quizSupabase } from '@/lib/quizSupabase';
+import { companyToSlug } from '@/lib/quizCompanies';
 import { theme } from '@/lib/theme';
 import { ArrowLeft, Check, X, Loader2 } from 'lucide-react';
 import AdUnit from '@/components/ads/AdUnit';
@@ -210,7 +211,7 @@ export default function ObjectiveQuizClient({ company }: { company: string }) {
       <div className="min-h-screen" style={{ backgroundColor: theme.colors.background.muted }}>
         <div className="px-4 py-3" style={{ backgroundColor: theme.colors.primary.DEFAULT }}>
           <div className="max-w-4xl mx-auto">
-            <Link prefetch={false} href={`/tools/quiz/${company.toLowerCase().replace(/\s+/g, '-')}`} className="flex items-center gap-2 text-white/80 hover:text-white text-sm">
+            <Link prefetch={false} href={`/tools/quiz/${companyToSlug(company)}`} className="flex items-center gap-2 text-white/80 hover:text-white text-sm">
               <ArrowLeft size={18} />
               Back
             </Link>
@@ -233,7 +234,7 @@ export default function ObjectiveQuizClient({ company }: { company: string }) {
       <div className="min-h-screen" style={{ backgroundColor: theme.colors.background.muted }}>
         <div className="px-4 py-3" style={{ backgroundColor: theme.colors.primary.DEFAULT }}>
           <div className="max-w-4xl mx-auto flex items-center justify-between">
-            <Link prefetch={false} href={`/tools/quiz/${company.toLowerCase().replace(/\s+/g, '-')}`} className="flex items-center gap-2 text-white/80 hover:text-white text-sm">
+            <Link prefetch={false} href={`/tools/quiz/${companyToSlug(company)}`} className="flex items-center gap-2 text-white/80 hover:text-white text-sm">
               <ArrowLeft size={18} />
               Exit
             </Link>
@@ -338,7 +339,7 @@ export default function ObjectiveQuizClient({ company }: { company: string }) {
     <div className="min-h-screen" style={{ backgroundColor: theme.colors.background.muted }}>
       <div className="px-4 py-3 sticky top-0 z-10" style={{ backgroundColor: theme.colors.primary.DEFAULT }}>
         <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <Link prefetch={false} href={`/tools/quiz/${company.toLowerCase().replace(/\s+/g, '-')}`} className="flex items-center gap-2 text-white/80 hover:text-white text-sm">
+          <Link prefetch={false} href={`/tools/quiz/${companyToSlug(company)}`} className="flex items-center gap-2 text-white/80 hover:text-white text-sm">
             <ArrowLeft size={18} />
             Exit
           </Link>

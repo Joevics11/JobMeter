@@ -6,116 +6,76 @@ import { theme } from '@/lib/theme';
 import AdUnit from '@/components/ads/AdUnit';
 import QuizBreadcrumb from '@/components/quiz/QuizBreadcrumb';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
+import { getCompaniesWithQuestions } from '@/lib/quizServer';
 
-export const revalidate = false;
+export const revalidate = 86400;
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.jobmeter.app';
 
 export const metadata: Metadata = {
-  title: 'Quiz Platform — Aptitude Test Practice | JobMeter',
-  description: 'Practice aptitude tests from top companies worldwide. Timed mock tests for KPMG, Deloitte, PwC, EY, Google, Amazon, Goldman Sachs, and 100+ employers. Free objective MCQ and AI-graded theory essays.',
-  keywords: ['aptitude test practice', 'KPMG aptitude test', 'Deloitte recruitment test', 'PwC aptitude test', 'aptitude test Nigeria', 'graduate trainee assessment', 'job aptitude test', 'online aptitude test'],
+  title: 'Free Aptitude Test Practice: Nigerian Banks, Big 4 & More | JobMeter',
+  description: 'Free aptitude test practice with answers and explanations for Deloitte, EY, First Bank, Access Bank, ExxonMobil, Dragnet, GMAT and more. Timed objective questions, no payment needed.',
+  keywords: ['aptitude test practice', 'aptitude test questions and answers', 'Deloitte aptitude test', 'EY aptitude test', 'First Bank aptitude test', 'Dragnet assessment', 'graduate trainee assessment', 'online aptitude test Nigeria'],
+  alternates: { canonical: `${siteUrl}/tools/quiz` },
 };
 
+const faqs = [
+  {
+    q: 'What is an aptitude test for a job interview?',
+    a: "An aptitude test is a timed assessment employers use to screen candidates on numerical, verbal and logical reasoning, and sometimes situational judgment. Banks, accounting firms and oil and gas companies commonly use them for graduate and entry-level recruitment.",
+  },
+  {
+    q: 'Are the practice questions free?',
+    a: 'Yes. The objective multiple-choice practice is free. You need to sign in so your attempts can be saved. AI-graded theory practice uses a credit and is being rolled out company by company.',
+  },
+  {
+    q: 'Which companies can I practice for?',
+    a: "We currently have question banks for Deloitte, EY, ExxonMobil, First Bank, Access Bank, Dragnet, CAT, GMAT and general aptitude. More companies, including KPMG, PwC, GT Bank, UBA, Zenith Bank and NNPC, are being added.",
+  },
+  {
+    q: 'How many questions are in each test?',
+    a: 'Choose a Quick Sprint of 10 questions or a Standard test of 20 questions, with an optional countdown timer. You can focus on one section or take a mixed set.',
+  },
+  {
+    q: 'Are these the real company test questions?',
+    a: 'No. The questions are practice material written in the style of each company’s assessment. JobMeter is independent and is not affiliated with any company listed.',
+  },
+];
+
 const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is an aptitude test for interview?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "An aptitude test for interview is a timed, standardized assessment used by employers to measure a candidate's numerical, verbal, logical reasoning, and situational judgment skills. Used by over 90% of top-tier employers including KPMG, Deloitte, PwC, EY, Google, and Amazon during graduate and recruitment screening."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I access KPMG aptitude test practice?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Select KPMG from the company list on our Quiz Platform to access 20 multiple-choice questions styled around the KPMG graduate program test, plus 5 AI-graded theory essays. Our KPMG profile covers numerical, verbal, and situational judgment content for global and Nigeria-specific recruitment."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Where can I find Deloitte aptitude test questions and answers PDF?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Our platform provides structured Deloitte aptitude test practice equivalent to a Deloitte aptitude test questions and answers PDF, with detailed answer explanations. Premium members can download practice packs for offline use covering all core Deloitte aptitude question types including numerical reasoning, logical puzzles, and data interpretation."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What does PwC aptitude test practice include?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Our PwC aptitude test practice includes numerical reasoning, verbal reasoning, and PwC technical assessment essay questions. Answers are AI-graded against clarity, structure, and insight criteria. Practice content mirrors PwC aptitude test questions and answers PDF resources used by candidates globally."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does the platform cover companies beyond the Big 4?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Beyond KPMG, Deloitte, PwC, and EY, the platform covers 100+ companies including Accenture, Google, Amazon, Goldman Sachs, JP Morgan, Unilever, Nestlé, Siemens, IBM, TCS, Infosys, Shell, and more. Regional coverage includes US federal agencies, UK Civil Service Fast Stream, EPSO for EU institutions, and Nigerian SHL/Dragnet formats."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why is a password required for theory tests?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The password requirement mirrors the secure, proctored environment of real recruitment theory tests used by firms like Deloitte and PwC. It ensures each theory session is an intentional, focused assessment."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How many questions are in each aptitude test?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Every test on our platform includes 20 objective multiple-choice questions and 5 theory essay questions. Objective tests are timed to match real employer conditions. Essays are AI-graded with immediate, structured feedback."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is the platform suitable for international candidates?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The platform is built for global use covering candidates in the US, UK, Canada, EU, Nigeria, India, Middle East, and Asia-Pacific. Company-specific content is available for each market including SHL and Dragnet formats for Nigerian recruiters."
-      }
-    }
-  ]
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
 };
 
 const webAppSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Quiz Platform — Aptitude Test Practice",
-  "description": "Practice aptitude tests from top companies worldwide. Timed mock tests for KPMG, Deloitte, PwC, EY, Google, Amazon, Goldman Sachs, JP Morgan, Accenture, and 100+ other employers. Objective multiple-choice and AI-graded theory essay modes.",
-  "applicationCategory": "EducationalApplication",
-  "operatingSystem": "Web",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD",
-    "description": "Free starter access. Premium upgrade available for unlimited tests and downloads."
-  },
-  "featureList": [
-    "20 multiple-choice aptitude questions per test",
-    "5 AI-graded essay questions per test",
-    "100+ company-specific question banks",
-    "Timed mock tests matching real recruitment conditions",
-    "Progress tracking and percentile scoring",
-    "Global coverage: US, UK, Canada, EU, Nigeria, India"
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'JobMeter Aptitude Test Practice',
+  url: `${siteUrl}/tools/quiz`,
+  description: 'Free timed aptitude test practice with answers and explanations for Nigerian banks, the Big 4, oil and gas companies and more.',
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Web',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: [
+    'Free objective multiple-choice practice',
+    '10 or 20 question tests with optional timer',
+    'Answers with explanations',
+    'Section-based practice',
   ],
-  "audience": {
-    "@type": "Audience",
-    "audienceType": "Graduate trainees, job seekers, recruitment candidates"
-  }
+  audience: { '@type': 'Audience', audienceType: 'Graduate trainees, job seekers, recruitment candidates' },
 };
 
-export default function QuizPage() {
-  const companyNodes = COMPANIES.map((company) => (
-    <CompanyCard key={company} company={company} />
+export default async function QuizPage() {
+  const available = new Set(await getCompaniesWithQuestions());
+  // Companies with questions first, "coming soon" ones after.
+  const ordered = [...COMPANIES].sort((a, b) => Number(available.has(b)) - Number(available.has(a)));
+  const companyNodes = ordered.map((company) => (
+    <CompanyCard key={company} company={company} comingSoon={!available.has(company)} />
   ));
 
   return (
@@ -143,10 +103,10 @@ export default function QuizPage() {
         >
           <div className="max-w-4xl mx-auto">
             <h1 className="text-3xl md:text-4xl font-bold mb-3" style={{ color: theme.colors.text.light }}>
-              Quiz Platform
+              Free Aptitude Test Practice Questions &amp; Answers
             </h1>
             <p className="text-lg" style={{ color: theme.colors.text.light }}>
-              Practice aptitude tests from top companies
+              Timed practice for bank, Big 4 and oil &amp; gas recruitment tests
             </p>
           </div>
         </div>
@@ -159,11 +119,11 @@ export default function QuizPage() {
 
             {/* How it works */}
             <div className="bg-white rounded-xl p-4 mb-6" style={{ border: `1px solid ${theme.colors.border.DEFAULT}` }}>
-              <h3 className="font-semibold text-gray-900 mb-3">How it works</h3>
+              <h2 className="font-semibold text-gray-900 mb-3">How it works</h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-gray-600">
-                <div><strong>Objective:</strong> 20 multiple choice</div>
-                <div><strong>Theory:</strong> 5 essay, AI graded</div>
-                <div><strong>Password:</strong> Required for theory</div>
+                <div><strong>Objective:</strong> 10 or 20 multiple choice, free</div>
+                <div><strong>Timer:</strong> optional countdown</div>
+                <div><strong>Theory:</strong> AI-graded, coming soon</div>
               </div>
             </div>
 
@@ -247,53 +207,41 @@ export default function QuizPage() {
         <div className="bg-white border-t border-gray-200">
           <div className="max-w-4xl mx-auto px-4 md:px-6 py-12">
             <div className="prose prose-sm max-w-none text-gray-600">
-
               <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                Recruitment Assessment Practice Tests: Ace Aptitude Tests from Top Companies Worldwide
+                Aptitude Test Practice for Recruitment Assessments
               </h2>
               <p className="mb-6">
-                Practice <strong>aptitude tests from top companies</strong> on our Quiz Platform — the global resource for graduate trainees and job seekers preparing for recruitment assessments at the Big 4, Fortune 500s, multinationals, and public agencies across the US, UK, Canada, EU, and beyond. Whether you're sitting a <strong>KPMG graduate trainee aptitude test</strong>, a <strong>Deloitte recruitment test</strong>, or a <strong>PwC technical assessment</strong>, our platform gives you real-exam-style practice that builds speed, accuracy, and confidence.
+                Employers in banking, accounting, and oil and gas routinely screen graduates with timed <strong>aptitude tests</strong>. This page gives you free <strong>aptitude test questions and answers</strong> in the style of those assessments, so you can build speed and accuracy before the real test. Pick a company above, choose a 10 or 20 question practice, and review the explanation for every answer.
               </p>
 
-              <h3 className="text-xl font-bold text-gray-900 mt-8 mb-3">Why Aptitude Test Practice Matters</h3>
-              <p className="mb-4">
-                Aptitude tests are now standard in graduate recruitment across virtually every major industry. Leading firms use them to screen thousands of applications quickly, measuring candidates on numerical reasoning, verbal reasoning, logical and inductive reasoning, situational judgment (SJTs), and diagrammatic reasoning.
-              </p>
+              <h3 className="text-xl font-bold text-gray-900 mt-8 mb-3">What the tests usually cover</h3>
               <p className="mb-6">
-                At firms like KPMG, the numerical and verbal sections each contain 24 questions in 20 minutes. At EY, the One Assessment delivers roughly 8 questions in 6 minutes per sub-section. Rejection rates at top firms can reach 50–80% at the screening stage — consistent, targeted <strong>aptitude test practice</strong> is the single most effective way to improve your odds. Users on our platform report doubling their interview invite rate after completing just 10 full mock tests.
+                Most recruitment assessments combine numerical reasoning (percentages, ratios, charts), verbal reasoning, and logical or abstract reasoning. Some, like the Dragnet and SHL-style tests used by Nigerian employers, add situational judgment. Practicing under a timer matters because speed is usually the hardest part.
               </p>
 
-              <h3 className="text-xl font-bold text-gray-900 mt-8 mb-3">KPMG Aptitude Test Practice</h3>
-              <p className="mb-4">
-                Prepare for the <strong>KPMG graduate trainee aptitude test past questions</strong> style with our KPMG profile. Tests cover numerical reasoning (graphs, percentages, ratios), verbal reasoning, and situational judgment, formatted to mirror the <strong>KPMG graduate program test</strong> with 24 questions per 20-minute section. Practice <strong>KPMG aptitude test</strong> questions drawn from past-paper style content used in Nigeria, the UK, and globally.
-              </p>
-
-              <h3 className="text-xl font-bold text-gray-900 mt-8 mb-3">Deloitte Aptitude Test Practice</h3>
-              <p className="mb-4">
-                Our Deloitte profile covers the full range of <strong>Deloitte aptitude test questions</strong>: numerical reasoning, logical puzzles, data interpretation, and abstract series. Practice mirrors the <strong>Deloitte graduate recruitment test</strong> format used across the US, UK, and EU. Download-ready study content serves as a functional equivalent to sought-after <strong>Deloitte aptitude test questions and answers PDF</strong> packs. Keywords covered: <em>deloitte aptitude questions · deloitte aptitude test questions · deloitte recruitment test · deloitte graduate recruitment test</em>.
-              </p>
-
-              <h3 className="text-xl font-bold text-gray-900 mt-8 mb-3">PwC Aptitude Test Practice</h3>
-              <p className="mb-4">
-                Prepare for the <strong>PwC aptitude test</strong> with numerical reasoning, verbal reasoning, and the firm's distinctive <strong>PwC technical assessment</strong> component. Our platform provides <strong>PwC aptitude test questions and answers</strong> in both timed multiple-choice and AI-graded essay formats. Practice packs mirror the content structure of popular <strong>PwC aptitude test questions and answers PDF</strong> resources. Keywords covered: <em>pwc aptitude test practice · pwc aptitude test questions and answers · pwc aptitude test questions and answers pdf · pwc technical assessment</em>.
-              </p>
-
-              <h3 className="text-xl font-bold text-gray-900 mt-8 mb-3">EY, Accenture & Other Top Employers</h3>
+              <h3 className="text-xl font-bold text-gray-900 mt-8 mb-3">Companies available now</h3>
               <p className="mb-6">
-                Beyond the Big 4, our platform covers 100+ companies including Accenture, Google, Amazon, Goldman Sachs, JP Morgan, Unilever, Nestlé, Siemens, IBM, TCS, Infosys, Wipro, Capgemini, McKinsey, BCG, Bain, Shell, ExxonMobil, HSBC, Barclays, Citibank, Standard Chartered, Lloyds, Nokia, HP, Maersk, and many more. Regional coverage includes US federal agencies, the UK Civil Service Fast Stream, EPSO for EU institutions, Nigerian SHL/Dragnet formats for NNPC and oil &amp; gas firms, and public sector agencies globally.
+                Practice banks are live for <strong>Deloitte</strong>, <strong>EY</strong>, <strong>ExxonMobil</strong>, <strong>First Bank</strong>, <strong>Access Bank</strong>, <strong>Dragnet</strong>, <strong>CAT</strong>, <strong>GMAT</strong> and a <strong>general aptitude</strong> set. Pages for KPMG, PwC, GT Bank, UBA, Zenith Bank, NNPC and others are listed and will open as their questions are added.
               </p>
 
-              <h3 className="text-xl font-bold text-gray-900 mt-8 mb-3">Global Coverage</h3>
-              <p className="mb-6">
-                Our platform serves candidates worldwide: the <strong>United States</strong> (Google, Amazon, Goldman Sachs, JP Morgan, US federal agencies), the <strong>United Kingdom</strong> (Big 4, Unilever, Lloyds, UK Civil Service Fast Stream), <strong>Canada</strong> (RBC, TD Bank, Canadian Public Service), the <strong>European Union</strong> (Siemens, Nestlé, EPSO competitions), <strong>Nigeria &amp; West Africa</strong> (KPMG Nigeria, Dangote, NNPC, SHL/Dragnet formats), <strong>India</strong> (TCS, Infosys, campus placement formats), and the <strong>Middle East &amp; Asia-Pacific</strong>.
-              </p>
+              <h3 className="text-xl font-bold text-gray-900 mt-8 mb-3">How to prepare</h3>
+              <p className="mb-2"><strong>Practice a little every day.</strong> Short daily sessions in the two to three weeks before your test work better than one long session.</p>
+              <p className="mb-2"><strong>Time yourself from the start.</strong> Untimed practice builds false confidence, so switch the countdown on early.</p>
+              <p className="mb-2"><strong>Review every error.</strong> Read the explanation, not just the correct option, so you spot the pattern you missed.</p>
+              <p className="mb-6"><strong>Mix sections.</strong> Take mixed sets as the test day gets closer to build stamina across question types.</p>
+            </div>
 
-              <h3 className="text-xl font-bold text-gray-900 mt-8 mb-3">Preparation Tips for Aptitude Tests</h3>
-              <p className="mb-2"><strong>Practice daily.</strong> Dedicate 1–2 hours per day in the two to three weeks before your test.</p>
-              <p className="mb-2"><strong>Time yourself from day one.</strong> Working slowly on untimed practice builds false confidence. Practice under real exam pressure from your first session.</p>
-              <p className="mb-2"><strong>Review every error.</strong> Use our AI feedback to understand not just the correct answer, but why alternative options are wrong.</p>
-              <p className="mb-6"><strong>Simulate full assessments.</strong> Complete both objective and theory sections together to build the stamina needed for a real recruitment day.</p>
-
+            {/* Visible FAQ — matches the FAQPage schema exactly */}
+            <div className="mt-10 pt-8 border-t border-gray-200">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+              <div className="space-y-4">
+                {faqs.map((f) => (
+                  <div key={f.q}>
+                    <h3 className="font-semibold text-gray-900 text-base mb-1">{f.q}</h3>
+                    <p className="text-sm text-gray-600">{f.a}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
