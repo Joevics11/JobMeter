@@ -69,7 +69,6 @@ const nextConfig = {
             key: 'Cache-Control',
             value: 'public, s-maxage=86400, stale-while-revalidate=86400',
           },
-          { key: 'Vary', value: '' },
         ],
       },
       {
@@ -81,7 +80,6 @@ const nextConfig = {
             key: 'Cache-Control',
             value: 'public, s-maxage=86400, stale-while-revalidate=86400',
           },
-          { key: 'Vary', value: '' },
         ],
       },
       {
