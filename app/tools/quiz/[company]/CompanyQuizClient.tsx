@@ -83,16 +83,15 @@ export default function CompanyQuizClient({
   const handleQuizSelection = async (type: 'objective' | 'theory', count: number) => {
     setIsProcessing(true);
     
-    // 1. Check Auth first
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session) {
-      openAuthModal('signin');
-      setIsProcessing(false);
-      return;
-    }
-
-    // 2. Check/Deduct Credit — objective quizzes are free, skip entirely.
+    // Objective quizzes are free and open to everyone — no login, no credits.
+    // Only AI-graded theory needs an account (it spends a credit).
     if (type === 'theory') {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        openAuthModal('signin');
+        setIsProcessing(false);
+        return;
+      }
       const result = await deductCredit(1);
       if (!result.success) {
         setShowPaymentModal(true);

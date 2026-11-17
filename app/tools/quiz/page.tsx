@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: 'Are the practice questions free?',
-    a: 'Yes. The objective multiple-choice practice is free. You need to sign in so your attempts can be saved. AI-graded theory practice uses a credit and is being rolled out company by company.',
+    a: 'Yes. The objective multiple-choice practice is free and needs no account or sign-in. AI-graded theory practice requires an account and uses a credit, and is being rolled out company by company.',
   },
   {
     q: 'Which companies can I practice for?',
