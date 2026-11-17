@@ -394,10 +394,12 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
 
       // Routed through /api/jobs/submit, which enforces the active-job
       // limit before forwarding to the submit-job edge function (bypasses RLS)
+      const { data: { session: authSession } } = await supabase.auth.getSession();
       const response = await fetch('/api/jobs/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Authorization: `Bearer ${authSession?.access_token ?? ''}`,
         },
         body: JSON.stringify({
           rawContent: formattedJobText,

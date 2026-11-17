@@ -18,34 +18,52 @@
 //   plan's main selling point, since it doesn't add extra job slots.
 export const JOB_POSTING_PLANS = {
   starter_monthly: {
-    amount: 2000,
+    amount: 10000,
     kind: 'subscription' as const,
     extraActiveJobSlots: 0, // same job cap as free — the real benefit is free Talent Pool access
     label: '1 active job',
-    sublabel: '₦2,000/month',
+    sublabel: '₦10,000/month',
   },
   basic_monthly: {
-    amount: 5000,
+    amount: 20000,
     kind: 'subscription' as const,
     extraActiveJobSlots: 2, // on top of FREE_ACTIVE_JOB_LIMIT, not a total
     label: 'Up to 3 active jobs',
-    sublabel: '₦5,000/month',
+    sublabel: '₦20,000/month',
   },
   unlimited_monthly: {
-    amount: 20000,
+    amount: 100000,
     kind: 'subscription' as const,
     extraActiveJobSlots: null, // unlimited
     label: 'Unlimited active jobs',
-    sublabel: '₦20,000/month',
+    sublabel: '₦100,000/month',
   },
 } as const;
 
 export type JobPostingPlanId = keyof typeof JOB_POSTING_PLANS;
 
-export const FEATURED_JOB_PRICE = {
-  amount: 5000,
-  durationDays: 7,
+// Featured placement is an ADD-ON: it can only be bought for a job that is
+// already published (status 'active') and owned by the buyer. The amount and
+// duration are always taken from this table on the server — never from the
+// client — so the price and the number of featured days can't be tampered with.
+export const FEATURED_JOB_PLANS = {
+  featured_7d: { amount: 10000, durationDays: 7, label: '7 days' },
+  featured_30d: { amount: 20000, durationDays: 30, label: '30 days' },
 } as const;
+
+export type FeaturedPlanId = keyof typeof FEATURED_JOB_PLANS;
+export const DEFAULT_FEATURED_PLAN: FeaturedPlanId = 'featured_7d';
+
+// Kept for older imports: the entry-level (7-day) featured price.
+export const FEATURED_JOB_PRICE = FEATURED_JOB_PLANS.featured_7d;
+
+// Server-side price list for the legacy job-seeker packages (Apply for Me /
+// Pro) that still go through paymentType 'subscription'. The client-supplied
+// amount is never trusted for these.
+export const LEGACY_SUBSCRIPTION_PRICES: Record<string, number> = {
+  pro: 2499,
+  apply_for_me: 5000,
+};
 
 export const FREE_ACTIVE_JOB_LIMIT = 1;
 export const SUBSCRIPTION_DURATION_DAYS = 30;

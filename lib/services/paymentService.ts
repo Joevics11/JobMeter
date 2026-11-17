@@ -1,6 +1,7 @@
 // lib/services/paymentService.ts
 
 import { supabaseAdmin } from '@/lib/supabase-server';
+import { FEATURED_JOB_PLANS, FeaturedPlanId } from '@/lib/constants/jobPricing';
 
 // Guard: fail loudly at module load time if the service role key is missing.
 // Without this, all supabaseAdmin queries silently fail with an auth error,
@@ -63,13 +64,15 @@ export async function initializePayment(params: InitializePaymentParams): Promis
         amount: amount * 100, // Paystack expects amount in kobo
         reference,
         callback_url: callback_url || `${process.env.NEXT_PUBLIC_APP_URL}/payment/callback`,
+        // Extra metadata first, server-controlled fields last, so nothing the
+        // caller passes in can override who paid, what for, or which plan.
         metadata: {
+          ...metadata,
           user_id: userId,
           payment_type: paymentType,
           plan_type: planType,
           plan_slug: planId,
           credit_amount: creditAmount,
-          ...metadata,
         },
       }),
     });
@@ -171,7 +174,7 @@ export async function handleSuccessfulPayment(paymentData: any) {
   // by checking whether this reference was already processed successfully.
   const { data: existingTx, error: txLookupError } = await supabaseAdmin
     .from('payment_transactions')
-    .select('status')
+    .select('status, amount')
     .eq('reference', paymentData.reference)
     .single();
 
@@ -184,6 +187,18 @@ export async function handleSuccessfulPayment(paymentData: any) {
     return { success: true };
   }
   // --- End idempotency check ---
+
+  // Amount check: what Paystack says was actually paid (kobo) must cover the
+  // amount we priced on the server when the payment was initialized. Guards
+  // against fulfilling a plan or featured slot for an underpaid transaction.
+  if (existingTx?.amount != null && typeof paymentData.amount === 'number') {
+    const paidNaira = paymentData.amount / 100;
+    if (paidNaira + 0.5 < Number(existingTx.amount)) {
+      throw new Error(
+        `Underpaid transaction ${paymentData.reference}: paid ₦${paidNaira}, expected ₦${existingTx.amount}`
+      );
+    }
+  }
 
   // Talent Pool "unlimited" recruiter subscription — ₦10,000 for 30 days
   // of unlimited talent-profile views. Separate from the job-seeker
@@ -279,14 +294,30 @@ export async function handleSuccessfulPayment(paymentData: any) {
     return { success: true };
   }
 
-  // Featured job placement — shows at the top of /jobs for 7 days.
+  // Featured job placement (an add-on for an already-published job). The
+  // duration comes from the plan the server priced (featured_7d / featured_30d);
+  // older transactions without a plan default to 7 days. Re-featuring never
+  // shortens a placement that already runs longer.
   if (paymentType === 'featured_job') {
     const jobId = metadata.job_id;
     if (!jobId) throw new Error('No job_id found in featured_job payment metadata');
 
+    const planId = (metadata.featured_plan || planType) as FeaturedPlanId;
+    const days = FEATURED_JOB_PLANS[planId]?.durationDays ?? 7;
+
     const featuredAt = new Date();
-    const featuredUntil = new Date();
-    featuredUntil.setDate(featuredUntil.getDate() + 7);
+    let featuredUntil = new Date();
+    featuredUntil.setDate(featuredUntil.getDate() + days);
+
+    const { data: currentJob } = await supabaseAdmin
+      .from('jobs')
+      .select('featured_until')
+      .eq('id', jobId)
+      .maybeSingle();
+    if (currentJob?.featured_until) {
+      const existingUntil = new Date(currentJob.featured_until);
+      if (existingUntil > featuredUntil) featuredUntil = existingUntil;
+    }
 
     const { error: jobError } = await supabaseAdmin
       .from('jobs')

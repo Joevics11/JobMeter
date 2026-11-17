@@ -55,7 +55,9 @@ export default function EditSubmissionPage() {
       }
       setUserId(session.user.id);
 
-      const res = await fetch(`/api/recruiter/edit-submission?id=${id}&userId=${session.user.id}`);
+      const res = await fetch(`/api/recruiter/edit-submission?id=${id}`, {
+        headers: { Authorization: `Bearer ${session.access_token}` },
+      });
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || 'Failed to load this submission');
@@ -100,9 +102,10 @@ export default function EditSubmissionPage() {
     setSaving(true);
     setError(null);
     try {
+      const { data: { session: authSession } } = await supabase.auth.getSession();
       const res = await fetch('/api/recruiter/edit-submission', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authSession?.access_token ?? ''}` },
         body: JSON.stringify({
           id,
           userId,

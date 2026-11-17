@@ -1,14 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { getAuthedAdminId } from '@/lib/auth/serverAuth';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 const supabase = createClient(supabaseUrl, supabaseServiceKey);
-
-async function isAdmin(userId: string): Promise<boolean> {
-  const { data } = await supabase.from('profiles').select('role').eq('id', userId).maybeSingle();
-  return data?.role === 'admin';
-}
 
 // List unverified companies along with the poster's email (for the admin
 // to eyeball whether the domain plausibly matches) and how many jobs
@@ -17,7 +13,7 @@ async function isAdmin(userId: string): Promise<boolean> {
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const userId = searchParams.get('userId');
-  if (!userId || !(await isAdmin(userId))) {
+  if (!(await getAuthedAdminId(req))) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
@@ -58,7 +54,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const { userId, companyId, action } = await req.json();
-  if (!userId || !(await isAdmin(userId))) {
+  if (!(await getAuthedAdminId(req))) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
   if (!companyId || !['verify', 'reject'].includes(action)) {

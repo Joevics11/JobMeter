@@ -3,7 +3,7 @@
 import React from 'react';
 import { X, Star, ArrowRight } from 'lucide-react';
 import { theme } from '@/lib/theme';
-import { FEATURED_JOB_PRICE } from '@/lib/constants/jobPricing';
+import { FEATURED_JOB_PLANS } from '@/lib/constants/jobPricing';
 
 interface FeatureUpsellModalProps {
   isOpen: boolean;
@@ -39,9 +39,9 @@ export default function FeatureUpsellModal({ isOpen, onClose }: FeatureUpsellMod
 
         <h2 className="text-lg font-semibold text-gray-900 mb-1">Want more applicants?</h2>
         <p className="text-sm text-gray-600 mb-5">
-          Pin this job to the top of the jobs list for {FEATURED_JOB_PRICE.durationDays} days, ahead of every
-          regular listing — ₦{FEATURED_JOB_PRICE.amount.toLocaleString()}, once it's approved and live. Pay per
-          job, no plan change needed.
+          Pin this job to the top of the jobs list, ahead of every regular listing — ₦{FEATURED_JOB_PLANS.featured_7d.amount.toLocaleString()} for
+          {FEATURED_JOB_PLANS.featured_7d.durationDays} days or ₦{FEATURED_JOB_PLANS.featured_30d.amount.toLocaleString()} for {FEATURED_JOB_PLANS.featured_30d.durationDays} days. Featured is an add-on for a job that is
+          already live, so you can add it once this one is approved.
         </p>
 
         <button

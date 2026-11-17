@@ -1,21 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { getAuthedAdminId } from '@/lib/auth/serverAuth';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 const supabase = createClient(supabaseUrl, supabaseServiceKey);
-
-async function isAdmin(userId: string): Promise<boolean> {
-  const { data } = await supabase.from('profiles').select('role').eq('id', userId).maybeSingle();
-  return data?.role === 'admin';
-}
 
 // List jobs that are currently featured or were featured recently (30 days),
 // so an admin can see who's live and who just rolled off.
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const userId = searchParams.get('userId');
-  if (!userId || !(await isAdmin(userId))) {
+  if (!(await getAuthedAdminId(req))) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
@@ -41,14 +37,14 @@ export async function GET(req: NextRequest) {
 // Manually feature a job (admin comp, promo, etc.) for N days.
 export async function POST(req: NextRequest) {
   const { userId, jobId, days = 7 } = await req.json();
-  if (!userId || !(await isAdmin(userId))) {
+  if (!(await getAuthedAdminId(req))) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
   if (!jobId) return NextResponse.json({ error: 'jobId is required' }, { status: 400 });
 
   const featuredAt = new Date();
   const featuredUntil = new Date();
-  featuredUntil.setDate(featuredUntil.getDate() + Number(days));
+  featuredUntil.setDate(featuredUntil.getDate() + Math.min(Math.max(Number(days) || 7, 1), 90));
 
   const { error } = await supabase
     .from('jobs')
@@ -64,7 +60,7 @@ export async function DELETE(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const userId = searchParams.get('userId');
   const jobId = searchParams.get('jobId');
-  if (!userId || !(await isAdmin(userId))) {
+  if (!(await getAuthedAdminId(req))) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
   if (!jobId) return NextResponse.json({ error: 'jobId is required' }, { status: 400 });

@@ -1,5 +1,6 @@
 'use client';
 
+import { JOB_POSTING_PLANS } from '@/lib/constants/jobPricing';
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import {
@@ -461,7 +462,7 @@ export default function TalentPoolPage() {
               className="w-full py-2.5 rounded-lg text-white font-semibold text-sm mb-2 disabled:opacity-60"
               style={{ backgroundColor: theme.colors.primary.DEFAULT }}
             >
-              {upgrading ? 'Redirecting to Paystack…' : 'Basic plan — ₦5,000/month'}
+              {upgrading ? 'Redirecting to Paystack…' : `Basic plan — ₦${JOB_POSTING_PLANS.basic_monthly.amount.toLocaleString()}/month`}
             </button>
             <button
               onClick={() => startUpgrade('unlimited_monthly')}
@@ -469,7 +470,7 @@ export default function TalentPoolPage() {
               className="w-full py-2.5 rounded-lg font-semibold text-sm mb-2 border disabled:opacity-60"
               style={{ borderColor: theme.colors.primary.DEFAULT, color: theme.colors.primary.DEFAULT }}
             >
-              {upgrading ? 'Redirecting to Paystack…' : 'Unlimited plan — ₦20,000/month'}
+              {upgrading ? 'Redirecting to Paystack…' : `Unlimited plan — ₦${JOB_POSTING_PLANS.unlimited_monthly.amount.toLocaleString()}/month`}
             </button>
             <button onClick={() => setShowUpgrade(false)} className="text-sm text-gray-500">Maybe later</button>
           </div>

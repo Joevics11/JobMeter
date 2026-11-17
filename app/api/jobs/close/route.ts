@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { getAuthedUserId } from '@/lib/auth/serverAuth';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -9,10 +10,15 @@ const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 // counting against their active-job limit and drops off /jobs.
 export async function POST(req: NextRequest) {
   try {
-    const { jobId, userId } = await req.json();
+    // The user comes from their verified login token, not from the request body.
+    const userId = await getAuthedUserId(req);
+    if (!userId) {
+      return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
+    }
+    const { jobId } = await req.json();
 
-    if (!jobId || !userId) {
-      return NextResponse.json({ error: 'Missing jobId or userId' }, { status: 400 });
+    if (!jobId) {
+      return NextResponse.json({ error: 'Missing jobId' }, { status: 400 });
     }
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { getAuthedUserId } from '@/lib/auth/serverAuth';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -9,9 +10,12 @@ export async function GET(req: NextRequest) {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
-    const userId = searchParams.get('userId');
-    if (!id || !userId) {
-      return NextResponse.json({ error: 'Missing id or userId' }, { status: 400 });
+    const userId = await getAuthedUserId(req);
+    if (!userId) {
+      return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
+    }
+    if (!id) {
+      return NextResponse.json({ error: 'Missing id' }, { status: 400 });
     }
 
     const { data: submission, error } = await supabase
@@ -37,10 +41,14 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    const userId = await getAuthedUserId(req);
+    if (!userId) {
+      return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
+    }
     const body = await req.json();
-    const { id, userId, updates } = body;
+    const { id, updates: rawUpdates } = body;
 
-    if (!id || !userId || !updates) {
+    if (!id || !rawUpdates || typeof rawUpdates !== 'object') {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
@@ -56,6 +64,14 @@ export async function POST(req: NextRequest) {
     if (existing.user_id !== userId) {
       return NextResponse.json({ error: 'Not authorized to edit this submission' }, { status: 403 });
     }
+
+    // Never let the client rewrite ownership, review state, or the hash that the
+    // job-limit logic uses to match a submission to its live job.
+    const BLOCKED_FIELDS = ['id', 'user_id', 'status', 'duplicate_check', 'rejection_reason', 'admin_notes',
+      'admin_reviewed_at', 'approved_at', 'published_at', 'created_at', 'updated_at'];
+    const updates = Object.fromEntries(
+      Object.entries(rawUpdates).filter(([key]) => !BLOCKED_FIELDS.includes(key))
+    );
 
     // Editing always sends it back for a fresh admin look — even if it was already
     // live, changes don't take effect until re-approved.

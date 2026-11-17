@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { getJobQuota } from '@/lib/services/jobQuotaService';
 import { safeSubmitLimit, getClientIp } from '@/lib/rate-limit';
+import { getAuthedUserId } from '@/lib/auth/serverAuth';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -22,12 +23,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json();
-    const userId = body?.userId;
-
+    // The poster is the verified logged-in user. A userId in the body is ignored,
+    // otherwise anyone could post under a fresh or someone else's id and dodge the
+    // job limit, or spend a paying customer's plan.
+    const userId = await getAuthedUserId(req);
     if (!userId) {
-      return NextResponse.json({ error: 'userId is required' }, { status: 400 });
+      return NextResponse.json({ error: 'Please sign in to post a job.' }, { status: 401 });
     }
+    const body = { ...(await req.json()), userId };
 
     const quota = await getJobQuota(userId);
 

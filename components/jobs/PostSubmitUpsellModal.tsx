@@ -4,7 +4,7 @@ import React from 'react';
 import { X, Star, Users, ArrowRight, Loader2 } from 'lucide-react';
 import { theme } from '@/lib/theme';
 import { usePaystack } from '@/hooks/usePaystack';
-import { JOB_POSTING_PLANS, FEATURED_JOB_PRICE } from '@/lib/constants/jobPricing';
+import { JOB_POSTING_PLANS, FEATURED_JOB_PLANS } from '@/lib/constants/jobPricing';
 
 interface PostSubmitUpsellModalProps {
   isOpen: boolean;
@@ -56,8 +56,8 @@ export default function PostSubmitUpsellModal({ isOpen, onClose, email }: PostSu
               <span className="font-semibold text-sm text-gray-900">Feature this job</span>
             </div>
             <p className="text-xs text-gray-600">
-              Pin it to the top of the jobs list for {FEATURED_JOB_PRICE.durationDays} days —
-              ₦{FEATURED_JOB_PRICE.amount.toLocaleString()}, once it&apos;s approved and live.
+              Pin it to the top of the jobs list — ₦{FEATURED_JOB_PLANS.featured_7d.amount.toLocaleString()} for {FEATURED_JOB_PLANS.featured_7d.durationDays} days
+              or ₦{FEATURED_JOB_PLANS.featured_30d.amount.toLocaleString()} for {FEATURED_JOB_PLANS.featured_30d.durationDays} days, once it&apos;s approved and live.
             </p>
             <span className="inline-flex items-center gap-1 text-xs font-medium mt-2" style={{ color: theme.colors.primary.DEFAULT }}>
               Go to my jobs to feature <ArrowRight size={12} />

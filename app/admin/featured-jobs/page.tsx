@@ -24,6 +24,12 @@ interface SearchResult {
   is_featured: boolean;
 }
 
+// The admin API verifies this token on the server — a userId in the URL/body is not trusted.
+async function authHeaders(extra: Record<string, string> = {}): Promise<Record<string, string>> {
+  const { data: { session } } = await supabase.auth.getSession();
+  return { ...extra, Authorization: `Bearer ${session?.access_token ?? ''}` };
+}
+
 export default function AdminFeaturedJobsPage() {
   const router = useRouter();
   const [userId, setUserId] = useState('');
@@ -39,7 +45,7 @@ export default function AdminFeaturedJobsPage() {
   const [days, setDays] = useState(7);
 
   const loadJobs = async (uid: string) => {
-    const res = await fetch(`/api/admin/featured-jobs?userId=${uid}`);
+    const res = await fetch(`/api/admin/featured-jobs?userId=${uid}`, { headers: await authHeaders() });
     if (res.status === 403) { setForbidden(true); return; }
     const data = await res.json();
     setJobs(data.jobs || []);
@@ -62,7 +68,7 @@ export default function AdminFeaturedJobsPage() {
     if (query.trim().length < 2) { setResults([]); return; }
     const t = setTimeout(async () => {
       setSearching(true);
-      const res = await fetch(`/api/admin/jobs/search?userId=${userId}&q=${encodeURIComponent(query)}`);
+      const res = await fetch(`/api/admin/jobs/search?userId=${userId}&q=${encodeURIComponent(query)}`, { headers: await authHeaders() });
       const data = await res.json();
       setResults(data.jobs || []);
       setSearching(false);
@@ -75,7 +81,7 @@ export default function AdminFeaturedJobsPage() {
     try {
       const res = await fetch('/api/admin/featured-jobs', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await authHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ userId, jobId, days }),
       });
       if (res.ok) {
@@ -92,7 +98,7 @@ export default function AdminFeaturedJobsPage() {
     if (!confirm('Revoke featured placement for this job now?')) return;
     setRevokingId(jobId);
     try {
-      const res = await fetch(`/api/admin/featured-jobs?userId=${userId}&jobId=${jobId}`, { method: 'DELETE' });
+      const res = await fetch(`/api/admin/featured-jobs?userId=${userId}&jobId=${jobId}`, { method: 'DELETE', headers: await authHeaders() });
       if (res.ok) await loadJobs(userId);
     } finally {
       setRevokingId(null);

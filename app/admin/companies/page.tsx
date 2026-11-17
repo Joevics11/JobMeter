@@ -23,6 +23,12 @@ function domainsLikelyMatch(a: string | null, b: string | null): boolean {
   return norm(a) === norm(b);
 }
 
+// The admin API verifies this token on the server — a userId in the URL/body is not trusted.
+async function authHeaders(extra: Record<string, string> = {}): Promise<Record<string, string>> {
+  const { data: { session } } = await supabase.auth.getSession();
+  return { ...extra, Authorization: `Bearer ${session?.access_token ?? ''}` };
+}
+
 export default function AdminCompaniesPage() {
   const router = useRouter();
   const [userId, setUserId] = useState('');
@@ -32,7 +38,7 @@ export default function AdminCompaniesPage() {
   const [actingId, setActingId] = useState<string | null>(null);
 
   const loadCompanies = async (uid: string) => {
-    const res = await fetch(`/api/admin/companies?userId=${uid}`);
+    const res = await fetch(`/api/admin/companies?userId=${uid}`, { headers: await authHeaders() });
     if (res.status === 403) { setForbidden(true); return; }
     const data = await res.json();
     setCompanies(data.companies || []);
@@ -56,7 +62,7 @@ export default function AdminCompaniesPage() {
     try {
       const res = await fetch('/api/admin/companies', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await authHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ userId, companyId, action }),
       });
       if (res.ok) setCompanies((prev) => prev.filter((c) => c.id !== companyId));

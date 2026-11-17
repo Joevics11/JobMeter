@@ -4,7 +4,7 @@ import {
   Send, Star, Users, Megaphone, CheckCircle2, ArrowRight, MessageCircle,
 } from 'lucide-react';
 import { theme } from '@/lib/theme';
-import { FEATURED_JOB_PRICE } from '@/lib/constants/jobPricing';
+import { FEATURED_JOB_PLANS } from '@/lib/constants/jobPricing';
 import JobPostingPlans from '@/components/rates/JobPostingPlans';
 
 export const metadata: Metadata = {
@@ -63,29 +63,32 @@ export default function RatesPage() {
             <Star size={18} style={{ color: theme.colors.accent.gold }} />
             <h2 className="text-lg font-semibold text-gray-900">Featured Placement</h2>
           </div>
-          <div className="max-w-sm">
-            <FeaturedPlanCard
-              title="Homepage Featured Job"
-              price={`₦${FEATURED_JOB_PRICE.amount.toLocaleString()}`}
-              sublabel={`${FEATURED_JOB_PRICE.durationDays} days`}
-              features={[
-                'Pinned to the top of the jobs list with a Featured badge',
-                'Shown to everyone browsing your job\u2019s country, plus Global and Remote views',
-                'Significantly higher visibility than a standard listing',
-              ]}
-              cta={
-                <Link prefetch={false}
-                  href="/dashboard/recruiter/jobs"
-                  className="mt-4 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl font-semibold text-sm text-white"
-                  style={{ backgroundColor: theme.colors.primary.DEFAULT }}
-                >
-                  Feature a Job <ArrowRight size={15} />
-                </Link>
-              }
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
+            {(Object.values(FEATURED_JOB_PLANS)).map((plan) => (
+              <FeaturedPlanCard
+                key={plan.durationDays}
+                title={`Featured — ${plan.label}`}
+                price={`₦${plan.amount.toLocaleString()}`}
+                sublabel={`${plan.durationDays} days · add-on for a published job`}
+                features={[
+                  'Pinned to the top of the jobs list with a Featured badge',
+                  'Shown to everyone browsing your job\u2019s country, plus Global and Remote views',
+                  'Significantly higher visibility than a standard listing',
+                ]}
+                cta={
+                  <Link prefetch={false}
+                    href="/dashboard/recruiter/jobs"
+                    className="mt-4 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl font-semibold text-sm text-white"
+                    style={{ backgroundColor: theme.colors.primary.DEFAULT }}
+                  >
+                    Feature a Job <ArrowRight size={15} />
+                  </Link>
+                }
+              />
+            ))}
           </div>
           <p className="text-xs text-gray-500 mt-3">
-            Feature an existing job from your <Link prefetch={false} href="/dashboard/recruiter/jobs" className="underline">jobs list</Link> — pay per job, no plan required.
+            Featured is an add-on: publish your job first, then feature it from your <Link prefetch={false} href="/dashboard/recruiter/jobs" className="underline">jobs list</Link>.
           </p>
         </section>
 
