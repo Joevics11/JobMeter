@@ -372,7 +372,7 @@ export default function ObjectiveQuizClient({ company }: { company: string }) {
         </div>
 
         <div className="bg-white rounded-2xl p-5 mb-6" style={{ border: `1px solid ${theme.colors.border.DEFAULT}` }}>
-          <p className="text-base font-medium text-gray-900 mb-4">
+          <p className="text-base font-medium text-gray-900 mb-4 whitespace-pre-line">
             Q{currentIndex + 1}. {currentQuestion.question_text}
           </p>
 

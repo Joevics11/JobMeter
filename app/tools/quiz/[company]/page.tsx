@@ -144,7 +144,7 @@ export default async function CompanyQuizPage({ params }: Props) {
                 <ol className="space-y-4 list-none p-0">
                   {samples.map((q, i) => (
                     <li key={q.id} className="bg-white rounded-xl p-5 border border-gray-100">
-                      <h3 className="font-semibold text-gray-900 text-sm mb-3">
+                      <h3 className="font-semibold text-gray-900 text-sm mb-3 whitespace-pre-line">
                         {i + 1}. {q.question_text}
                       </h3>
                       <ul className="space-y-1 text-sm text-gray-700 list-none p-0">

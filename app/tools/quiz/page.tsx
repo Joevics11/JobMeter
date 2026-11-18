@@ -14,7 +14,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.jobmeter.app';
 
 export const metadata: Metadata = {
   title: 'Free Aptitude Test Practice: Nigerian Banks, Big 4 & More | JobMeter',
-  description: 'Free aptitude test practice with answers and explanations for Deloitte, EY, First Bank, Access Bank, ExxonMobil, Dragnet, GMAT and more. Timed objective questions, no payment needed.',
+  description: 'Free aptitude test practice with answers and explanations for KPMG, Deloitte, EY, First Bank, Access Bank, ExxonMobil, Dragnet, GMAT and more. Timed objective questions, no payment needed.',
   keywords: ['aptitude test practice', 'aptitude test questions and answers', 'Deloitte aptitude test', 'EY aptitude test', 'First Bank aptitude test', 'Dragnet assessment', 'graduate trainee assessment', 'online aptitude test Nigeria'],
   alternates: { canonical: `${siteUrl}/tools/quiz` },
 };
@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     q: 'Which companies can I practice for?',
-    a: "We currently have question banks for Deloitte, EY, ExxonMobil, First Bank, Access Bank, Dragnet, CAT, GMAT and general aptitude. More companies, including KPMG, PwC, GT Bank, UBA, Zenith Bank and NNPC, are being added.",
+    a: "We currently have question banks for KPMG, Deloitte, EY, ExxonMobil, First Bank, Access Bank, Dragnet, CAT, GMAT and general aptitude. More companies, including PwC, GT Bank, UBA, Zenith Bank and NNPC, are being added.",
   },
   {
     q: 'How many questions are in each test?',
@@ -221,7 +221,7 @@ export default async function QuizPage() {
 
               <h3 className="text-xl font-bold text-gray-900 mt-8 mb-3">Companies available now</h3>
               <p className="mb-6">
-                Practice banks are live for <strong>Deloitte</strong>, <strong>EY</strong>, <strong>ExxonMobil</strong>, <strong>First Bank</strong>, <strong>Access Bank</strong>, <strong>Dragnet</strong>, <strong>CAT</strong>, <strong>GMAT</strong> and a <strong>general aptitude</strong> set. Pages for KPMG, PwC, GT Bank, UBA, Zenith Bank, NNPC and others are listed and will open as their questions are added.
+                Practice banks are live for <strong>KPMG</strong>, <strong>Deloitte</strong>, <strong>EY</strong>, <strong>ExxonMobil</strong>, <strong>First Bank</strong>, <strong>Access Bank</strong>, <strong>Dragnet</strong>, <strong>CAT</strong>, <strong>GMAT</strong> and a <strong>general aptitude</strong> set. Pages for PwC, GT Bank, UBA, Zenith Bank, NNPC and others are listed and will open as their questions are added.
               </p>
 
               <h3 className="text-xl font-bold text-gray-900 mt-8 mb-3">How to prepare</h3>
