@@ -1265,6 +1265,9 @@ if (filters.remote) {
           <div className="mb-6">
             <h1 className="text-3xl font-bold mb-2" style={{ color: theme.colors.text.primary }}>Find Your Next Opportunity</h1>
             <p className="text-lg" style={{ color: theme.colors.text.secondary }}>Browse the latest job openings</p>
+            <a href="/volunteer" className="inline-block mt-2 text-sm font-medium hover:underline" style={{ color: theme.colors.primary.DEFAULT }}>
+              Looking for volunteer or trainee opportunities? Browse them &rarr;
+            </a>
           </div>
         </div>
 

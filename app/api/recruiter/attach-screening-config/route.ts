@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { getAuthedUserId } from '@/lib/auth/serverAuth';
+import { VOLUNTEER_LISTINGS_OPEN } from '@/lib/constants/volunteer';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -10,7 +11,7 @@ export async function POST(req: NextRequest) {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const body = await req.json();
     const userId = await getAuthedUserId(req);
-    const { applyInApp, screeningEnabled, screeningMode, screeningIncludesWritten, applicationQuestions } = body;
+    const { applyInApp, listingType, screeningEnabled, screeningMode, screeningIncludesWritten, applicationQuestions } = body;
 
     if (!userId) {
       return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
@@ -33,6 +34,8 @@ export async function POST(req: NextRequest) {
       .from('user_submitted_jobs')
       .update({
         apply_in_app: !!applyInApp,
+        // volunteer listings stay closed until VOLUNTEER_LISTINGS_OPEN is switched on
+        listing_type: VOLUNTEER_LISTINGS_OPEN && listingType === 'volunteer' ? 'volunteer' : 'job',
         screening_enabled: !!screeningEnabled,
         screening_mode: screeningMode === 'speed' ? 'speed' : 'standard',
         screening_includes_written: !!screeningIncludesWritten,
