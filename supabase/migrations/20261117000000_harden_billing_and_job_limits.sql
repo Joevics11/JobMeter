@@ -259,8 +259,9 @@ BEGIN
 END;
 $$;
 
--- keep the original deadline-based expiry, then enforce plan caps (never fails the run)
-CREATE OR REPLACE FUNCTION expire_jobs()
+-- keep the live expiry rules (deadline passed, or no deadline and older than 45 days),
+-- then enforce plan caps (a failure there never fails the run)
+CREATE OR REPLACE FUNCTION public.expire_jobs()
 RETURNS integer
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -271,9 +272,10 @@ BEGIN
   UPDATE jobs
   SET status = 'expired'
   WHERE status = 'active'
-    AND deadline IS NOT NULL
-    AND deadline < CURRENT_DATE
-    AND deadline < now()::date;
+    AND (
+      (deadline IS NOT NULL AND deadline < CURRENT_DATE)
+      OR (deadline IS NULL AND created_at < now() - interval '45 days')
+    );
 
   GET DIAGNOSTICS expired_count = ROW_COUNT;
 
