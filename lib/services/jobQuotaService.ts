@@ -68,9 +68,11 @@ export async function getJobQuota(userId: string): Promise<JobQuota> {
     (s: any) => !s.duplicate_check?.hash || !activeHashes.has(s.duplicate_check.hash)
   ).length;
 
-  const unlimited = subscription?.plan_type === 'job_posting_unlimited';
-  const planCap = unlimited
-    ? Number.POSITIVE_INFINITY
+  // There is no unlimited plan any more. The stored plan_type 'job_posting_unlimited' is the
+  // 20-job plan (JOB_POSTING_PLANS.bulk_monthly).
+  const unlimited = false;
+  const planCap = subscription?.plan_type === 'job_posting_unlimited'
+    ? FREE_ACTIVE_JOB_LIMIT + JOB_POSTING_PLANS.bulk_monthly.extraActiveJobSlots
     : subscription?.plan_type === 'job_posting_basic'
       ? FREE_ACTIVE_JOB_LIMIT + JOB_POSTING_PLANS.basic_monthly.extraActiveJobSlots
       : subscription?.plan_type === 'job_posting_starter'

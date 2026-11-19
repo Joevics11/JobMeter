@@ -20,8 +20,8 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json().catch(() => ({}));
     const planType = body.planType as JobPostingPlanId;
-    if (planType !== 'basic_monthly' && planType !== 'unlimited_monthly') {
-      return NextResponse.json({ error: 'planType must be basic_monthly or unlimited_monthly' }, { status: 400 });
+    if (planType !== 'basic_monthly' && planType !== 'bulk_monthly') {
+      return NextResponse.json({ error: 'planType must be basic_monthly or bulk_monthly' }, { status: 400 });
     }
     const plan = JOB_POSTING_PLANS[planType];
 

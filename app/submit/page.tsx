@@ -136,7 +136,7 @@ export default function SubmitJobPage() {
         .then((r) => r.json())
         .then((data) => {
           const planLabel =
-            data.subscriptionPlan === 'job_posting_unlimited' ? 'Unlimited plan' :
+            data.subscriptionPlan === 'job_posting_unlimited' ? '20-job plan' :
             data.subscriptionPlan === 'job_posting_basic' ? '3-job plan' :
             data.subscriptionPlan === 'job_posting_starter' ? 'Starter plan' :
             'Free plan';
