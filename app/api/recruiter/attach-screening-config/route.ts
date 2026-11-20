@@ -33,7 +33,8 @@ export async function POST(req: NextRequest) {
     const { error: updateError } = await supabase
       .from('user_submitted_jobs')
       .update({
-        apply_in_app: !!applyInApp,
+        // volunteer listings can only be applied for inside Jobmeter
+        apply_in_app: VOLUNTEER_LISTINGS_OPEN && listingType === 'volunteer' ? true : !!applyInApp,
         // volunteer listings stay closed until VOLUNTEER_LISTINGS_OPEN is switched on
         listing_type: VOLUNTEER_LISTINGS_OPEN && listingType === 'volunteer' ? 'volunteer' : 'job',
         screening_enabled: !!screeningEnabled,
