@@ -56,5 +56,16 @@ const r = calculatePAYE({ ...base, basicSalary: 200_000, otherAllowances: 100_00
 eq(r.nhf, 60_000, 'NHF = 2.5% of basic × 12');
 eq(r.pension, 192_000, 'pension excludes other allowances');
 
+// Other allowable deductions (NHIS, life insurance, mortgage interest) lower
+// chargeable income but never gross or net pay.
+// ₦400k/month: chargeable 4,416,000 − 300,000 (NHIS 100k + life 50k + mortgage 150k) = 4,116,000
+// 330,000 + 1,116,000 × 18% = 530,880
+const extra = calculatePAYE({ ...base, basicSalary: 400_000, nhis: 100_000, lifeInsurance: 50_000, mortgageInterest: 150_000 });
+eq(extra.otherDeductions, 300_000, 'other deductions are summed');
+eq(extra.annualTax, 530_880, 'other deductions reduce chargeable income before bands');
+eq(extra.grossAnnual, 4_800_000, 'other deductions do not change gross pay');
+eq(extra.netAnnual, 4_800_000 - 530_880 - 384_000, 'other deductions are not taken from net pay');
+eq(calculatePAYE({ ...base, basicSalary: 400_000, nhis: -5000 }).annualTax, 584_880, 'negative deduction inputs are ignored');
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);

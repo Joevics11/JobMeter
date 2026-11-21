@@ -26,6 +26,14 @@ export interface PAYEInput {
   includeNHF: boolean;
   /** Employee pension contribution rate in percent (statutory minimum 8). */
   pensionRate: number;
+  /**
+   * Other allowable deductions under the Nigeria Tax Act 2025, as ANNUAL naira.
+   * They reduce chargeable income (and so tax) but are not taken from the pay
+   * slip, so they do not change gross or net pay.
+   */
+  nhis?: number; // NHIS contributions (proof of payment required)
+  lifeInsurance?: number; // premiums on own or spouse's life / deferred annuity
+  mortgageInterest?: number; // interest on a loan for an owner-occupied home
 }
 
 export interface PAYEResult {
@@ -34,6 +42,7 @@ export interface PAYEResult {
   pension: number;
   nhf: number;
   rentRelief: number;
+  otherDeductions: number;
   chargeableIncome: number;
   annualTax: number;
   monthlyTax: number;
@@ -43,8 +52,18 @@ export interface PAYEResult {
 }
 
 export function calculatePAYE(input: PAYEInput): PAYEResult {
-  const { basicSalary, housingAllowance, transportAllowance, otherAllowances, annualRent, includeNHF, pensionRate } =
-    input;
+  const {
+    basicSalary,
+    housingAllowance,
+    transportAllowance,
+    otherAllowances,
+    annualRent,
+    includeNHF,
+    pensionRate,
+    nhis = 0,
+    lifeInsurance = 0,
+    mortgageInterest = 0,
+  } = input;
 
   const grossMonthly = basicSalary + housingAllowance + transportAllowance + otherAllowances;
   const grossAnnual = grossMonthly * 12;
@@ -59,7 +78,9 @@ export function calculatePAYE(input: PAYEInput): PAYEResult {
   // Rent relief: lesser of 20% of annual rent or ₦500,000.
   const rentRelief = Math.min(RENT_RELIEF_CAP, annualRent * RENT_RELIEF_RATE);
 
-  const chargeableIncome = Math.max(0, grossAnnual - pension - nhf - rentRelief);
+  const otherDeductions = Math.max(0, nhis) + Math.max(0, lifeInsurance) + Math.max(0, mortgageInterest);
+
+  const chargeableIncome = Math.max(0, grossAnnual - pension - nhf - rentRelief - otherDeductions);
 
   let annualTax = 0;
   let remaining = chargeableIncome;
@@ -81,6 +102,7 @@ export function calculatePAYE(input: PAYEInput): PAYEResult {
     pension,
     nhf,
     rentRelief,
+    otherDeductions,
     chargeableIncome,
     annualTax,
     monthlyTax,

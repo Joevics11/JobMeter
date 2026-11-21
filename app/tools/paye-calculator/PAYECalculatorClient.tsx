@@ -12,6 +12,9 @@ export default function PAYECalculatorClient() {
   const [otherAllowances, setOtherAllowances] = useState<number>(0);
   const [annualRent, setAnnualRent] = useState<number>(0);
   const [includeNHF, setIncludeNHF] = useState<boolean>(false);
+  const [nhis, setNhis] = useState<number>(0);
+  const [lifeInsurance, setLifeInsurance] = useState<number>(0);
+  const [mortgageInterest, setMortgageInterest] = useState<number>(0);
   const [pensionRate, setPensionRate] = useState<number>(8);
 
   const calculatePAYEResult = useMemo(
@@ -24,8 +27,11 @@ export default function PAYECalculatorClient() {
         annualRent,
         includeNHF,
         pensionRate,
+        nhis,
+        lifeInsurance,
+        mortgageInterest,
       }),
-    [basicSalary, housingAllowance, transportAllowance, otherAllowances, annualRent, includeNHF, pensionRate]
+    [basicSalary, housingAllowance, transportAllowance, otherAllowances, annualRent, includeNHF, pensionRate, nhis, lifeInsurance, mortgageInterest]
   );
 
   const formatCurrency = (value: number) => {
@@ -171,6 +177,67 @@ export default function PAYECalculatorClient() {
               <option value={18}>18%</option>
             </select>
           </div>
+
+          <hr className="border-gray-200" />
+
+          <div>
+            <p className="text-sm font-semibold text-gray-800">Other allowable deductions (optional)</p>
+            <p className="text-xs text-gray-500 mt-1">These lower your tax but are not taken from your pay slip. Keep proof of payment.</p>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Annual NHIS Contributions
+            </label>
+            <div className="relative">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">₦</span>
+              <input
+                type="number"
+                min={0}
+                value={nhis || ''}
+                onChange={(e) => setNhis(Math.max(0, parseFloat(e.target.value) || 0))}
+                className="w-full pl-8 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                placeholder="Optional, per year"
+              />
+            </div>
+            <p className="text-xs text-gray-500 mt-1">National Health Insurance Scheme payments</p>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Annual Life Insurance Premiums
+            </label>
+            <div className="relative">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">₦</span>
+              <input
+                type="number"
+                min={0}
+                value={lifeInsurance || ''}
+                onChange={(e) => setLifeInsurance(Math.max(0, parseFloat(e.target.value) || 0))}
+                className="w-full pl-8 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                placeholder="Optional, per year"
+              />
+            </div>
+            <p className="text-xs text-gray-500 mt-1">Premiums on your own or your spouse’s life, or a deferred annuity</p>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Annual Mortgage Interest
+            </label>
+            <div className="relative">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">₦</span>
+              <input
+                type="number"
+                min={0}
+                value={mortgageInterest || ''}
+                onChange={(e) => setMortgageInterest(Math.max(0, parseFloat(e.target.value) || 0))}
+                className="w-full pl-8 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                placeholder="Optional, per year"
+              />
+            </div>
+            <p className="text-xs text-gray-500 mt-1">Interest on a loan for a home you live in</p>
+          </div>
         </div>
       </div>
 
@@ -225,6 +292,15 @@ export default function PAYECalculatorClient() {
                   Rent Relief (added back)
                 </span>
                 <span className="font-medium text-green-600">+{formatCurrency(calculatePAYEResult.rentRelief)}</span>
+              </div>
+            )}
+            {calculatePAYEResult.otherDeductions > 0 && (
+              <div className="flex justify-between items-center py-2">
+                <span className="text-sm text-gray-600 flex items-center gap-2">
+                  <PiggyBank size={14} className="text-green-500" />
+                  Other deductions (lower taxable income)
+                </span>
+                <span className="font-medium text-green-600">{formatCurrency(calculatePAYEResult.otherDeductions)}</span>
               </div>
             )}
           </div>

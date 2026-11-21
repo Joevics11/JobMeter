@@ -64,7 +64,7 @@ const faqs = [
   { q: 'Who pays zero PAYE under the new law?', a: 'Anyone whose annual chargeable income (after pension, NHF, rent relief and other allowable deductions) is ₦800,000 or below pays no PAYE. That is roughly a gross salary of about ₦72,000 a month once an 8% pension deduction is taken off.' },
   { q: 'What is LIRS and how does it differ from FIRS?', a: 'LIRS (Lagos Internal Revenue Service) collects PAYE for employees based in Lagos. Federal tax collection is handled by the Nigeria Revenue Service (formerly FIRS). Each state has its own internal revenue service for PAYE.' },
   { q: 'How does rent relief work under the 2026 rules?', a: 'If you pay rent, you can deduct the lesser of 20% of the annual rent you paid or ₦500,000. You must declare the actual rent paid, so keep your tenancy agreement or rent receipts.' },
-  { q: 'Which deductions does this calculator include?', a: 'It applies your employee pension contribution (8% by default, on basic, housing and transport), optional NHF (2.5% of basic salary) and rent relief. Other allowable deductions under the Act, such as NHIS payments, life insurance premiums and interest on a mortgage for your own home, are not included, so deduct those yourself if they apply to you.' },
+  { q: 'Which deductions does this calculator include?', a: 'It applies your employee pension contribution (8% by default, on basic, housing and transport), optional NHF (2.5% of basic salary), rent relief, and three optional annual deductions allowed by the Act: NHIS payments, life insurance premiums and interest on a mortgage for a home you live in. These optional deductions lower your tax but are not taken from your pay slip, so they do not change the take-home pay shown.' },
   { q: 'Is this PAYE calculator exact?', a: 'It gives a close estimate using the published Nigeria Tax Act 2025 bands and reliefs. Your employer or state revenue service applies the final figure, and complex cases (several income streams, foreign income) need a tax professional.' },
   { q: 'When must employers remit PAYE?', a: 'Employers remit deducted PAYE to the relevant state internal revenue service by the 10th of the following month. Late remittance can attract penalties.' },
 ];
@@ -286,6 +286,10 @@ export default function PAYECalculatorPage() {
                 <div className="bg-green-50 rounded-lg p-3">
                   <h4 className="font-semibold text-green-900">NHF (Optional)</h4>
                   <p className="text-sm text-green-800">2.5% of basic salary</p>
+                </div>
+                <div className="bg-orange-50 rounded-lg p-3 col-span-2">
+                  <h4 className="font-semibold text-orange-900">Other Allowable Deductions (Optional)</h4>
+                  <p className="text-sm text-orange-800">NHIS payments, life insurance premiums and mortgage interest on your own home each lower your chargeable income. Keep proof of payment.</p>
                 </div>
               </div>
             </div>
