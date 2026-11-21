@@ -2,7 +2,6 @@
 import { Metadata } from 'next';
 import SalaryBenchmarkTool from './SalaryBenchmarkTool';
 import AdUnit from '@/components/ads/AdUnit';
-import Script from 'next/script';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
 const pageUrl = 'https://www.jobmeter.app/tools/salary-benchmark';
@@ -143,8 +142,7 @@ const jsonLd = [
 export default function SalaryBenchmarkPage() {
   return (
     <>
-      <Script
-        id="json-ld"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />

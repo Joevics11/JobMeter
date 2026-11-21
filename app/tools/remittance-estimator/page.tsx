@@ -2,9 +2,9 @@
 import { Metadata } from 'next';
 import RemittanceEstimatorTool from './RemittanceEstimatorTool';
 import AdUnit from '@/components/ads/AdUnit';
-import Script from 'next/script';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
+import SchemaFaq from '@/components/tools/SchemaFaq';
 const pageUrl = 'https://www.jobmeter.app/tools/remittance-estimator';
 
 export const metadata: Metadata = {
@@ -115,8 +115,7 @@ const jsonLd = [
 export default function RemittanceEstimatorPage() {
   return (
     <>
-      <Script
-        id="json-ld"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
@@ -165,6 +164,7 @@ export default function RemittanceEstimatorPage() {
           <RemittanceEstimatorTool />
 
           <RelatedToolsStrip />
+          <SchemaFaq jsonLd={jsonLd} />
         </div>
 
         {/* Middle Ad */}

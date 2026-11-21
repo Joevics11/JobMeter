@@ -1,11 +1,105 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Calculator, Info, AlertCircle } from 'lucide-react';
 import { theme } from '@/lib/theme';
 import PAYECalculatorClient from './PAYECalculatorClient';
 import AdUnit from '@/components/ads/AdUnit';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
+import { SITE_URL } from '@/lib/site';
+import { calculatePAYE } from '@/lib/payeCalc';
 
 export const revalidate = false;
+
+const pageUrl = `${SITE_URL}/tools/paye-calculator`;
+const pageTitle = 'Nigeria PAYE Calculator 2026: Net Salary & Tax (Nigeria Tax Act)';
+const pageDescription =
+  'Free Nigeria PAYE calculator for 2026. Work out monthly tax and take-home pay under the Nigeria Tax Act 2025, with the ₦800,000 tax-free band, rent relief, pension and NHF.';
+
+export const metadata: Metadata = {
+  title: pageTitle,
+  description: pageDescription,
+  keywords: [
+    'paye calculator nigeria', 'nigeria paye calculator 2026', 'nigeria tax calculator', 'salary calculator nigeria',
+    'net salary calculator nigeria', 'take home pay nigeria', 'nigeria tax act 2025', 'rent relief nigeria',
+    'income tax calculator nigeria', 'monthly paye nigeria',
+  ],
+  alternates: { canonical: pageUrl },
+  openGraph: { title: pageTitle, description: pageDescription, url: pageUrl, type: 'website' },
+  twitter: { card: 'summary_large_image', title: pageTitle, description: pageDescription },
+};
+
+const STEP_BG: Record<string, string> = {
+  blue: 'bg-blue-500',
+  green: 'bg-green-500',
+  purple: 'bg-purple-500',
+  orange: 'bg-orange-500',
+  red: 'bg-red-500',
+};
+
+const naira = (n: number) => `₦${Math.round(n).toLocaleString('en-NG')}`;
+
+// Worked examples are computed by the same function the calculator uses, so
+// the published numbers can never disagree with the tool. Assumes the whole
+// salary is basic + housing + transport (all pension-qualifying), 8% pension,
+// no rent relief and no NHF.
+const exampleCases = [
+  { label: 'Low Income', monthly: 80_000, card: 'bg-green-50 border-green-200', title: 'text-green-800', tax: 'text-green-700' },
+  { label: 'Mid Income', monthly: 400_000, card: 'bg-blue-50 border-blue-200', title: 'text-blue-800', tax: 'text-blue-700' },
+  { label: 'High Income', monthly: 1_500_000, card: 'bg-purple-50 border-purple-200', title: 'text-purple-800', tax: 'text-purple-700' },
+].map((c) => ({
+  ...c,
+  r: calculatePAYE({
+    basicSalary: c.monthly,
+    housingAllowance: 0,
+    transportAllowance: 0,
+    otherAllowances: 0,
+    annualRent: 0,
+    includeNHF: false,
+    pensionRate: 8,
+  }),
+}));
+
+const faqs = [
+  { q: 'What is the PAYE tax rate in Nigeria in 2026?', a: 'Nigeria uses a progressive system under the Nigeria Tax Act 2025: 0% on the first ₦800,000 of chargeable income, then 15%, 18%, 21%, 23% and 25% on higher brackets.' },
+  { q: 'Who pays zero PAYE under the new law?', a: 'Anyone whose annual chargeable income (after pension, NHF, rent relief and other allowable deductions) is ₦800,000 or below pays no PAYE. That is roughly a gross salary of about ₦72,000 a month once an 8% pension deduction is taken off.' },
+  { q: 'What is LIRS and how does it differ from FIRS?', a: 'LIRS (Lagos Internal Revenue Service) collects PAYE for employees based in Lagos. Federal tax collection is handled by the Nigeria Revenue Service (formerly FIRS). Each state has its own internal revenue service for PAYE.' },
+  { q: 'How does rent relief work under the 2026 rules?', a: 'If you pay rent, you can deduct the lesser of 20% of the annual rent you paid or ₦500,000. You must declare the actual rent paid, so keep your tenancy agreement or rent receipts.' },
+  { q: 'Which deductions does this calculator include?', a: 'It applies your employee pension contribution (8% by default, on basic, housing and transport), optional NHF (2.5% of basic salary) and rent relief. Other allowable deductions under the Act, such as NHIS payments, life insurance premiums and interest on a mortgage for your own home, are not included, so deduct those yourself if they apply to you.' },
+  { q: 'Is this PAYE calculator exact?', a: 'It gives a close estimate using the published Nigeria Tax Act 2025 bands and reliefs. Your employer or state revenue service applies the final figure, and complex cases (several income streams, foreign income) need a tax professional.' },
+  { q: 'When must employers remit PAYE?', a: 'Employers remit deducted PAYE to the relevant state internal revenue service by the 10th of the following month. Late remittance can attract penalties.' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Nigeria PAYE Calculator',
+    description: pageDescription,
+    url: pageUrl,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'NGN' },
+    publisher: { '@type': 'Organization', name: 'JobMeter', url: SITE_URL },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE_URL}/tools` },
+      { '@type': 'ListItem', position: 3, name: 'Nigeria PAYE Calculator', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
 
 export default function PAYECalculatorPage() {
   return (
@@ -128,8 +222,8 @@ export default function PAYECalculatorPage() {
                 Nigeria's New Tax System (2025 Act)
               </h3>
               <div className="text-gray-700 space-y-3">
-                <p>The Nigeria Tax Act 2025, signed in June 2025 and effective from January 2026, introduced significant changes to personal income tax. The new progressive system provides complete tax exemption for low earners.</p>
-                <p>Employees earning up to ₦800,000 annually now pay zero tax. This is a major improvement for minimum wage workers in Nigeria.</p>
+                <p>The Nigeria Tax Act 2025, signed in June 2025 and effective from January 2026, introduced significant changes to personal income tax. The new progressive system gives low earners a full exemption on the first ₦800,000 of chargeable income.</p>
+                <p>Employees whose chargeable income is ₦800,000 a year or less now pay no PAYE, which covers many lower-paid workers.</p>
               </div>
             </div>
 
@@ -175,7 +269,7 @@ export default function PAYECalculatorPage() {
                 <div className="bg-purple-50 rounded-lg p-4">
                   <p className="text-purple-800 font-medium">Lesser of ₦500,000 OR 20% of annual rent paid</p>
                 </div>
-                <p>You will need proof of tenancy agreement or rent receipts to claim this relief.</p>
+                <p>You must declare the actual rent you paid, so keep your tenancy agreement or rent receipts.</p>
               </div>
             </div>
 
@@ -232,7 +326,7 @@ export default function PAYECalculatorPage() {
                 ))}
               </div>
               <p className="text-gray-700 mt-4 text-sm">
-                The tool annualises your income, subtracts the ₦800,000 threshold plus eligible reliefs, applies the progressive tax bands, then divides by 12 to give your monthly PAYE figure.
+                The tool annualises your income, subtracts pension, NHF and rent relief, applies the progressive tax bands (the first ₦800,000 is taxed at 0%), then divides by 12 to give your monthly PAYE figure.
               </p>
             </div>
 
@@ -243,12 +337,12 @@ export default function PAYECalculatorPage() {
                 {[
                   { step: 1, color: 'blue', title: 'Calculate Gross Annual Income', desc: 'Add all monthly salary components and multiply by 12. Include any annual bonuses. Example: ₦250,000/month × 12 + ₦500,000 bonus = ₦3,500,000.' },
                   { step: 2, color: 'green', title: 'Subtract Statutory Deductions', desc: 'Deduct pension (8% of qualifying emoluments), NHF if applicable (2.5% of basic), and rent relief (lesser of ₦500,000 or 20% of annual rent).' },
-                  { step: 3, color: 'purple', title: 'Subtract the ₦800,000 Threshold', desc: 'The first ₦800,000 of chargeable income is completely tax-free under the new law. If your chargeable income is below this, you pay zero PAYE.' },
+                  { step: 3, color: 'purple', title: 'Apply the ₦800,000 Tax-Free Band', desc: 'The first ₦800,000 of chargeable income is taxed at 0% under the new law. If your chargeable income is at or below this, you pay zero PAYE.' },
                   { step: 4, color: 'orange', title: 'Apply Progressive Tax Bands', desc: 'Tax only the portion of income falling within each band. E.g., ₦2,200,000 at 15% = ₦330,000. Add up tax across all applicable bands.' },
-                  { step: 5, color: 'red', title: 'Divide by 12 for Monthly PAYE', desc: 'Annual tax ÷ 12 = monthly PAYE deduction. E.g., ₦376,800 annual tax = ₦31,400/month deducted by your employer.' },
+                  { step: 5, color: 'red', title: 'Divide by 12 for Monthly PAYE', desc: 'Annual tax ÷ 12 = monthly PAYE deduction. E.g., ₦584,880 annual tax ÷ 12 = ₦48,740 per month deducted by your employer (the ₦400,000/month example below).' },
                 ].map(({ step, color, title, desc }) => (
                   <div key={step} className="flex gap-4 items-start">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0 bg-${color}-500`}>{step}</div>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0 ${STEP_BG[color]}`}>{step}</div>
                     <div>
                       <p className="font-semibold text-gray-800">{title}</p>
                       <p className="text-sm text-gray-600 mt-0.5">{desc}</p>
@@ -259,21 +353,21 @@ export default function PAYECalculatorPage() {
             </div>
 
             <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Worked Examples: Nigeria PAYE 2026</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Worked Examples: Nigeria PAYE 2026</h3>
+              <p className="text-sm text-gray-600 mb-4">
+                Each example assumes the full salary is basic + housing + transport, an 8% pension deduction, no rent relief and no NHF.
+              </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {[
-                  { label: 'Low Income', salary: '₦80,000/month', annual: '₦960,000', chargeable: '₦160,000', monthlyTax: '₦2,000', net: '₦78,000/month', color: 'green' },
-                  { label: 'Mid Income', salary: '₦400,000/month', annual: '₦4.8M', chargeable: '₦3,700,000', monthlyTax: '₦50,000', net: '₦350,000/month', color: 'blue' },
-                  { label: 'High Income', salary: '₦1.5M/month', annual: '₦18M', chargeable: '₦17,200,000', monthlyTax: '₦258,750', net: '₦1,241,250/month', color: 'purple' },
-                ].map(({ label, salary, annual, chargeable, monthlyTax, net, color }) => (
-                  <div key={label} className={`bg-${color}-50 border border-${color}-200 rounded-xl p-4`}>
-                    <p className={`font-bold text-${color}-800 mb-2`}>{label}</p>
+                {exampleCases.map(({ label, monthly, card, title, tax, r }) => (
+                  <div key={label} className={`${card} border rounded-xl p-4`}>
+                    <p className={`font-bold ${title} mb-2`}>{label}</p>
                     <div className="space-y-1 text-sm">
-                      <div className="flex justify-between"><span className="text-gray-600">Gross</span><span className="font-medium">{salary}</span></div>
-                      <div className="flex justify-between"><span className="text-gray-600">Annual</span><span className="font-medium">{annual}</span></div>
-                      <div className="flex justify-between"><span className="text-gray-600">Chargeable</span><span className="font-medium">{chargeable}</span></div>
-                      <div className="flex justify-between border-t border-gray-200 pt-1 mt-1"><span className="text-gray-600">Monthly Tax</span><span className={`font-bold text-${color}-700`}>{monthlyTax}</span></div>
-                      <div className="flex justify-between"><span className="text-gray-600">Take Home</span><span className="font-bold text-green-700">{net}</span></div>
+                      <div className="flex justify-between"><span className="text-gray-600">Gross</span><span className="font-medium">{naira(monthly)}/month</span></div>
+                      <div className="flex justify-between"><span className="text-gray-600">Annual</span><span className="font-medium">{naira(r.grossAnnual)}</span></div>
+                      <div className="flex justify-between"><span className="text-gray-600">Pension (8%)</span><span className="font-medium">{naira(r.pension)}</span></div>
+                      <div className="flex justify-between"><span className="text-gray-600">Chargeable</span><span className="font-medium">{naira(r.chargeableIncome)}</span></div>
+                      <div className="flex justify-between border-t border-gray-200 pt-1 mt-1"><span className="text-gray-600">Monthly Tax</span><span className={`font-bold ${tax}`}>{naira(r.monthlyTax)}</span></div>
+                      <div className="flex justify-between"><span className="text-gray-600">Take Home</span><span className="font-bold text-green-700">{naira(r.netMonthly)}/month</span></div>
                     </div>
                   </div>
                 ))}
@@ -287,12 +381,12 @@ export default function PAYECalculatorPage() {
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
-                  { icon: '🎯', title: 'Higher Tax-Free Threshold', desc: '₦800,000 annual exemption, up from ~₦300,000 under the old CRA system.' },
-                  { icon: '🏠', title: 'New Rent Relief', desc: 'Claim 20% of annual rent (capped at ₦500,000) — submit Form A to your employer by 31 January.' },
+                  { icon: '🎯', title: '₦800,000 Tax-Free Band', desc: 'The first ₦800,000 of chargeable income is taxed at 0%. The old law began charging 7% from the first ₦300,000.' },
+                  { icon: '🏠', title: 'New Rent Relief', desc: 'Deduct 20% of the annual rent you paid, capped at ₦500,000. Declare the actual rent and keep your receipts.' },
                   { icon: '📉', title: 'CRA Abolished', desc: 'The old Consolidated Relief Allowance is gone. The system is now simpler and fairer for middle earners.' },
-                  { icon: '💰', title: 'Progressive Bands Lowered', desc: 'Mid-income earners face reduced marginal rates compared to the previous regime.' },
-                  { icon: '📱', title: 'Digitised Filings', desc: 'FIRS/NRS is pushing digital remittance, with penalties for late submission after the 10th of each month.' },
-                  { icon: '✅', title: 'Minimum Wage Exempt', desc: 'Workers earning up to ~₦70,000/month are effectively fully exempt under the new threshold.' },
+                  { icon: '💰', title: 'More Allowable Deductions', desc: 'Pension, NHF, NHIS payments, life insurance premiums and mortgage interest on your own home can all reduce chargeable income.' },
+                  { icon: '📅', title: 'Monthly Remittance', desc: 'Employers remit deducted PAYE to the state internal revenue service by the 10th of the following month.' },
+                  { icon: '✅', title: 'Many Low Earners Exempt', desc: 'A gross salary of roughly ₦72,000 a month or less leaves chargeable income under ₦800,000 after an 8% pension deduction.' },
                 ].map(({ icon, title, desc }) => (
                   <div key={title} className="flex gap-3 items-start p-3 bg-gray-50 rounded-lg border border-gray-100">
                     <span className="text-2xl">{icon}</span>
@@ -308,14 +402,7 @@ export default function PAYECalculatorPage() {
             <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
               <h3 className="text-xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h3>
               <div className="space-y-4">
-                {[
-                  { q: 'What is the PAYE tax rate in Nigeria in 2026?', a: 'Nigeria uses a progressive system: 0% on the first ₦800,000, then 15%, 18%, 21%, 23%, and 25% on higher brackets. Most employees fall in the 0–18% range.' },
-                  { q: 'Who pays zero PAYE under the new law?', a: 'Any employee whose annual chargeable income (after pension, NHF, and rent relief deductions) is ₦800,000 or below pays zero PAYE. This covers most minimum wage earners.' },
-                  { q: 'What is LIRS and how does it differ from FIRS?', a: 'LIRS (Lagos Internal Revenue Service) handles PAYE remittances for Lagos-based employees. FIRS (now Nigeria Revenue Service) oversees federal taxes. PAYE is a state-level tax, so Lagos employers remit to LIRS.' },
-                  { q: 'How do I claim rent relief under the 2026 rules?', a: 'Submit Form A to your employer before 31 January each year with proof of your tenancy agreement or rent receipts. Your employer will then apply the relief in your monthly PAYE calculation.' },
-                  { q: 'Is this calculator accurate for LIRS PAYE?', a: 'Yes. Our tool applies the same progressive bands and relief rules used by LIRS and mirrors the FIRS/NRS framework. For complex situations (multiple income streams, foreign income), consult a tax professional.' },
-                  { q: 'When must employers remit PAYE?', a: 'Employers must remit deducted PAYE to the relevant state IRS by the 10th of the following month. Late remittance attracts penalties.' },
-                ].map(({ q, a }, i) => (
+                {faqs.map(({ q, a }, i) => (
                   <div key={i} className="border-b border-gray-100 pb-4 last:border-0 last:pb-0">
                     <p className="font-semibold text-gray-800 mb-1">{q}</p>
                     <p className="text-sm text-gray-600">{a}</p>
@@ -364,20 +451,10 @@ export default function PAYECalculatorPage() {
           {/* Ad 4: Display Bottom */}
           <AdUnit slot="9639744264" format="auto" />
 
-          {/* JSON-LD Schema */}
+          {/* JSON-LD Schema (FAQ is generated from the visible FAQ list above) */}
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "WebApplication",
-                "name": "Nigerian PAYE Calculator",
-                "description": "Free online PAYE tax calculator for Nigeria. Calculate net salary with 2026 tax rates, pension, NHF, and rent relief.",
-                "url": "https://jobmeter.com/tools/paye-calculator",
-                "applicationCategory": "Finance",
-                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NGN" }
-              })
-            }}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
           />
         </div>
       </div>

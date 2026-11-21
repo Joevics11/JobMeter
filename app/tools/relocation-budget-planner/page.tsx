@@ -2,9 +2,9 @@
 import { Metadata } from 'next';
 import RelocationBudgetPlanner from './RelocationBudgetPlanner';
 import AdUnit from '@/components/ads/AdUnit';
-import Script from 'next/script';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
+import SchemaFaq from '@/components/tools/SchemaFaq';
 const pageUrl = 'https://www.jobmeter.app/tools/relocation-budget-planner';
 
 export const metadata: Metadata = {
@@ -131,8 +131,7 @@ const jsonLd = [
 export default function RelocationBudgetPlannerPage() {
   return (
     <>
-      <Script
-        id="json-ld"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
@@ -180,6 +179,7 @@ export default function RelocationBudgetPlannerPage() {
           <RelocationBudgetPlanner />
 
           <RelatedToolsStrip />
+          <SchemaFaq jsonLd={jsonLd} />
         </div>
 
         {/* Middle Ad */}

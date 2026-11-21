@@ -1,17 +1,110 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { theme } from '@/lib/theme';
 import ScamCheckerClient from './ScamCheckerClient';
 import AdUnit from '@/components/ads/AdUnit';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
+import { SITE_URL, getSitemapSupabase } from '@/lib/sitemap';
 
-export const revalidate = false;
+// Revalidate hourly so the crawlable "reported companies" list below stays
+// fresh as new reports are published.
+export const revalidate = 3600;
 
-export const metadata = {
-  title: 'Job Scammer Checker — Free Scam Jobs Check Tool',
-  description: 'Free scam jobs check tool. Search and report fraudulent companies, recruiters and job postings. Covers Nigeria, Canada, Australia, Dubai, Malaysia and remote jobs.',
+const pageUrl = `${SITE_URL}/tools/scam-checker`;
+const pageTitle = 'Job Scam Checker: Search Reported Scam Companies & Recruiters';
+const pageDescription =
+  'Free job scam checker. Search a database of reported fraudulent companies and recruiters in Nigeria, Dubai, Canada, Australia and Malaysia, or report a suspicious job offer to warn others.';
+
+export const metadata: Metadata = {
+  title: pageTitle,
+  description: pageDescription,
+  keywords: [
+    'job scam checker', 'scam jobs check', 'job scammer list', 'fake job checker', 'is this job a scam',
+    'fake recruiter check', 'report job scam', 'job scam Nigeria', 'job scam Dubai', 'whatsapp job scam',
+  ],
+  alternates: { canonical: pageUrl },
+  openGraph: { title: pageTitle, description: pageDescription, url: pageUrl, type: 'website' },
+  twitter: { card: 'summary_large_image', title: pageTitle, description: pageDescription },
 };
 
-export default function ScamCheckerPage() {
+interface ReportedEntity {
+  id: string;
+  company_name: string;
+  entity_type: string | null;
+  report_count: number | null;
+  verification_status: string | null;
+}
+
+// Server-side read of the published scammer list so the names are in the HTML
+// crawlers see (the interactive search below loads client-side only).
+async function getReportedEntities(): Promise<{ rows: ReportedEntity[]; total: number }> {
+  const supabase = getSitemapSupabase();
+  if (!supabase) return { rows: [], total: 0 };
+  const { data, count, error } = await supabase
+    .from('reported_entities')
+    .select('id, company_name, entity_type, report_count, verification_status', { count: 'exact' })
+    .eq('is_published', true)
+    .order('report_count', { ascending: false })
+    .order('updated_at', { ascending: false })
+    .order('id', { ascending: true })
+    .limit(100);
+  if (error) {
+    console.error('[scam-checker] reported_entities read failed:', error.message);
+    return { rows: [], total: 0 };
+  }
+  return { rows: (data ?? []) as ReportedEntity[], total: count ?? data?.length ?? 0 };
+}
+
+const STATUS_LABEL: Record<string, string> = {
+  confirmed: 'Confirmed',
+  under_review: 'Under review',
+};
+
+const faqs = [
+  { q: 'How can I check if a job is legit?', a: 'Search the company name in our database, then research on their official website and LinkedIn to ensure the job is listed there and contact details match. Run a scam jobs check online to flag any patterns.' },
+  { q: 'How to check fake jobs?', a: 'Look for requests for money, vague roles, no online presence, or pressure to respond quickly. Search our reported-scams database for the company or recruiter before you reply or send any documents.' },
+  { q: 'How do I verify a scammer?', a: 'Search their email, phone, or WhatsApp number along with words like "scam", "fraud", or "complaint". Then search our reported-scams database for the same name, email or number to see whether others have already reported them.' },
+  { q: 'Is a WhatsApp job offer a scam?', a: 'Not every WhatsApp job offer is fake, but unsolicited offers, group "tasks" that involve payments, and requests for fees or banking details are major red flags that should be checked immediately.' },
+  { q: 'How do you verify if a job offer is real?', a: 'Confirm that the offer comes from an official company domain, that the role exists on the company\'s career page, and that the interview process matches the company\'s standard procedure.' },
+  { q: 'How do you know if a job is scamming you?', a: 'If the job suddenly introduces payment requests, asks you to handle money or crypto for others, or keeps changing conditions after you "accept" the role, it is very likely a scam. Stop and report it.' },
+  { q: 'How to catch a job scammer?', a: 'Save all messages, take screenshots of key requests (especially for money or sensitive data), and submit them to our database and to your national cybercrime unit.' },
+  { q: 'How to report a job scammer?', a: 'Report the posting on the job platform (Indeed, LinkedIn, local job board), report to your national consumer protection or fraud agency, and submit the details using the form above so other job seekers are warned.' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Job Scam Checker',
+    description: pageDescription,
+    url: pageUrl,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'NGN' },
+    publisher: { '@type': 'Organization', name: 'JobMeter', url: SITE_URL },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE_URL}/tools` },
+      { '@type': 'ListItem', position: 3, name: 'Job Scam Checker', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
+
+export default async function ScamCheckerPage() {
+  const { rows: reported, total: reportedTotal } = await getReportedEntities();
   return (
     <div className="min-h-screen" style={{ backgroundColor: theme.colors.background.muted }}>
       <div className="pt-12 pb-8 px-6" style={{ backgroundColor: theme.colors.primary.DEFAULT }}>
@@ -50,14 +143,37 @@ export default function ScamCheckerPage() {
       <RelatedToolsStrip />
       <div className="px-6 py-6 max-w-4xl mx-auto mt-4">
         <div className="space-y-8">
+          {reported.length > 0 && (
+            <section className="bg-white rounded-2xl p-6 shadow-sm border border-gray-200" aria-labelledby="reported-heading">
+              <h2 id="reported-heading" className="text-xl font-bold text-gray-900 mb-2">
+                Reported Companies &amp; Recruiters ({reportedTotal})
+              </h2>
+              <p className="text-sm text-gray-600 mb-4">
+                Entries submitted by job seekers and reviewed by JobMeter. Use the search above for full details on any entry.
+                A name missing from this list does not mean it is safe.
+              </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+                {reported.map((entity) => (
+                  <li key={entity.id} className="flex items-baseline justify-between gap-3 border-b border-gray-100 py-1.5">
+                    <span className="font-medium text-gray-900">{entity.company_name}</span>
+                    <span className="text-xs text-gray-500 whitespace-nowrap">
+                      {entity.entity_type === 'recruiter' ? 'Recruiter' : 'Company'}
+                      {entity.verification_status ? ` · ${STATUS_LABEL[entity.verification_status] ?? entity.verification_status}` : ''}
+                      {entity.report_count && entity.report_count > 1 ? ` · ${entity.report_count} reports` : ''}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-200">
             <h2 className="text-xl font-bold text-gray-900 mb-3">What is a Job Scammer Checker?</h2>
-            <p className="text-gray-700 leading-relaxed mb-3">A <strong>job scammer checker</strong> is a free online tool that helps you quickly determine whether a job, recruiter, or WhatsApp offer is a scam — before you share personal data, pay any money, or waste time on fake interviews. Our <strong>scam jobs check</strong> tool scans job texts, emails, WhatsApp messages, and links against known red flags, scammer patterns, and public scam reports so you can decide confidently whether a job is legit.</p>
+            <p className="text-gray-700 leading-relaxed mb-3">A <strong>job scammer checker</strong> is a free online tool that helps you see whether a company or recruiter has already been reported as a scam — before you share personal data, pay any money, or waste time on fake interviews. Our <strong>scam jobs check</strong> tool searches a database of reported fraudulent companies and recruiters, so you can spot a known scam early. If a name is not listed, that is not proof it is safe — keep verifying with the steps below.</p>
             <p className="text-gray-700 leading-relaxed">Job scams are rising globally. Scammers increasingly use AI, social media, and messaging apps to target job seekers in Nigeria, Canada, Australia, UAE (Dubai), and Malaysia. Fake jobs can cost you money, personal data, and even expose you to identity theft or criminal activity.</p>
           </div>
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-200">
             <h2 className="text-xl font-bold text-gray-900 mb-4">How to Identify Fake Job Offers</h2>
-            <p className="text-gray-700 mb-4">Our tool uses a combination of AI pattern recognition, rule-based checks, and public records to analyze job-related content. Here is what a <strong>scam jobs check online</strong> looks for:</p>
+            <p className="text-gray-700 mb-4">Our database holds reports submitted by job seekers and reviewed by our team. Beyond searching it, here is what to look for when you <strong>check a job offer online</strong> yourself:</p>
             <div className="space-y-4">
               <div className="border-l-4 border-red-400 pl-4"><h3 className="font-semibold text-gray-900 mb-1">Language Red Flags</h3><p className="text-sm text-gray-700">Too-good-to-be-true promises, guaranteed jobs, unrealistic salaries, vague job descriptions full of buzzwords, and poor grammar or spelling errors are all common in scam postings.</p></div>
               <div className="border-l-4 border-orange-400 pl-4"><h3 className="font-semibold text-gray-900 mb-1">Money and Payment Requests</h3><p className="text-sm text-gray-700">Any demand for fees — registration, processing, training, visa, or equipment payments — is a major red flag. Requests to use crypto, gift cards, or payment apps as a condition of hiring are classic signs of a scam.</p></div>
@@ -100,8 +216,8 @@ export default function ScamCheckerPage() {
             <h2 className="text-xl font-bold text-gray-900 mb-4">How to Check if a Job is Legit (Step-by-Step)</h2>
             <div className="space-y-4">
               {[
-                { step: 1, title: 'Run a scam jobs check online', desc: 'Paste the full job text, email, or WhatsApp message into our checker and review the risk score and red flags.' },
-                { step: 2, title: 'Research the company independently', desc: 'Search the company name with &quot;scam&quot; or &quot;fraud&quot;. Verify the job is listed on their official website, LinkedIn, or Glassdoor.' },
+                { step: 1, title: 'Search the reported-scams database', desc: 'Type the company name, recruiter name, email address or phone number into the search box above to see whether it has been reported.' },
+                { step: 2, title: 'Research the company independently', desc: 'Search the company name with "scam" or "fraud". Verify the job is listed on their official website, LinkedIn, or Glassdoor.' },
                 { step: 3, title: 'Verify contact details', desc: 'Compare email domains and phone numbers against those on the official company site. Be suspicious if the recruiter insists on WhatsApp or personal email only.' },
                 { step: 4, title: 'Look for common scam signs', desc: 'Watch for requests for upfront payment or sharing ID/bank details early, immediate job offers without formal interviews, vague roles, and pressure to act quickly.' },
                 { step: 5, title: 'How to spot fake job postings on Indeed', desc: 'Fake postings on large platforms use very short descriptions, unusually high salaries, and try to move you off-platform to WhatsApp or Telegram quickly.' },
@@ -118,16 +234,7 @@ export default function ScamCheckerPage() {
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-200">
             <h2 className="text-xl font-bold text-gray-900 mb-5">Frequently Asked Questions</h2>
             <div className="space-y-5 divide-y divide-gray-100">
-              {[
-                { q: 'How can I check if a job is legit?', a: 'Search the company name in our database, then research on their official website and LinkedIn to ensure the job is listed there and contact details match. Run a scam jobs check online to flag any patterns.' },
-                { q: 'How to check fake jobs?', a: 'Look for requests for money, vague roles, no online presence, or pressure to respond quickly. Run a free scam jobs check here before you reply or send any documents.' },
-                { q: 'How do I verify a scammer?', a: 'Search their email, phone, or WhatsApp number along with words like &quot;scam&quot;, &quot;fraud&quot;, or &quot;complaint&quot;. Paste their messages into our job scammer checker to see if the patterns match known scams.' },
-                { q: 'Is a WhatsApp job offer a scam?', a: 'Not every WhatsApp job offer is fake, but unsolicited offers, group &quot;tasks&quot; that involve payments, and requests for fees or banking details are major red flags that should be checked immediately.' },
-                { q: 'How do you verify if a job offer is real?', a: 'Confirm that the offer comes from an official company domain, that the role exists on the company&apos;s career page, and that the interview process matches the company&apos;s standard procedure.' },
-                { q: 'How do you know if a job is scamming you?', a: 'If the job suddenly introduces payment requests, asks you to handle money or crypto for others, or keeps changing conditions after you &quot;accept&quot; the role, it is very likely a scam. Stop and report it.' },
-                { q: 'How to catch a job scammer?', a: 'Save all messages, take screenshots of key requests (especially for money or sensitive data), and submit them to our database and to your national cybercrime unit.' },
-                { q: 'How to report a job scammer?', a: 'Report the posting on the job platform (Indeed, LinkedIn, local job board), report to your national consumer protection or fraud agency, and submit the details using the form above so other job seekers are warned.' },
-              ].map(({ q, a }) => (
+              {faqs.map(({ q, a }) => (
                 <div key={q} className="pt-4 first:pt-0">
                   <p className="font-semibold text-gray-900 mb-1">{q}</p>
                   <p className="text-sm text-gray-700 leading-relaxed">{a}</p>
@@ -142,17 +249,10 @@ export default function ScamCheckerPage() {
           <AdUnit slot="3186016550" format="auto" />
         </div>
 
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          "@context": "https://schema.org", "@type": "WebApplication", "name": "Job Scammer Checker",
-          "description": "Free scam jobs check tool. Search and report fraudulent companies, recruiters and job postings. Covers Nigeria, Canada, Australia, Dubai, Malaysia and remote jobs.",
-          "url": "https://jobmeter.com/tools/scam-checker", "applicationCategory": "Career",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NGN" },
-          "mainEntity": { "@type": "FAQPage", "mainEntity": [
-            { "@type": "Question", "name": "How can I check if a job is legit?", "acceptedAnswer": { "@type": "Answer", "text": "Search the company in our database, verify on their official website and LinkedIn, then run a scam jobs check online to flag red flag patterns." } },
-            { "@type": "Question", "name": "Is a WhatsApp job offer a scam?", "acceptedAnswer": { "@type": "Answer", "text": "Unsolicited offers, group tasks involving payments, and requests for fees or banking details are major red flags. Always check before responding." } },
-            { "@type": "Question", "name": "How to report a job scammer?", "acceptedAnswer": { "@type": "Answer", "text": "Report on the job platform, to your national fraud agency, and submit details using the form on this page to warn other job seekers." } }
-          ] }
-        }) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </div>
     </div>
   );

@@ -1,11 +1,24 @@
-import { createClient } from '@supabase/supabase-js';
+// app/sitemap-jobs/[page]/route.ts
+// Paginated job sitemaps: /sitemap-jobs/1.xml, /sitemap-jobs/2.xml, ...
+// Includes active, expired_indexed and expired jobs — expired job pages still
+// serve related jobs and stay indexed.
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.jobmeter.app';
-const JOBS_TABLE = 'jobs'; // was jobs_nigeria mirror - doesn't carry apply_in_app/screening columns
+import {
+  INDEXABLE_JOB_STATUSES,
+  SITE_URL,
+  buildUrlset,
+  errorResponse,
+  getSitemapSupabase,
+  xmlResponse,
+} from '@/lib/sitemap';
+
+export const revalidate = 3600;
+
+const JOBS_TABLE = 'jobs';
 const JOBS_PER_SITEMAP = 1000;
 
 // Jobs created before this date keep their old /jobs/slug URL format.
-// Jobs created on or after this date get the new /jobs/country/slug format.
+// Jobs created on or after it use /jobs/country/slug.
 const COUNTRY_URL_CUTOFF = '2026-05-30';
 
 function buildJobUrl(job: { slug: string; country: string[] | null; created_at: string }): string {
@@ -15,85 +28,42 @@ function buildJobUrl(job: { slug: string; country: string[] | null; created_at: 
       .toLowerCase()
       .replace(/\s+/g, '-')
       .replace(/[^a-z0-9-]/g, '');
-    return `${siteUrl}/jobs/${countrySlug}/${job.slug}`;
+    return `${SITE_URL}/jobs/${countrySlug}/${job.slug}`;
   }
-  return `${siteUrl}/jobs/${job.slug}`;
+  return `${SITE_URL}/jobs/${job.slug}`;
 }
 
-/**
- * Paginated job sitemap — includes active, expired_indexed, and expired jobs.
- * Expired job pages still serve related jobs and should remain indexed.
- * Place at: app/sitemap-jobs/[page]/route.ts
- */
-export async function GET(
-  _request: Request,
-  { params }: { params: { page: string } }
-) {
-  try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-    if (!supabaseUrl || !supabaseAnonKey) {
-      console.error('Supabase credentials not found');
-      return new Response('Missing Supabase credentials', { status: 500 });
-    }
-
-    const page = parseInt(params.page, 10);
-    if (isNaN(page) || page < 1) {
-      return new Response('Invalid page number', { status: 400 });
-    }
-
-    const supabase = createClient(supabaseUrl, supabaseAnonKey);
-
-    const from = (page - 1) * JOBS_PER_SITEMAP;
-    const to = from + JOBS_PER_SITEMAP - 1;
-
-    const { data: jobs, error } = await supabase
-      .from(JOBS_TABLE)
-      .select('slug, updated_at, country, created_at, status')
-      .in('status', ['active', 'expired_indexed', 'expired'])
-      .range(from, to)
-      .order('created_at', { ascending: false });
-
-    if (error) {
-      console.error(`Error fetching jobs for sitemap page ${page}:`, error);
-      return new Response('Error fetching jobs', { status: 500 });
-    }
-
-    if (!jobs || jobs.length === 0) {
-      return new Response('Page not found', { status: 404 });
-    }
-
-    console.log(`📄 Job sitemap page ${page}: ${jobs.length} jobs (rows ${from}–${to})`);
-
-    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${jobs
-  .map((job) => {
-    // Active jobs get full priority; expired get slightly lower but still indexed
-    const priority = job.status === 'active' ? '0.8' : '0.5';
-    const changefreq = job.status === 'active' ? 'daily' : 'weekly';
-    return `  <url>
-    <loc>${buildJobUrl(job)}</loc>
-    <lastmod>${job.updated_at ? new Date(job.updated_at).toISOString() : new Date().toISOString()}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-  </url>`;
-  })
-  .join('\n')}
-</urlset>`;
-
-    return new Response(sitemap, {
-      headers: {
-        'Content-Type': 'application/xml',
-        'Cache-Control': 'public, max-age=3600, s-maxage=3600',
-      },
-    });
-  } catch (error) {
-    console.error('Error generating job sitemap:', error);
-    return new Response('Error generating sitemap', { status: 500 });
+export async function GET(_request: Request, { params }: { params: { page: string } }) {
+  // The index links to "/sitemap-jobs/3.xml", so the param arrives as "3.xml".
+  const page = Number(params.page.replace(/\.xml$/i, ''));
+  if (!Number.isInteger(page) || page < 1) {
+    return new Response('Invalid page number', { status: 400 });
   }
-}
 
-export const revalidate = 3600;
-        
+  const supabase = getSitemapSupabase();
+  if (!supabase) return errorResponse('supabase credentials missing');
+
+  const from = (page - 1) * JOBS_PER_SITEMAP;
+  const to = from + JOBS_PER_SITEMAP - 1;
+
+  // Stable order: created_at alone has ties, which let rows repeat or vanish
+  // between pages. `id` breaks the tie.
+  const { data: jobs, error } = await supabase
+    .from(JOBS_TABLE)
+    .select('id, slug, updated_at, country, created_at')
+    .in('status', INDEXABLE_JOB_STATUSES)
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false })
+    .range(from, to);
+
+  if (error) return errorResponse(`jobs page ${page} query failed`, error.message);
+  if (!jobs || jobs.length === 0) return new Response('Page not found', { status: 404 });
+
+  return xmlResponse(
+    buildUrlset(
+      jobs
+        .filter((job) => job.slug)
+        .map((job) => ({ loc: buildJobUrl(job), lastmod: job.updated_at ?? job.created_at }))
+    )
+  );
+}

@@ -1,25 +1,47 @@
-import { getAllPublishedCoverLetterRolePages } from '@/lib/cover-letter-template-pages/data';
+// app/sitemap-cover-letter-templates.xml/route.ts
+// One URL per published cover-letter template role page (see the CV templates
+// sitemap for the dedupe rule).
 
-// Same reasoning as app/sitemap-cv-templates.xml/route.ts — periodic
-// revalidation instead of rendering fresh on every single request.
+import { SITE_URL, buildUrlset, errorResponse, fetchAllRows, getSitemapSupabase, xmlResponse } from '@/lib/sitemap';
+
 export const revalidate = 3600;
 
+interface RolePageRow {
+  id: string;
+  role_slug: string | null;
+  updated_at: string | null;
+}
+
 export async function GET() {
-  const pages = await getAllPublishedCoverLetterRolePages();
+  const supabase = getSitemapSupabase();
+  if (!supabase) return errorResponse('supabase credentials missing');
 
-  const urls = pages
-    .map(
-      (p) => `  <url>
-    <loc>https://www.jobmeter.app/cover-letter-templates/${p.role_slug}</loc>
-    <lastmod>${p.updated_at}</lastmod>
-  </url>`
-    )
-    .join('\n');
+  try {
+    const rows = await fetchAllRows<RolePageRow>((from, to) =>
+      supabase
+        .from('content_role_pages')
+        .select('id, role_slug, updated_at')
+        .eq('kind', 'cover_letter')
+        .eq('status', 'published')
+        .order('id', { ascending: true })
+        .range(from, to)
+    );
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls}
-</urlset>`;
+    const latest = new Map<string, string | null>();
+    for (const row of rows) {
+      if (!row.role_slug) continue;
+      const prev = latest.get(row.role_slug);
+      if (prev === undefined || (row.updated_at && (!prev || row.updated_at > prev))) {
+        latest.set(row.role_slug, row.updated_at);
+      }
+    }
 
-  return new Response(xml, { headers: { 'Content-Type': 'application/xml' } });
+    return xmlResponse(
+      buildUrlset(
+        [...latest].map(([slug, updated]) => ({ loc: `${SITE_URL}/cover-letter-templates/${slug}`, lastmod: updated }))
+      )
+    );
+  } catch (err) {
+    return errorResponse('cover letter pages query failed', err);
+  }
 }

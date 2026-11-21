@@ -2,9 +2,9 @@
 import { Metadata } from 'next';
 import SaudiDependentLevyTool from './SaudiDependentLevyTool';
 import AdUnit from '@/components/ads/AdUnit';
-import Script from 'next/script';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
+import SchemaFaq from '@/components/tools/SchemaFaq';
 const pageUrl = 'https://www.jobmeter.app/tools/saudi-dependent-levy';
 
 export const metadata: Metadata = {
@@ -129,8 +129,7 @@ const jsonLd = [
 export default function SaudiDependentLevyPage() {
   return (
     <>
-      <Script
-        id="json-ld"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
@@ -178,6 +177,7 @@ export default function SaudiDependentLevyPage() {
           <SaudiDependentLevyTool />
 
           <RelatedToolsStrip />
+          <SchemaFaq jsonLd={jsonLd} heading="More questions" only={['How much is the dependent fee in Saudi Arabia?']} />
         </div>
 
         {/* Ad */}

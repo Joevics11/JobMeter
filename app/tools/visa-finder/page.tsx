@@ -5,12 +5,20 @@ import VisaFinderClient from './VisaFinderClient';
 import AdUnit from '@/components/ads/AdUnit';
 import { fetchWorkerJobsForSchema, jobPostingSchema, MAX_JOB_POSTINGS } from '@/lib/jobPostingSchema';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
+import { SITE_URL } from '@/lib/site';
 
 export const revalidate = 3600;
 
+const pageUrl = `${SITE_URL}/tools/visa-finder`;
+const pageTitle = 'Jobs with Visa Sponsorship — Openings Offering Work Visa Support | Jobmeter';
+const pageDescription = 'Browse job openings that include visa sponsorship, updated daily across every sector and country Jobmeter covers.';
+
 export const metadata = {
-  title: 'Jobs with Visa Sponsorship — Openings Offering Work Visa Support | Jobmeter',
-  description: 'Browse job openings that include visa sponsorship, updated daily across every sector and country Jobmeter covers.',
+  title: pageTitle,
+  description: pageDescription,
+  alternates: { canonical: pageUrl },
+  openGraph: { title: pageTitle, description: pageDescription, url: pageUrl, type: 'website' as const },
+  twitter: { card: 'summary_large_image' as const, title: pageTitle, description: pageDescription },
 };
 
 export default async function VisaFinderPage() {

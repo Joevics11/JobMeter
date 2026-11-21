@@ -4,6 +4,7 @@ import ProfessionCountryMatchTool from './ProfessionCountryMatchTool';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 import AdUnit from '@/components/ads/AdUnit';
 
+import SchemaFaq from '@/components/tools/SchemaFaq';
 const pageUrl = 'https://www.jobmeter.app/tools/profession-country-match';
 
 export const metadata: Metadata = {
@@ -196,6 +197,7 @@ export default function ProfessionCountryMatchPage() {
         <ProfessionCountryMatchTool />
 
         <RelatedToolsStrip />
+        <SchemaFaq jsonLd={jsonLd} />
       </div>
 
       {/* Middle Ad */}

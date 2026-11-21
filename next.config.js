@@ -113,6 +113,14 @@ const nextConfig = {
         destination: '/jobs',
         permanent: true,
       },
+      // scam-detector (paste-a-job-text analyzer) was retired in favour of
+      // scam-checker, which is backed by the reported_entities scammer list.
+      // 301 so any ranking/backlinks pass to the surviving page.
+      {
+        source: '/tools/scam-detector',
+        destination: '/tools/scam-checker',
+        permanent: true,
+      },
       {
         source: '/offline.html',
         destination: '/',

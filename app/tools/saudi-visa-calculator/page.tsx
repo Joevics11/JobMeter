@@ -2,7 +2,6 @@
 import { Metadata } from 'next';
 import SaudiVisaCalculator from './SaudiVisaCalculator';
 import AdUnit from '@/components/ads/AdUnit';
-import Script from 'next/script';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
 const pageUrl = 'https://www.jobmeter.app/tools/saudi-visa-calculator';
@@ -214,8 +213,7 @@ const jsonLd = [
 export default function SaudiVisaPage() {
   return (
     <>
-      <Script
-        id="json-ld"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />

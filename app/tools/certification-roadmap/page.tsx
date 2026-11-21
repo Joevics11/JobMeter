@@ -2,9 +2,9 @@
 import { Metadata } from 'next';
 import CertificationRoadmapTool from './CertificationRoadmapTool';
 import AdUnit from '@/components/ads/AdUnit';
-import Script from 'next/script';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
+import SchemaFaq from '@/components/tools/SchemaFaq';
 const pageUrl = 'https://www.jobmeter.app/tools/certification-roadmap';
 
 export const metadata: Metadata = {
@@ -91,8 +91,7 @@ const jsonLd = [
 export default function CertificationRoadmapPage() {
   return (
     <>
-      <Script
-        id="json-ld"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
@@ -141,6 +140,7 @@ export default function CertificationRoadmapPage() {
           <CertificationRoadmapTool />
 
           <RelatedToolsStrip />
+          <SchemaFaq jsonLd={jsonLd} heading="More questions" only={['Can I combine different certification paths?']} />
         </div>
 
         {/* Ad */}

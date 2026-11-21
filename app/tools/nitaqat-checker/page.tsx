@@ -2,9 +2,9 @@
 import { Metadata } from 'next';
 import NitaqatChecker from './NitaqatChecker';
 import AdUnit from '@/components/ads/AdUnit';
-import Script from 'next/script';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
+import SchemaFaq from '@/components/tools/SchemaFaq';
 const pageUrl = 'https://www.jobmeter.app/tools/nitaqat-checker';
 
 // Step 1: 100 Best Keywords (No years included)
@@ -107,8 +107,7 @@ const jsonLd = [
 export default function NitaqatCheckerPage() {
   return (
     <>
-      <Script
-        id="json-ld"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
@@ -154,6 +153,7 @@ export default function NitaqatCheckerPage() {
           <NitaqatChecker />
 
           <RelatedToolsStrip />
+          <SchemaFaq jsonLd={jsonLd} heading="More questions" only={['How to check company status red or green nitaqat?']} />
         </div>
 
         {/* SEO Content (2000 Words - Following Sample Structure) */}

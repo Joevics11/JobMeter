@@ -315,15 +315,6 @@ export default function CVListPage() {
               <span className="text-sm text-gray-500">– Stay safe from job scams</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <Link prefetch={false} href="/tools/scam-detector" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
-                <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#FEF2F2' }}>
-                  <Shield size={18} style={{ color: '#EF4444' }} />
-                </div>
-                <div>
-                  <p className="font-semibold text-gray-900 group-hover:text-red-600 transition-colors text-sm">Job Description Analyzer</p>
-                  <p className="text-xs text-gray-500">AI-powered analysis to detect job scams in any text</p>
-                </div>
-              </Link>
               <Link prefetch={false} href="/tools/scam-checker" className="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow group">
                 <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#FEF2F2' }}>
                   <Shield size={18} style={{ color: '#DC2626' }} />

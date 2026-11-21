@@ -2,9 +2,9 @@
 import { Metadata } from 'next';
 import GCCComparisonTool from './GCCComparisonTool';
 import AdUnit from '@/components/ads/AdUnit';
-import Script from 'next/script';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
+import SchemaFaq from '@/components/tools/SchemaFaq';
 const pageUrl = 'https://www.jobmeter.app/tools/gcc-comparison';
 
 export const metadata: Metadata = {
@@ -84,8 +84,7 @@ const jsonLd = [
 export default function GCCComparisonPage() {
   return (
     <>
-      <Script
-        id="json-ld"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
@@ -124,6 +123,7 @@ export default function GCCComparisonPage() {
           <GCCComparisonTool />
 
           <RelatedToolsStrip />
+          <SchemaFaq jsonLd={jsonLd} heading="More questions" only={['Which GCC country is the cheapest to live in?']} />
         </div>
 
         {/* SEO CONTENT SECTION - Matching Sample Card Design and Formatting */}

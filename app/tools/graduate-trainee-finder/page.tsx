@@ -5,12 +5,24 @@ import { GraduateTraineeFinderClient } from './GraduateTraineeFinderClient';
 import AdUnit from '@/components/ads/AdUnit';
 import { fetchWorkerJobsForSchema, jobPostingSchema, MAX_JOB_POSTINGS } from '@/lib/jobPostingSchema';
 
+import SchemaFaq from '@/components/tools/SchemaFaq';
 export const revalidate = 3600;
 
 export const metadata = {
   title: 'Graduate & Trainee Jobs — Programs for Fresh Graduates | Jobmeter',
   description: 'Browse graduate trainee programs and entry-level trainee positions updated daily, for fresh graduates starting their career.',
 };
+
+// FAQ schema lives in one const so the visible FAQ list below renders from the same data.
+const faqPageSchema = {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                  { "@type": "Question", "name": "How are trainee jobs identified on this page?", "acceptedAnswer": { "@type": "Answer", "text": "We filter for jobs where the role field contains 'trainee' -- a text match against live listings, not a separately curated program list." } },
+                  { "@type": "Question", "name": "Is this global?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Jobmeter's jobs table covers listings from everywhere, and this page filters that same table for trainee roles." } },
+                  { "@type": "Question", "name": "What's the difference between a trainee program and an internship?", "acceptedAnswer": { "@type": "Answer", "text": "An internship is usually shorter and doesn't always lead to a permanent role. A trainee program is typically longer and more structured, with a clearer path toward permanent employment." } },
+                ]
+              };
 
 export default async function GraduateTraineeFinderPage() {
   const allJobs = await fetchWorkerJobsForSchema();
@@ -145,6 +157,8 @@ export default async function GraduateTraineeFinderPage() {
           </article>
         </div>
 
+        <SchemaFaq jsonLd={[faqPageSchema]} />
+
         <AdUnit slot="9918945860" format="auto" />
 
         {/* ── Schema Markup ── */}
@@ -168,15 +182,7 @@ export default async function GraduateTraineeFinderPage() {
                   ]
                 }
               },
-              {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                "mainEntity": [
-                  { "@type": "Question", "name": "How are trainee jobs identified on this page?", "acceptedAnswer": { "@type": "Answer", "text": "We filter for jobs where the role field contains 'trainee' -- a text match against live listings, not a separately curated program list." } },
-                  { "@type": "Question", "name": "Is this global?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Jobmeter's jobs table covers listings from everywhere, and this page filters that same table for trainee roles." } },
-                  { "@type": "Question", "name": "What's the difference between a trainee program and an internship?", "acceptedAnswer": { "@type": "Answer", "text": "An internship is usually shorter and doesn't always lead to a permanent role. A trainee program is typically longer and more structured, with a clearer path toward permanent employment." } },
-                ]
-              },
+              faqPageSchema,
               {
                 "@context": "https://schema.org",
                 "@type": "ItemList",

@@ -1,9 +1,9 @@
 import { Metadata } from 'next';
 import EquivalencyCheckerClient from './EquivalencyCheckerClient';
 import AdUnit from '../../../components/ads/AdUnit'; // Adjust path as needed
-import Script from 'next/script';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
+import SchemaFaq from '@/components/tools/SchemaFaq';
 const pageUrl = 'https://www.jobmeter.app/tools/education-equivalency-checker';
 
 export const metadata: Metadata = {
@@ -130,8 +130,7 @@ const jsonLd = [
 export default function EducationEquivalencyPage() {
   return (
     <>
-      <Script
-        id="json-ld"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
@@ -183,6 +182,7 @@ export default function EducationEquivalencyPage() {
             <EquivalencyCheckerClient />
 
             <RelatedToolsStrip />
+            <SchemaFaq jsonLd={jsonLd} heading="More questions" only={['How much does it cost for an equivalency certificate in the UAE?', 'How long does an equivalency certificate take in the UAE?', 'How to track equivalency certificate status?']} />
           </div>
         </div>
 

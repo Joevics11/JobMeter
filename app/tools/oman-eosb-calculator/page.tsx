@@ -1,10 +1,10 @@
 // app/tools/oman-eosb-calculator/page.tsx
 import { Metadata } from 'next';
-import Script from 'next/script';
 import AdUnit from '@/components/ads/AdUnit';
 import GratuityCalculatorShell from '../_shared/GratuityCalculatorShell';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
+import SchemaFaq from '@/components/tools/SchemaFaq';
 const pageUrl = 'https://www.jobmeter.app/tools/oman-eosb-calculator';
 
 export const metadata: Metadata = {
@@ -52,7 +52,7 @@ const jsonLd = [
 export default function OmanEOSBPage() {
   return (
     <>
-      <Script id="json-ld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
         <div className="bg-gradient-to-br from-blue-700 via-emerald-600 to-teal-700 text-white py-16">
           <div className="max-w-6xl mx-auto px-6 text-center">
@@ -86,6 +86,7 @@ export default function OmanEOSBPage() {
           <GratuityCalculatorShell country="oman" />
 
           <RelatedToolsStrip />
+          <SchemaFaq jsonLd={jsonLd} />
         </div>
 
         <div className="max-w-6xl mx-auto px-6 py-6"><AdUnit slot="9639744264" format="auto" /></div>

@@ -4,6 +4,7 @@ import IELTSCheckerTool from './IELTSCheckerTool';
 import AdUnit from '@/components/ads/AdUnit';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
+import SchemaFaq from '@/components/tools/SchemaFaq';
 const pageUrl = 'https://www.jobmeter.app/tools/ielts-checker';
 
 export const metadata: Metadata = {
@@ -207,6 +208,7 @@ export default function IELTSCheckerPage() {
         <IELTSCheckerTool />
 
         <RelatedToolsStrip />
+        <SchemaFaq jsonLd={jsonLd} />
       </div>
 
       {/* Middle Ad */}

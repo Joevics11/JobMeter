@@ -1,9 +1,8 @@
 // app/tools/take-home-pay-calculator/page.tsx
 import { TakeHomePayCalculator } from './TakeHomePayCalculator';
 import type { Metadata } from 'next';
-import Script from 'next/script';
-
 import AdUnit from '@/components/ads/AdUnit';
+import SchemaFaq from '@/components/tools/SchemaFaq';
 const pageUrl = 'https://www.jobmeter.app/tools/take-home-pay-calculator';
 
 export const metadata: Metadata = {
@@ -153,8 +152,7 @@ const jsonLd = [
 export default function TakeHomePayPage() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
-      <Script
-        id="json-ld"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
@@ -436,6 +434,8 @@ export default function TakeHomePayPage() {
           </div>
 
         </div>
+
+        <SchemaFaq jsonLd={jsonLd} />
 
         <div className="my-12"><AdUnit slot="5285566285" format="auto" /></div>
 

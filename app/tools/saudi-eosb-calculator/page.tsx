@@ -1,7 +1,6 @@
 // app/tools/saudi-eosb-calculator/page.tsx
 import { Metadata } from 'next';
 import SaudiEOSBCalculator from './SaudiEOSBCalculator';
-import Script from 'next/script';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
 const pageUrl = 'https://www.jobmeter.app/tools/saudi-eosb-calculator';
@@ -132,8 +131,7 @@ const jsonLd = [
 export default function Page() {
   return (
     <>
-      <Script
-        id="json-ld"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />

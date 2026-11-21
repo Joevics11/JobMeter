@@ -13,6 +13,7 @@ export interface ToolNavItem {
 
 export const TOOLS_NAV: ToolNavItem[] = [
   { id: 'ats-review', title: 'ATS CV Review', route: '/tools/ats-review', group: 'cv-tools', groupTitle: 'CV Tools' },
+  { id: 'keyword-checker', title: 'Resume Keyword Checker', route: '/tools/keyword-checker', group: 'cv-tools', groupTitle: 'CV Tools' },
   { id: 'interview', title: 'Interview Practice', route: '/tools/interview', group: 'career-tools', groupTitle: 'Career Tools' },
   { id: 'career', title: 'Career Coach', route: '/tools/career', group: 'career-tools', groupTitle: 'Career Tools' },
   { id: 'role-finder', title: 'Role Finder', route: '/tools/role-finder', group: 'career-tools', groupTitle: 'Career Tools' },

@@ -4,12 +4,21 @@ import RoleFinderClient from './RoleFinderClient';
 import AdUnit from '@/components/ads/AdUnit';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
+import SchemaFaq from '@/components/tools/SchemaFaq';
 export const revalidate = false;
 
 export const metadata = {
   title: 'Alternative Role Finder — Discover Jobs Based on Your Skills',
   description: 'Free AI-powered career path finder. Discover jobs based on your skills, explore alternative career paths, get skill gap analysis and certification tips.',
 };
+
+// FAQ schema lives in one const so the visible FAQ list below renders from the same data.
+const faqPageSchema = { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            { "@type": "Question", "name": "What jobs match my skills?", "acceptedAnswer": { "@type": "Answer", "text": "Our AI career finder cross-references your skills and experience against global hiring data to return 8-12 matched roles with percentage fit scores, skill gaps, and certification tips." } },
+            { "@type": "Question", "name": "What career suits me based on my skills?", "acceptedAnswer": { "@type": "Answer", "text": "Select your skills in the Alternative Role Finder tool. The AI analyzes your unique combination and returns the best-fitting career paths, including alternative careers you may not have considered." } },
+            { "@type": "Question", "name": "Is this AI career finder free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, the Alternative Role Finder is completely free. No CV upload or account required. Simply select your skills and click Find Alternative Roles." } },
+            { "@type": "Question", "name": "How do I find jobs related to my skills without a degree?", "acceptedAnswer": { "@type": "Answer", "text": "The tool matches purely on skills, not qualifications. Common no-degree paths it surfaces include web development, digital marketing, data analysis, customer success, and UX research." } }
+          ] };
 
 export default function RoleFinderPage() {
   return (
@@ -45,6 +54,7 @@ export default function RoleFinderPage() {
 
       <RelatedToolsStrip />
 
+      <SchemaFaq jsonLd={[faqPageSchema]} />
       <div className="px-4 sm:px-6 py-6 max-w-5xl mx-auto">
         <div className="space-y-6">
           <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
@@ -174,12 +184,7 @@ export default function RoleFinderPage() {
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
           { "@context": "https://schema.org", "@type": "WebApplication", "name": "Alternative Role Finder", "description": "Free AI-powered career path finder. Discover jobs based on your skills, explore alternative career paths, get skill gap analysis and certification tips.", "url": "https://jobmeter.com/tools/role-finder", "applicationCategory": "CareerApplication", "operatingSystem": "Web", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "featureList": ["Jobs based on my skills matching", "Alternative career paths discovery", "Skill gap analysis", "Certification recommendations", "AI career finder", "Career change ideas"] },
-          { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-            { "@type": "Question", "name": "What jobs match my skills?", "acceptedAnswer": { "@type": "Answer", "text": "Our AI career finder cross-references your skills and experience against global hiring data to return 8-12 matched roles with percentage fit scores, skill gaps, and certification tips." } },
-            { "@type": "Question", "name": "What career suits me based on my skills?", "acceptedAnswer": { "@type": "Answer", "text": "Select your skills in the Alternative Role Finder tool. The AI analyzes your unique combination and returns the best-fitting career paths, including alternative careers you may not have considered." } },
-            { "@type": "Question", "name": "Is this AI career finder free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, the Alternative Role Finder is completely free. No CV upload or account required. Simply select your skills and click Find Alternative Roles." } },
-            { "@type": "Question", "name": "How do I find jobs related to my skills without a degree?", "acceptedAnswer": { "@type": "Answer", "text": "The tool matches purely on skills, not qualifications. Common no-degree paths it surfaces include web development, digital marketing, data analysis, customer success, and UX research." } }
-          ] },
+          faqPageSchema,
           { "@context": "https://schema.org", "@type": "HowTo", "name": "How to Find Jobs Based on My Skills", "description": "Use the Alternative Role Finder to discover alternative career paths that match your skills and experience.", "step": [
             { "@type": "HowToStep", "name": "Select your skills", "text": "Choose from skill categories or add custom skills like Python, SEO, or Leadership." },
             { "@type": "HowToStep", "name": "Add tools and software", "text": "Optionally add tools like Excel, Figma, or Salesforce to refine matches." },

@@ -1,78 +1,40 @@
 // app/sitemap-category.xml/route.ts
-// Generates /sitemap-category.xml with all published category pages
+// The old version filtered website_country = 'gulf' and defaulted to
+// gulf.jobmeter.app, while /category itself filters 'nigeria' — so this
+// sitemap was returning zero URLs for the live site. The filter now matches
+// app/category/page.tsx.
 
-import { createClient } from '@supabase/supabase-js';
-import { NextResponse } from 'next/server';
+import { SITE_URL, buildUrlset, errorResponse, fetchAllRows, getSitemapSupabase, xmlResponse } from '@/lib/sitemap';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.gulf.jobmeter.app';
+export const revalidate = 3600;
 
-function escapeXml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
+interface CategoryRow {
+  id: string;
+  slug: string | null;
+  updated_at: string | null;
 }
 
 export async function GET() {
+  const supabase = getSitemapSupabase();
+  if (!supabase) return errorResponse('supabase credentials missing');
+
   try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const rows = await fetchAllRows<CategoryRow>((from, to) =>
+      supabase
+        .from('category_job_pages')
+        .select('id, slug, updated_at')
+        .eq('is_published', true)
+        .eq('website_country', 'nigeria')
+        .order('id', { ascending: true })
+        .range(from, to)
+    );
 
-    if (!supabaseUrl || !supabaseAnonKey) {
-      return new NextResponse('Supabase credentials missing', { status: 500 });
-    }
-
-    const supabase = createClient(supabaseUrl, supabaseAnonKey);
-
-    const { data, error } = await supabase
-      .from('category_job_pages')
-      .select('slug, updated_at, page_type')
-      .eq('is_published', true)
-      .eq('website_country', 'gulf') // Added filter for gulf website
-      .order('updated_at', { ascending: false });
-
-    if (error) {
-      console.error('Error fetching category pages:', error);
-      return new NextResponse('Error fetching data', { status: 500 });
-    }
-
-    const pages = data ?? [];
-
-    const urls = pages
-      .map((page) => {
-        const loc = escapeXml(`${siteUrl}/category/${page.slug}`);
-        const lastmod = new Date(page.updated_at).toISOString().split('T')[0];
-        // role_in_location pages are more specific — slightly lower priority than location pages
-        const priority = page.page_type === 'jobs_in_location' ? '0.8' : '0.7';
-
-        return `  <url>
-    <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>${priority}</priority>
-  </url>`;
-      })
-      .join('\n');
-
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls}
-</urlset>`;
-
-    return new NextResponse(xml, {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/xml',
-        'Cache-Control': 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400',
-      },
-    });
+    return xmlResponse(
+      buildUrlset(
+        rows.filter((r) => r.slug).map((r) => ({ loc: `${SITE_URL}/category/${r.slug}`, lastmod: r.updated_at }))
+      )
+    );
   } catch (err) {
-    console.error('Sitemap category generation error:', err);
-    return new NextResponse('Internal Server Error', { status: 500 });
+    return errorResponse('category pages query failed', err);
   }
 }
-
-export const dynamic = 'force-dynamic';
-export const revalidate = 3600;

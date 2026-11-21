@@ -2,9 +2,9 @@
 import { Metadata } from 'next';
 import NOCJobChangeCheckerClient from './NOCJobChangeCheckerClient';
 import AdUnit from '../../../components/ads/AdUnit';
-import Script from 'next/script';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
+import SchemaFaq from '@/components/tools/SchemaFaq';
 const pageUrl = 'https://www.jobmeter.app/tools/noc-job-change-checker';
 
 export const metadata: Metadata = {
@@ -81,8 +81,7 @@ const jsonLd = [
 export default function NOCJobChangePage() {
   return (
     <>
-      <Script
-        id="json-ld"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
@@ -133,6 +132,7 @@ export default function NOCJobChangePage() {
 
         <div className="max-w-6xl mx-auto px-6 pb-4">
           <RelatedToolsStrip />
+          <SchemaFaq jsonLd={jsonLd} />
         </div>
 
         {/* In-article Ad 1 */}

@@ -2,9 +2,9 @@
 import { Metadata } from 'next';
 import GratuityCalculator from './GratuityCalculator';
 import AdUnit from '@/components/ads/AdUnit';
-import Script from 'next/script';
 import RelatedToolsStrip from '@/components/tools/RelatedToolsStrip';
 
+import SchemaFaq from '@/components/tools/SchemaFaq';
 const pageUrl = 'https://www.jobmeter.app/tools/uae-gratuity-calculator';
 
 export const metadata: Metadata = {
@@ -86,8 +86,7 @@ export default function UAEGratuityPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-200">
-      <Script
-        id="jsonld-gratuity"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
@@ -133,6 +132,7 @@ export default function UAEGratuityPage() {
 
         <RelatedToolsStrip />
 
+        <SchemaFaq jsonLd={jsonLd} />
 {/* Comprehensive SEO Content - UAE Gratuity Calculator */}
         <div className="mt-16 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800/60 rounded-3xl shadow-sm overflow-hidden">
 

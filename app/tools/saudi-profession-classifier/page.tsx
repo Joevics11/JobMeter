@@ -1,8 +1,6 @@
 import { Metadata } from 'next';
 import AdUnit from '@/components/ads/AdUnit';
 import { SaudiProfessionClassifierClient } from './SaudiProfessionClassifierClient';
-import Script from 'next/script';
-
 const pageUrl = 'https://www.jobmeter.app/tools/saudi-profession-classifier';
 
 export const metadata: Metadata = {
@@ -90,8 +88,7 @@ const jsonLd = [
 export default function SaudiProfessionClassifierPage() {
   return (
     <>
-      <Script
-        id="json-ld"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
