@@ -9,7 +9,7 @@ export const metadata = {
   title: 'Volunteer & Trainee Opportunities — Non-Paid Listings | Jobmeter',
   description:
     'Find volunteer and trainee opportunities posted directly by organisations on Jobmeter. Non-paid listings to build experience, apply in-app.',
-  alternates: { canonical: '/volunteer' },
+  alternates: { canonical: '/volunteer-jobs' },
 };
 
 const FAQ = [
@@ -134,14 +134,14 @@ export default function VolunteerTraineeFinderPage() {
                 '@type': 'WebPage',
                 name: 'Volunteer & Trainee Opportunities | Jobmeter',
                 description: metadata.description,
-                url: 'https://www.jobmeter.app/volunteer',
+                url: 'https://www.jobmeter.app/volunteer-jobs',
                 inLanguage: 'en',
                 breadcrumb: {
                   '@type': 'BreadcrumbList',
                   itemListElement: [
                     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.jobmeter.app' },
                     { '@type': 'ListItem', position: 2, name: 'Jobs', item: 'https://www.jobmeter.app/jobs' },
-                    { '@type': 'ListItem', position: 3, name: 'Volunteer & Trainee Opportunities', item: 'https://www.jobmeter.app/volunteer' },
+                    { '@type': 'ListItem', position: 3, name: 'Volunteer & Trainee Opportunities', item: 'https://www.jobmeter.app/volunteer-jobs' },
                   ],
                 },
               },

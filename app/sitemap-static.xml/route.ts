@@ -8,7 +8,7 @@ export async function GET() {
     { url: `${siteUrl}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
     { url: `${siteUrl}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
     { url: `${siteUrl}/jobs`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.8 },
-    { url: `${siteUrl}/volunteer`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.6 },
+    { url: `${siteUrl}/volunteer-jobs`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.6 },
     { url: `${siteUrl}/company`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.8 },
     { url: `${siteUrl}/blog`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.8 },
     { url: `${siteUrl}/resources`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
