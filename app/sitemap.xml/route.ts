@@ -27,6 +27,7 @@ const CHILD_SITEMAPS = [
   'sitemap-cv-templates.xml',
   'sitemap-cover-letter-templates.xml',
   'sitemap-documents.xml',
+  'sitemap-salary.xml',
 ];
 
 export async function GET() {
