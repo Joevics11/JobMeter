@@ -3,7 +3,7 @@
 //
 // Model:
 // - Free: 1 concurrent active job listing, no expiry.
-// - starter_monthly / basic_monthly / unlimited_monthly: one-time payments
+// - starter_monthly / basic_monthly / bulk_monthly: one-time payments
 //   that unlock a 30-day window (tracked in user_subscriptions, same pattern
 //   as talent_unlimited) during which the concurrent-active-job cap is
 //   raised. "Monthly" describes the window length, not real recurring
@@ -13,30 +13,34 @@
 //   Once the window expires, the cap reverts to FREE_ACTIVE_JOB_LIMIT — any
 //   jobs already live over that stay live, but no new ones can be
 //   published until the count drops back under it.
-// - Any active starter/basic/unlimited plan also unlocks free Talent Pool
+// - Any active starter/basic/bulk plan also unlocks free Talent Pool
 //   access (see /api/talent's isUnlimited check) — that's the starter
 //   plan's main selling point, since it doesn't add extra job slots.
 export const JOB_POSTING_PLANS = {
   starter_monthly: {
-    amount: 10000,
+    amount: 5000,
     kind: 'subscription' as const,
     extraActiveJobSlots: 0, // same job cap as free — the real benefit is free Talent Pool access
     label: '1 active job',
-    sublabel: '₦10,000/month',
+    sublabel: '₦5,000/month',
   },
   basic_monthly: {
-    amount: 20000,
+    amount: 10000,
     kind: 'subscription' as const,
     extraActiveJobSlots: 2, // on top of FREE_ACTIVE_JOB_LIMIT, not a total
     label: 'Up to 3 active jobs',
-    sublabel: '₦20,000/month',
+    sublabel: '₦10,000/month',
   },
-  unlimited_monthly: {
-    amount: 100000,
+  // 20 active jobs in total (FREE_ACTIVE_JOB_LIMIT + 19). There is no unlimited plan.
+  // NOTE: this plan is stored in user_subscriptions as plan_type 'job_posting_unlimited'
+  // (the database only accepts a fixed list of plan types and that value already existed;
+  // it now means "20 active jobs", not unlimited).
+  bulk_monthly: {
+    amount: 50000,
     kind: 'subscription' as const,
-    extraActiveJobSlots: null, // unlimited
-    label: 'Unlimited active jobs',
-    sublabel: '₦100,000/month',
+    extraActiveJobSlots: 19,
+    label: 'Up to 20 active jobs',
+    sublabel: '₦50,000/month',
   },
 } as const;
 

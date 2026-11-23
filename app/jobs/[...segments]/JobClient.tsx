@@ -176,7 +176,7 @@ export default function JobClient({ job, relatedJobs, companies }: {
 
   // Counts this job's views in Supabase and says whether ads are allowed for THIS job
   // ('on' | 'off' | 'pending'). Ads stay off if this job is over its hourly/daily limit.
-  // When re-enabling the commented ad blocks below, keep their `jobAdsState === 'on'` check.
+  // The AdSense blocks below only render when jobAdsState === 'on' (this job is under its hourly/daily view limit).
   const jobAdsState = useJobViewTracker(job?.slug);
 
   const [randomBlogs, setRandomBlogs] = useState<typeof ALL_BLOGS>([]);
@@ -856,13 +856,11 @@ export default function JobClient({ job, relatedJobs, companies }: {
               </div>
 
               {/* Ad 1 — display, above About the Company */}
-{/* PAUSED: AdSense job-page unit (DISPLAY_BOTTOM) is off for now. To resume, remove this comment wrapper.
-                            {jobAdsState === 'on' && (
+{jobAdsState === 'on' && (
                 <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
                 <AdUnit slot={AD_SLOTS.DISPLAY_BOTTOM} format="auto" />
                 </div>
               )}
-              */}
 
               {job.about_company && (
                 <div className="bg-white rounded-xl shadow-sm p-6">
@@ -885,13 +883,11 @@ export default function JobClient({ job, relatedJobs, companies }: {
               */}
 
               {/* Ad 2 — in-article, after Job Description */}
-{/* PAUSED: AdSense job-page unit (IN_ARTICLE) is off for now. To resume, remove this comment wrapper.
-                            {jobAdsState === 'on' && (
+{jobAdsState === 'on' && (
                 <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
                 <AdUnit slot={AD_SLOTS.IN_ARTICLE} format="fluid" layout="in-article" />
                 </div>
               )}
-              */}
 
               {((job.skills_required && Array.isArray(job.skills_required) && job.skills_required.length > 0) ||
                 (job.skills && Array.isArray(job.skills) && job.skills.length > 0)) && (
@@ -932,13 +928,11 @@ export default function JobClient({ job, relatedJobs, companies }: {
               })()}
 
               {/* Ad 4 — display, between Key Responsibilities and Qualifications */}
-{/* PAUSED: AdSense job-page unit (DISPLAY_RESPONSIBILITIES) is off for now. To resume, remove this comment wrapper.
-                            {jobAdsState === 'on' && (
+{jobAdsState === 'on' && (
                 <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
                 <AdUnit slot={AD_SLOTS.DISPLAY_RESPONSIBILITIES} format="auto" />
                 </div>
               )}
-              */}
 
               {(() => {
                 const qualificationsArray = Array.isArray(job.qualifications) ? job.qualifications : [];
@@ -987,13 +981,11 @@ export default function JobClient({ job, relatedJobs, companies }: {
               })()}
 
               {/* Ad 3 — display, after Qualifications/Benefits, before How to Apply */}
-{/* PAUSED: AdSense job-page unit (DISPLAY_MID) is off for now. To resume, remove this comment wrapper.
-                            {jobAdsState === 'on' && (
+{jobAdsState === 'on' && (
                 <div className="w-full overflow-hidden" style={{ margin: 0, padding: '3px 0' }}>
                 <AdUnit slot={AD_SLOTS.DISPLAY_MID} format="auto" />
                 </div>
               )}
-              */}
 
               {/* How to Apply */}
               {isExpired ? (

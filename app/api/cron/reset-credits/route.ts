@@ -1,10 +1,11 @@
 // app/api/cron/reset-credits/route.ts
-// https://yourdomain.com/api/cron/reset-credits
+// Called by cron-job.org:
+//   https://jobmeter.app/api/cron/reset-credits
 //
-// Resets every user's monthly credits, so it must not be callable by the public.
-// Set CRON_SECRET in the environment and have the scheduler send
-// `Authorization: Bearer <CRON_SECRET>`. Until CRON_SECRET is set the route stays
-// open (so an existing scheduler keeps working) — set it as soon as you can.
+// Optional protection: if a CRON_SECRET environment variable is set, the request must
+// include it, either as  ?secret=<CRON_SECRET>  (easiest on cron-job.org) or as an
+// "Authorization: Bearer <CRON_SECRET>" header. If CRON_SECRET is NOT set the route works
+// exactly as before, so an existing scheduler never stops working.
 
 import { createClient } from '@supabase/supabase-js';
 
@@ -15,8 +16,13 @@ const supabase = createClient(
 
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
-  if (secret && req.headers.get('authorization') !== `Bearer ${secret}`) {
-    return Response.json({ error: 'Unauthorized' }, { status: 401 });
+  if (secret) {
+    const provided =
+      new URL(req.url).searchParams.get('secret') ||
+      (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+    if (provided !== secret) {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    }
   }
 
   const { error } = await supabase.rpc('reset_monthly_credits');

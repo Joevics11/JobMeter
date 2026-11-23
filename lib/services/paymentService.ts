@@ -245,12 +245,12 @@ export async function handleSuccessfulPayment(paymentData: any) {
   }
 
   // Job posting: monthly subscriptions that raise the concurrent-active-job
-  // cap (starter = same as free/₦2,000, basic = 3 jobs/₦5,000, unlimited =
-  // ₦20,000). All follow the same pattern as talent_unlimited above.
+  // cap (starter = same as free, basic = 3 jobs, bulk = 20 jobs; prices come from
+  // JOB_POSTING_PLANS). All follow the same pattern as talent_unlimited above.
   if (paymentType === 'job_listing') {
-    if (planType === 'starter_monthly' || planType === 'basic_monthly' || planType === 'unlimited_monthly') {
+    if (planType === 'starter_monthly' || planType === 'basic_monthly' || planType === 'bulk_monthly') {
       const subscriptionPlanType =
-        planType === 'unlimited_monthly' ? 'job_posting_unlimited'
+        planType === 'bulk_monthly' ? 'job_posting_unlimited' // stored name for the 20-job plan
         : planType === 'basic_monthly' ? 'job_posting_basic'
         : 'job_posting_starter';
       const expiresAt = new Date();

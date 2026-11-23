@@ -57,12 +57,9 @@ export async function POST(req: NextRequest) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${supabaseAnonKey}`,
-        // Lets the edge function tell "came through our proxy" from "called directly
-        // with the public anon key". See docs/submit-job-edge-function.md.
-        ...(process.env.SUBMIT_JOB_PROXY_SECRET
-          ? { 'x-proxy-secret': process.env.SUBMIT_JOB_PROXY_SECRET }
-          : {}),
+        // Forward the signed-in user's own token. The edge function verifies it
+        // itself and posts as that user, so it needs no extra shared secret.
+        'Authorization': req.headers.get('authorization') || '',
       },
       body: JSON.stringify(body),
     });

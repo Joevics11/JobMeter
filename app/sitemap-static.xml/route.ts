@@ -24,6 +24,7 @@ const STATIC_PATHS = [
   '/blog',
   '/resource',
   '/tools',
+  '/volunteer',
   '/cv',
   '/cv/create',
   '/cv-templates',

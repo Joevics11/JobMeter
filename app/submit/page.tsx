@@ -16,6 +16,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { SECTORS } from '@/lib/sectors';
 import { shouldAutoVerifyCompany } from '@/lib/companyVerification';
 import { authFetch } from '@/lib/authFetch';
+import { VOLUNTEER_LISTINGS_OPEN } from '@/lib/constants/volunteer';
 
 const EMPLOYMENT_TYPES = ['Full-time', 'Part-time', 'Contract', 'Freelance', 'Internship'];
 const ANONYMOUS_OPTION = '__anonymous__';
@@ -56,6 +57,10 @@ export default function SubmitJobPage() {
   const [pastedContent, setPastedContent] = useState('');
   const [submissionNotes, setSubmissionNotes] = useState('');
   const [applyInApp, setApplyInApp] = useState(false);
+  // 'volunteer' covers volunteer & trainee listings: non-paid, in-app only.
+  // Job is always the default; Volunteer / Trainee is locked until VOLUNTEER_LISTINGS_OPEN is true.
+  const [listingType, setListingType] = useState<'job' | 'volunteer'>('job');
+  const isNonPaid = VOLUNTEER_LISTINGS_OPEN && listingType === 'volunteer';
   const [applicationQuestions, setApplicationQuestions] = useState<string[]>([]);
   const MAX_APPLICATION_QUESTIONS = 10;
   const [quizObjective, setQuizObjective] = useState(false);
@@ -136,7 +141,7 @@ export default function SubmitJobPage() {
         .then((r) => r.json())
         .then((data) => {
           const planLabel =
-            data.subscriptionPlan === 'job_posting_unlimited' ? 'Unlimited plan' :
+            data.subscriptionPlan === 'job_posting_unlimited' ? '20-job plan' :
             data.subscriptionPlan === 'job_posting_basic' ? '3-job plan' :
             data.subscriptionPlan === 'job_posting_starter' ? 'Starter plan' :
             'Free plan';
@@ -170,6 +175,7 @@ export default function SubmitJobPage() {
         body: JSON.stringify({
           userId,
           applyInApp,
+          listingType: isNonPaid ? 'volunteer' : 'job',
           screeningEnabled: applyInApp && screeningEnabled,
           screeningMode,
           screeningIncludesWritten: applyInApp && screeningEnabled && screeningIncludesWritten,
@@ -378,11 +384,11 @@ Company: ${companyName}
 Company Website: ${selectedCompany?.website_url || 'Not specified'}
 Location: ${jobData.city.trim()}, ${jobData.state.trim()}
 Remote: ${jobData.remote ? 'Yes' : 'No'}
-Employment Type: ${jobData.employmentType || 'Not specified'}
+Employment Type: ${isNonPaid ? 'Volunteer / Trainee (unpaid)' : (jobData.employmentType || 'Not specified')}
 Experience Level: ${jobData.experienceLevel || 'Not specified'}
 Sector: ${jobData.sector}
 Skills Required: ${jobData.skills.trim()}
-Salary Range: ${jobData.salaryMin && jobData.salaryMax ? `${jobData.currency} ${jobData.salaryMin} - ${jobData.salaryMax} ${jobData.period}` : 'Not specified'}
+Salary Range: ${isNonPaid ? 'None - unpaid volunteer/trainee listing. Do not invent a salary.' : (jobData.salaryMin && jobData.salaryMax ? `${jobData.currency} ${jobData.salaryMin} - ${jobData.salaryMax} ${jobData.period}` : 'Not specified')}
 Description: ${jobData.description.trim()}
 Responsibilities: ${jobData.responsibilities.trim() || 'Not specified'}
 Qualifications: ${jobData.qualifications.trim() || 'Not specified'}
@@ -411,7 +417,7 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
           companyName: (postAnonymously || !selectedCompanyId) ? 'Confidential Employer' : companyName,
           companyWebsite: (postAnonymously || !selectedCompanyId) ? null : (selectedCompany?.website_url || null),
           postAnonymously: postAnonymously || !selectedCompanyId,
-          applyInApp,
+          applyInApp: applyInApp || isNonPaid,
           screeningEnabled: applyInApp && screeningEnabled,
           screeningIncludesWritten: applyInApp && screeningEnabled && screeningIncludesWritten,
         }),
@@ -597,6 +603,43 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
 
         {activeTab === 'form' ? (
           <div className="space-y-8">
+            {/* Listing type */}
+            <section className="bg-white rounded-2xl p-6 sm:p-7 shadow-md shadow-gray-200/60 border border-gray-100/80">
+              <h2 className="text-xl font-bold text-gray-900 mb-3">What are you posting?</h2>
+              <div className="flex flex-wrap gap-2">
+                {([['job', 'Job'], ['volunteer', 'Volunteer / Trainee']] as const).map(([value, label]) => {
+                  const locked = value === 'volunteer' && !VOLUNTEER_LISTINGS_OPEN;
+                  return (
+                  <button
+                    key={value}
+                    type="button"
+                    disabled={locked}
+                    title={locked ? 'Volunteer and trainee listings are coming soon' : undefined}
+                    onClick={() => {
+                      if (locked) return;
+                      setListingType(value);
+                      if (value === 'volunteer') {
+                        setApplyInApp(true);
+                        setJobData((prev) => ({ ...prev, applicationEmail: '', applicationUrl: '', applicationPhone: '', salaryMin: '', salaryMax: '', employmentType: '' }));
+                      }
+                    }}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                      locked ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : listingType === value ? 'text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    }`}
+                    style={!locked && listingType === value ? { backgroundColor: theme.colors.primary.DEFAULT } : {}}
+                  >
+                    {label}{locked && <span className="ml-1.5 text-xs font-normal">(coming soon)</span>}
+                  </button>
+                  );
+                })}
+              </div>
+              {isNonPaid && (
+                <p className="mt-3 text-xs text-gray-500">
+                  Volunteer and trainee listings are non-paid. Candidates apply directly on JobMeter, and no salary is shown.
+                </p>
+              )}
+            </section>
+
             {/* Job Details */}
             <section className="bg-white rounded-2xl p-6 sm:p-7 shadow-md shadow-gray-200/60 border border-gray-100/80">
               <div className="flex items-center gap-2.5 mb-4">
@@ -744,6 +787,7 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
                   />
                 </div>
 
+                {!isNonPaid && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-semibold mb-2 text-gray-900">Min Salary</label>
@@ -764,6 +808,7 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
                     />
                   </div>
                 </div>
+                )}
               </div>
             </section>
 
@@ -943,7 +988,8 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
           <label className="flex items-center gap-2 text-sm text-gray-700">
             <input
               type="checkbox"
-              checked={applyInApp}
+              checked={applyInApp || isNonPaid}
+              disabled={isNonPaid}
               onChange={(e) => {
                 setApplyInApp(e.target.checked);
                 if (e.target.checked) {
@@ -1406,6 +1452,7 @@ Posted Date: ${new Date().toISOString().split('T')[0]}`;
                 });
                 setPastedContent('');
                 setSubmissionNotes('');
+                setListingType('job');
                 setActiveTab('form');
               }}
               variant="outline"

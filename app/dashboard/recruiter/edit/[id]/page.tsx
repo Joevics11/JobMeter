@@ -38,6 +38,7 @@ export default function EditSubmissionPage() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
+  const [isVolunteer, setIsVolunteer] = useState(false);
   const [form, setForm] = useState({
     title: '', sector: '', city: '', state: '', remote: false,
     employmentType: '', skills: '', experienceLevel: '',
@@ -88,6 +89,7 @@ export default function EditSubmissionPage() {
         applicationPhone: s.application?.phone || '',
         deadline: s.deadline || '',
       });
+      setIsVolunteer(s.listing_type === 'volunteer');
       setLoading(false);
     };
     init();
@@ -128,9 +130,10 @@ export default function EditSubmissionPage() {
               period: form.period,
             },
             application: {
-              url: form.applicationUrl.trim() || null,
-              email: form.applicationEmail.trim() || null,
-              phone: form.applicationPhone.trim() || null,
+              // volunteer / trainee listings are applied for inside Jobmeter only
+              url: isVolunteer ? null : form.applicationUrl.trim() || null,
+              email: isVolunteer ? null : form.applicationEmail.trim() || null,
+              phone: isVolunteer ? null : form.applicationPhone.trim() || null,
             },
           },
         }),
@@ -302,6 +305,11 @@ export default function EditSubmissionPage() {
             </div>
           </div>
 
+          {isVolunteer ? (
+            <p className="text-sm text-gray-600 bg-gray-50 border border-gray-200 rounded-lg p-3">
+              Volunteer and trainee listings are applied for on Jobmeter only, so there are no external email, URL or phone fields.
+            </p>
+          ) : (
           <div className="grid grid-cols-3 gap-3">
             <div>
               <label className="block text-sm font-medium text-gray-900 mb-1">Application email</label>
@@ -328,6 +336,7 @@ export default function EditSubmissionPage() {
               />
             </div>
           </div>
+          )}
 
           {error && <p className="text-red-600 text-sm">{error}</p>}
 

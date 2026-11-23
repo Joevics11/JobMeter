@@ -55,6 +55,31 @@ export default function RatesPage() {
           </p>
         </div>
 
+        {/* Candidate referrals — the help-us-find-someone offer sits at the top */}
+        <section
+          className="rounded-2xl p-6 sm:p-8 mb-10 flex flex-col sm:flex-row sm:items-center gap-5"
+          style={{ background: `linear-gradient(135deg, ${theme.colors.primary.light}, ${theme.colors.primary.dark})` }}
+        >
+          <div className="flex-1">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/80 uppercase tracking-wide mb-2">
+              <Users size={14} /> We find the candidate for you
+            </span>
+            <h2 className="text-xl font-bold text-white mb-2">Let us help you find the right candidate</h2>
+            <p className="text-white/85 text-sm">
+              Tell us the position and your requirements, and we&apos;ll send you 5 referrals who fit.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/2347056928186?text=Hi%2C%20I%27d%20like%20help%20finding%20a%20candidate.%20Position%3A%20"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white font-semibold text-sm shrink-0"
+            style={{ color: theme.colors.primary.DEFAULT }}
+          >
+            <MessageCircle size={16} /> Tell us the position
+          </a>
+        </section>
+
         <JobPostingPlans />
 
         {/* Featured placement */}

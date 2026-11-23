@@ -13,7 +13,7 @@ import JobPlanPayButton from './JobPlanPayButton';
 const SUBSCRIPTION_PLAN_TYPE: Record<JobPostingPlanId, string> = {
   starter_monthly: 'job_posting_starter',
   basic_monthly: 'job_posting_basic',
-  unlimited_monthly: 'job_posting_unlimited',
+  bulk_monthly: 'job_posting_unlimited', // the 20-job plan (see jobPricing.ts)
 };
 
 function PlanCard({
@@ -152,16 +152,16 @@ export default function JobPostingPlans() {
           cta={renderCta('basic_monthly', true)}
         />
         <PlanCard
-          title={JOB_POSTING_PLANS.unlimited_monthly.label}
-          price={`₦${JOB_POSTING_PLANS.unlimited_monthly.amount.toLocaleString()}`}
+          title={JOB_POSTING_PLANS.bulk_monthly.label}
+          price={`₦${JOB_POSTING_PLANS.bulk_monthly.amount.toLocaleString()}`}
           sublabel="per month"
           features={[
-            'No cap on active jobs',
+            'Up to 20 active jobs at the same time',
             'Free Talent Pool access included',
             'Best for high-volume hiring',
             'Shared across our WhatsApp, Telegram, LinkedIn & Facebook groups, plus other job sites',
           ]}
-          cta={renderCta('unlimited_monthly')}
+          cta={renderCta('bulk_monthly')}
         />
       </div>
       <p className="flex items-center gap-1.5 text-xs text-gray-500 mt-3">

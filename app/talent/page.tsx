@@ -166,7 +166,7 @@ export default function TalentPoolPage() {
     }
   };
 
-  const startUpgrade = async (planType: 'basic_monthly' | 'unlimited_monthly') => {
+  const startUpgrade = async (planType: 'basic_monthly' | 'bulk_monthly') => {
     if (!token) return;
     setUpgrading(true);
     try {
@@ -466,12 +466,12 @@ export default function TalentPoolPage() {
               {upgrading ? 'Redirecting to Paystack…' : `Basic plan — ₦${JOB_POSTING_PLANS.basic_monthly.amount.toLocaleString()}/month`}
             </button>
             <button
-              onClick={() => startUpgrade('unlimited_monthly')}
+              onClick={() => startUpgrade('bulk_monthly')}
               disabled={upgrading}
               className="w-full py-2.5 rounded-lg font-semibold text-sm mb-2 border disabled:opacity-60"
               style={{ borderColor: theme.colors.primary.DEFAULT, color: theme.colors.primary.DEFAULT }}
             >
-              {upgrading ? 'Redirecting to Paystack…' : `Unlimited plan — ₦${JOB_POSTING_PLANS.unlimited_monthly.amount.toLocaleString()}/month`}
+              {upgrading ? 'Redirecting to Paystack…' : `20-job plan — ₦${JOB_POSTING_PLANS.bulk_monthly.amount.toLocaleString()}/month`}
             </button>
             <button onClick={() => setShowUpgrade(false)} className="text-sm text-gray-500">Maybe later</button>
           </div>
