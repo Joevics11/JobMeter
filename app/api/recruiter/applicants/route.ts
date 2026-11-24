@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
 
     let query = supabase
       .from('applications')
-      .select('id, applicant_id, cover_letter, created_at, screening_attempt_id, application_method, hidden_at')
+      .select('id, applicant_id, cover_letter, created_at, screening_attempt_id, application_method, hidden_at, status')
       .eq('job_id', jobId)
       .order('created_at', { ascending: sort === 'oldest' });
 
@@ -87,6 +87,7 @@ export async function GET(req: NextRequest) {
       applicationMethod: a.application_method,
       createdAt: a.created_at,
       hiddenAt: a.hidden_at,
+      status: a.status,
       applicant: profileMap.get(a.applicant_id) || null,
       screening: a.screening_attempt_id ? attemptMap.get(a.screening_attempt_id) || null : null,
     }));

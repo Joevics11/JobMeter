@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
+import { authFetch } from '@/lib/authFetch';
 import { theme } from '@/lib/theme';
 import { CheckCircle2, Loader2, ClipboardList, User, Mail, Phone } from 'lucide-react';
 
@@ -104,12 +105,11 @@ export default function ApplyPage() {
     setSubmitting(true);
     setError(null);
     try {
-      const res = await fetch('/api/applications', {
+      const res = await authFetch('/api/applications', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           jobId,
-          userId,
           coverLetter,
           screeningAttemptId: screeningAttempt?.id,
           applicantName: name.trim(),
@@ -119,6 +119,11 @@ export default function ApplyPage() {
         }),
       });
       const data = await res.json();
+      if (res.status === 409) {
+        setAlreadyApplied(true);
+        setSubmitting(false);
+        return;
+      }
       if (!res.ok) {
         setError(data.error || 'Failed to submit application');
         setSubmitting(false);

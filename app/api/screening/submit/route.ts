@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { getAuthedUserId } from '@/lib/auth/serverAuth';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -8,15 +9,19 @@ export async function POST(req: NextRequest) {
   try {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const body = await req.json();
+    // The applicant is the signed-in user (verified token), never a userId from the request body.
+    const userId = await getAuthedUserId(req);
+    if (!userId) {
+      return NextResponse.json({ error: 'Please sign in to take the quiz' }, { status: 401 });
+    }
     const {
       jobId,
-      userId,
       timeTakenSeconds,
       mcqAnswers, // { [questionId]: 'a' | 'b' | 'c' | 'd' }
       writtenAnswers, // { [questionId]: string }
     } = body;
 
-    if (!jobId || !userId || !mcqAnswers) {
+    if (!jobId || !mcqAnswers) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
