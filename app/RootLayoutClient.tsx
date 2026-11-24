@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import Script from 'next/script';
+// import Script from 'next/script'; // AdSense loader disabled (2026-11-24)
 import BottomNavigation from '@/components/navigation/BottomNavigation';
 import Header from '@/components/navigation/Header';
 import Footer from '@/components/navigation/Footer';
@@ -156,8 +156,8 @@ export default function RootLayoutClient({
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: theme.colors.background.DEFAULT }}>
-      {/* Google AdSense ENABLED (2026-11-15) with the "Fourth" ad unit set.
-          To switch off again: comment out the `import Script from 'next/script'` line at the top and this block. */}
+      {/* Google AdSense DISABLED (2026-11-24): loader commented out to stop the AdSense connection.
+          To switch on again: uncomment the `import Script from 'next/script'` line at the top and the block below.
       {shouldLoadAds && adsUnlocked && !jobAdsBlocked && (
         <Script
           async
@@ -166,6 +166,7 @@ export default function RootLayoutClient({
           crossOrigin="anonymous"
         />
       )}
+      */}
 
       {/* Top header with the mobile menu — shown on every page */}
       <Header />
