@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { getAuthedUserId } from '@/lib/auth/serverAuth';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -8,9 +9,14 @@ export async function POST(req: NextRequest) {
   try {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const body = await req.json();
-    const { jobId, userId, coverLetter, screeningAttemptId, answers, applicantName, applicantEmail, applicantPhone } = body;
+    const { jobId, coverLetter, screeningAttemptId, answers, applicantName, applicantEmail, applicantPhone } = body;
 
-    if (!jobId || !userId) {
+    // The applicant is the signed-in user (verified token), never a userId from the request body.
+    const userId = await getAuthedUserId(req);
+    if (!userId) {
+      return NextResponse.json({ error: 'Please sign in to apply' }, { status: 401 });
+    }
+    if (!jobId) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
@@ -75,9 +81,20 @@ export async function POST(req: NextRequest) {
       answer: (Array.isArray(answers) && typeof answers[i]?.answer === 'string' ? answers[i].answer : '').trim(),
     }));
 
+    // One application per job. To change it the applicant withdraws it first (My Applications).
+    const { data: existing } = await supabase
+      .from('applications')
+      .select('id')
+      .eq('applicant_id', userId)
+      .eq('job_id', jobId)
+      .maybeSingle();
+    if (existing) {
+      return NextResponse.json({ error: 'You have already applied to this job', alreadyApplied: true }, { status: 409 });
+    }
+
     const { data: application, error: insertError } = await supabase
       .from('applications')
-      .upsert(
+      .insert(
         {
           applicant_id: userId,
           job_id: jobId,
@@ -88,8 +105,7 @@ export async function POST(req: NextRequest) {
           applicant_name: applicantName || null,
           applicant_email: applicantEmail || null,
           applicant_phone: applicantPhone || null,
-        },
-        { onConflict: 'applicant_id,job_id' }
+        }
       )
       .select()
       .single();

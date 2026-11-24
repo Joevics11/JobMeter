@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import { theme } from '@/lib/theme';
 import { Loader2, Clock, CheckCircle2, XCircle } from 'lucide-react';
+import { authFetch } from '@/lib/authFetch';
 
 interface McqQuestion {
   id: string;
@@ -145,12 +146,11 @@ export default function ScreeningPage() {
     setSubmitting(true);
     const timeTakenSeconds = Math.round((Date.now() - startTimeRef.current) / 1000);
     try {
-      const res = await fetch('/api/screening/submit', {
+      const res = await authFetch('/api/screening/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           jobId,
-          userId,
           timeTakenSeconds,
           mcqAnswers,
           writtenAnswers,

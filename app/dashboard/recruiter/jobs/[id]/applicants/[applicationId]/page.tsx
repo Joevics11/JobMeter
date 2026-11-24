@@ -7,6 +7,7 @@ import { supabase } from '@/lib/supabase';
 import { theme } from '@/lib/theme';
 import type { CVData } from '@/lib/cv-template-pages/cv-data-types';
 import { authFetch } from '@/lib/authFetch';
+import { APPLICATION_STATUS_LABEL, APPLICATION_STATUS_STYLE, isApplicationStatus, type ApplicationStatus } from '@/lib/constants/applicationStatus';
 import {
   Loader2,
   ArrowLeft,
@@ -45,6 +46,7 @@ interface Detail {
     id: string;
     applicationMethod: string;
     createdAt: string;
+    status: string;
     coverLetter: string | null;
     answers: { question: string; answer: string }[];
   };
@@ -75,6 +77,7 @@ export default function ApplicantDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [detail, setDetail] = useState<Detail | null>(null);
+  const [savingStatus, setSavingStatus] = useState(false);
 
   useEffect(() => {
     const init = async () => {
@@ -115,6 +118,23 @@ export default function ApplicantDetailPage() {
   const { applicant, application, screening, jobTitle } = detail;
   const cv = applicant.cv;
 
+  const setStatus = async (status: ApplicationStatus) => {
+    setSavingStatus(true);
+    try {
+      const res = await authFetch(`/api/recruiter/applicants/${application.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      });
+      if (res.ok) {
+        setDetail((prev) => (prev ? { ...prev, application: { ...prev.application, status } } : prev));
+      }
+    } finally {
+      setSavingStatus(false);
+    }
+  };
+  const currentStatus: ApplicationStatus = isApplicationStatus(application.status) ? application.status : 'applied';
+
   return (
     <div className="min-h-screen bg-gray-50 py-8 px-4">
       <div className="max-w-2xl mx-auto">
@@ -124,6 +144,31 @@ export default function ApplicantDetailPage() {
         >
           <ArrowLeft size={15} /> Back to dashboard
         </Link>
+
+        {/* Application status: the applicant sees this on My Applications */}
+        {application.applicationMethod === 'in_app' && (
+          <div className="bg-white rounded-2xl border border-gray-200 p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              Status
+              <span className="text-xs font-medium px-2.5 py-1 rounded-full" style={APPLICATION_STATUS_STYLE[currentStatus]}>
+                {APPLICATION_STATUS_LABEL[currentStatus]}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              {(['shortlisted', 'not_selected', 'viewed'] as ApplicationStatus[]).map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  disabled={savingStatus || currentStatus === st}
+                  onClick={() => setStatus(st)}
+                  className="px-3 py-1.5 rounded-lg text-xs font-medium border border-gray-200 text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-default"
+                >
+                  {st === 'shortlisted' ? 'Shortlist' : st === 'not_selected' ? 'Not selected' : 'Reset'}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Header */}
         <div className="bg-white rounded-2xl border border-gray-200 p-6 mb-4">

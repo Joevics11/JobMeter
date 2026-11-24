@@ -42,6 +42,7 @@ import { scoreJob, JobRow, UserOnboardingData } from '@/lib/matching/matchEngine
 import { matchCacheService } from '@/lib/matching/matchCache';
 import MatchBreakdownModal from '@/components/jobs/MatchBreakdownModal';
 import MatchScoreCircle from '@/components/jobs/MatchScoreCircle';
+import { authFetch } from '@/lib/authFetch';
 
 // ─── Ad slot IDs (Fourth set — display ads 1-3 + in-article 1) ───
 // Each unit is used once on this page. The old units are archived; never reuse them.
@@ -212,10 +213,10 @@ export default function JobClient({ job, relatedJobs, companies }: {
   // the user is actually clicking.
   const trackExternalApplication = (method: 'email' | 'phone' | 'link') => {
     if (!user?.id) return; // only signed-in users have a profile to save to
-    fetch('/api/applications/external', {
+    authFetch('/api/applications/external', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ jobId, userId: user.id, method }),
+      body: JSON.stringify({ jobId, method }),
     }).catch(() => {
       // Non-critical — the user's application still goes through externally
       // even if we fail to record it on their profile.

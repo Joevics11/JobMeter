@@ -2,25 +2,26 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { mapOnboardingToCVData } from '@/lib/cv-template-pages/onboarding-fetch';
 import { getAuthedUserId } from '@/lib/auth/serverAuth';
+import { isApplicationStatus } from '@/lib/constants/applicationStatus';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
-// Hide or restore an applicant from the recruiter's list. Never deletes the
-// underlying application row, so this is always reversible.
+// Hide/restore an applicant, or set their status (viewed / shortlisted / not selected).
+// Never deletes the underlying application row, so this is always reversible.
 export async function PATCH(req: NextRequest, { params }: { params: { applicationId: string } }) {
   try {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const applicationId = params.applicationId;
     const body = await req.json();
     const userId = await getAuthedUserId(req);
-    const { hidden } = body as { hidden?: boolean };
+    const { hidden, status } = body as { hidden?: boolean; status?: string };
 
     if (!userId) {
       return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
     }
-    if (typeof hidden !== 'boolean') {
-      return NextResponse.json({ error: 'Missing hidden' }, { status: 400 });
+    if (typeof hidden !== 'boolean' && !isApplicationStatus(status)) {
+      return NextResponse.json({ error: 'Missing hidden or status' }, { status: 400 });
     }
 
     const { data: application, error: appError } = await supabase
@@ -43,16 +44,23 @@ export async function PATCH(req: NextRequest, { params }: { params: { applicatio
       return NextResponse.json({ error: 'Not authorized to modify this applicant' }, { status: 403 });
     }
 
+    const update: Record<string, any> = {};
+    if (typeof hidden === 'boolean') update.hidden_at = hidden ? new Date().toISOString() : null;
+    if (isApplicationStatus(status)) {
+      update.status = status;
+      update.status_updated_at = new Date().toISOString();
+    }
+
     const { error: updateError } = await supabase
       .from('applications')
-      .update({ hidden_at: hidden ? new Date().toISOString() : null })
+      .update(update)
       .eq('id', applicationId);
 
     if (updateError) {
       return NextResponse.json({ error: 'Failed to update applicant' }, { status: 500 });
     }
 
-    return NextResponse.json({ success: true, hidden });
+    return NextResponse.json({ success: true, hidden, status });
   } catch (err) {
     console.error('PATCH /api/recruiter/applicants/[applicationId] error:', err);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
@@ -71,7 +79,7 @@ export async function GET(req: NextRequest, { params }: { params: { applicationI
 
     const { data: application, error: appError } = await supabase
       .from('applications')
-      .select('id, job_id, applicant_id, cover_letter, answers, application_method, created_at, screening_attempt_id, applicant_name, applicant_email, applicant_phone')
+      .select('id, job_id, applicant_id, cover_letter, answers, application_method, created_at, screening_attempt_id, applicant_name, applicant_email, applicant_phone, status')
       .eq('id', applicationId)
       .maybeSingle();
 
@@ -87,6 +95,16 @@ export async function GET(req: NextRequest, { params }: { params: { applicationI
 
     if (!job || job.posted_by_user_id !== userId) {
       return NextResponse.json({ error: 'Not authorized to view this applicant' }, { status: 403 });
+    }
+
+    // Opening an application marks it as viewed, so the applicant can see it has been looked at.
+    let currentStatus: string = application.status;
+    if (currentStatus === 'applied') {
+      currentStatus = 'viewed';
+      await supabase
+        .from('applications')
+        .update({ status: 'viewed', status_updated_at: new Date().toISOString() })
+        .eq('id', applicationId);
     }
 
     // Same source of truth as the Settings "Edit Profile" page (onboarding_data,
@@ -124,6 +142,7 @@ export async function GET(req: NextRequest, { params }: { params: { applicationI
         id: application.id,
         applicationMethod: application.application_method,
         createdAt: application.created_at,
+        status: currentStatus,
         coverLetter: application.cover_letter,
         answers: Array.isArray(application.answers) ? application.answers : [],
       },

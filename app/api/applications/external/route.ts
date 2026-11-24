@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { getAuthedUserId } from '@/lib/auth/serverAuth';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -16,9 +17,14 @@ type ExternalMethod = (typeof VALID_METHODS)[number];
 // cover letter already attached).
 export async function POST(req: NextRequest) {
   try {
-    const { jobId, userId, method } = await req.json();
+    // The user is the signed-in user (verified token), never a userId from the request body.
+    const userId = await getAuthedUserId(req);
+    if (!userId) {
+      return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
+    }
+    const { jobId, method } = await req.json();
 
-    if (!jobId || !userId || !method) {
+    if (!jobId || !method) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 

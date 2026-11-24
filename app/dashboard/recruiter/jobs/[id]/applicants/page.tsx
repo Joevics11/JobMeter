@@ -7,6 +7,7 @@ import { supabase } from '@/lib/supabase';
 import { theme } from '@/lib/theme';
 import { Loader2, ArrowLeft, CheckCircle2, XCircle, Mail, Phone, ChevronRight, EyeOff, Eye, ArrowUpDown } from 'lucide-react';
 import { authFetch } from '@/lib/authFetch';
+import { APPLICATION_STATUS_LABEL, APPLICATION_STATUS_STYLE, isApplicationStatus } from '@/lib/constants/applicationStatus';
 
 interface Applicant {
   id: string;
@@ -15,6 +16,7 @@ interface Applicant {
   applicationMethod: string;
   createdAt: string;
   hiddenAt: string | null;
+  status?: string;
   applicant: { full_name: string; email: string; phone: string } | null;
   screening: {
     mcq_score: number;
@@ -174,8 +176,13 @@ export default function ApplicantsPage() {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1 min-w-0">
-                    <h2 className="font-medium text-gray-900">
+                    <h2 className="font-medium text-gray-900 flex items-center gap-2">
                       {a.applicant?.full_name || 'Applicant'}
+                      {a.applicationMethod === 'in_app' && isApplicationStatus(a.status) && (
+                        <span className="text-[11px] font-medium px-2 py-0.5 rounded-full" style={APPLICATION_STATUS_STYLE[a.status]}>
+                          {APPLICATION_STATUS_LABEL[a.status]}
+                        </span>
+                      )}
                     </h2>
                     <div className="flex items-center gap-3 mt-1 text-xs text-gray-500">
                       {a.applicant?.email && (
