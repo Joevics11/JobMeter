@@ -36,7 +36,7 @@ create policy "Public can read published salary pages"
   using (status = 'published');
 
 create or replace function public.salary_pages_touch()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = public as $$
 begin
   new.updated_at = now();
   if new.status = 'published' and new.published_at is null then
