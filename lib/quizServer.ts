@@ -43,6 +43,24 @@ export async function getTheoryCount(company: string): Promise<number> {
   }
 }
 
+// Distinct section names for a company's active objective questions, sorted for
+// a stable server render (no client-side fetch / layout flash on the picker).
+export async function getSections(company: string): Promise<string[]> {
+  try {
+    const { data } = await quizSupabase
+      .from('objective_questions')
+      .select('section')
+      .ilike('company', company)
+      .eq('is_active', true)
+      .range(0, 4999);
+    const set = new Set<string>();
+    (data ?? []).forEach((r: { section: string | null }) => { if (r.section) set.add(r.section); });
+    return [...set].sort((a, b) => a.localeCompare(b));
+  } catch {
+    return [];
+  }
+}
+
 export async function getSampleQuestions(company: string, limit = 4): Promise<SampleQuestion[]> {
   try {
     const { data } = await quizSupabase

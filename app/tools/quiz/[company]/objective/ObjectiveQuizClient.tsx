@@ -52,7 +52,7 @@ export default function ObjectiveQuizClient({ company }: { company: string }) {
   const [timeSpent, setTimeSpent] = useState(0);
   const [timerStarted, setTimerStarted] = useState(false);
   const [selectedSection, setSelectedSection] = useState<string>('general');
-  const [questionCount, setQuestionCount] = useState(20);
+  const [questionCount, setQuestionCount] = useState(10);
   const lastPushedSegment = useRef(1);
   const resultsPushed = useRef(false);
 
@@ -60,7 +60,15 @@ export default function ObjectiveQuizClient({ company }: { company: string }) {
     const sectionParam = searchParams.get('section');
     const countParam = searchParams.get('count');
     if (sectionParam) setSelectedSection(decodeURIComponent(sectionParam));
-    if (countParam) setQuestionCount(parseInt(countParam) || 20);
+    // Default and cap at 10 (free Quick Sprint) unless Standard (20) was started
+    // from the company page, which sets a per-tab flag after taking the credit.
+    let n = parseInt(countParam || '') || 10;
+    if (n > 10) {
+      let paid = false;
+      try { paid = sessionStorage.getItem(`quiz_standard_ok_${companyToSlug(company)}`) === '1'; } catch {}
+      if (!paid) n = 10;
+    }
+    setQuestionCount(n);
     fetchQuestions();
   }, [company, selectedSection, questionCount]);
 
@@ -364,7 +372,7 @@ export default function ObjectiveQuizClient({ company }: { company: string }) {
         </div>
 
         <div className="bg-white rounded-2xl p-5 mb-6" style={{ border: `1px solid ${theme.colors.border.DEFAULT}` }}>
-          <p className="text-base font-medium text-gray-900 mb-4">
+          <p className="text-base font-medium text-gray-900 mb-4 whitespace-pre-line">
             Q{currentIndex + 1}. {currentQuestion.question_text}
           </p>
 
