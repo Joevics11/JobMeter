@@ -16,6 +16,14 @@ export interface CountryOption {
 export const COUNTRIES: CountryOption[] = [
   { code: 'NG', name: 'Nigeria', flag: '🇳🇬' },
   { code: 'US', name: 'United States', flag: '🇺🇸' },
+  { code: 'AE', name: 'United Arab Emirates', flag: '🇦🇪' },
+  { code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦' },
+  // ── TEMPORARILY DISABLED (Nov 2026) ─────────────────────────────────────
+  // We are focusing on Nigeria, UAE, Saudi Arabia, USA, Global and Remote for
+  // now. To bring a country back, move its line out of this block. Because
+  // this list also feeds /api/geo, visitors from a disabled country are
+  // detected as null and fall back to 'Global' instead of an unlisted country.
+  /*
   { code: 'GB', name: 'United Kingdom', flag: '🇬🇧' },
   { code: 'CA', name: 'Canada', flag: '🇨🇦' },
   { code: 'AU', name: 'Australia', flag: '🇦🇺' },
@@ -25,8 +33,6 @@ export const COUNTRIES: CountryOption[] = [
   { code: 'KE', name: 'Kenya', flag: '🇰🇪' },
   { code: 'ZA', name: 'South Africa', flag: '🇿🇦' },
   { code: 'GH', name: 'Ghana', flag: '🇬🇭' },
-  { code: 'AE', name: 'United Arab Emirates', flag: '🇦🇪' },
-  { code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦' },
   { code: 'SG', name: 'Singapore', flag: '🇸🇬' },
   { code: 'NL', name: 'Netherlands', flag: '🇳🇱' },
   { code: 'ES', name: 'Spain', flag: '🇪🇸' },
@@ -71,6 +77,7 @@ export const COUNTRIES: CountryOption[] = [
   { code: 'ZW', name: 'Zimbabwe', flag: '🇿🇼' },
   { code: 'ZM', name: 'Zambia', flag: '🇿🇲' },
   { code: 'UG', name: 'Uganda', flag: '🇺🇬' },
+  */
 ];
 
 export const COUNTRY_CODE_TO_NAME: Record<string, string> = Object.fromEntries(

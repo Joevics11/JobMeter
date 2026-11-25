@@ -1026,6 +1026,13 @@ export default function JobList({ siteType = 'global', initialJobs, initialCount
     setShowCountryPopup(false);
   };
 
+  // X button on the first-visit popup: dismiss without forcing a choice. Keeps the
+  // currently applied country (auto-detected or Global) and stops the popup reappearing.
+  const handleCountryPopupClose = () => {
+    const current = COUNTRIES.some((c) => c.name === detectedCountry) ? detectedCountry : 'Global';
+    handleCountryPopupSave(current || 'Global');
+  };
+
   const clearAllFilters = () => {
     setFilters({ search: '', location: [], sector: [], employmentType: [], salaryRange: undefined, remote: false, country: '', roleCategory: '', jobType: '', state: '', town: '', locationSearch: '' });
     setSearchQuery('');
@@ -1555,7 +1562,12 @@ if (filters.remote) {
                   {COUNTRIES.map((c) => (
                     <option key={c.code} value={c.name}>{c.flag} {c.name}</option>
                   ))}
-                  <option value="Rwanda">🇷🇼 Rwanda</option>
+                  {/* Keep an already-selected/saved country visible even if it is temporarily
+                      removed from COUNTRIES, so the dropdown never shows a wrong value */}
+                  {filters.country && !filters.remote && !COUNTRIES.some((c) => c.name === filters.country) && (
+                    <option value={filters.country}>{filters.country}</option>
+                  )}
+                  {/* Temporarily disabled: <option value="Rwanda">🇷🇼 Rwanda</option> */}
                 </select>
               </div>
 
@@ -1791,13 +1803,22 @@ if (filters.remote) {
                 <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
                   <Globe size={20} className="text-blue-600" />
                 </div>
-                <div>
+                <div className="flex-1 min-w-0">
                   <h2 className="text-lg font-bold" style={{ color: theme.colors.text.primary }}>Where are you based?</h2>
                   <p className="text-sm" style={{ color: theme.colors.text.secondary }}>We'll show you the most relevant jobs</p>
                 </div>
+                <button
+                  type="button"
+                  onClick={handleCountryPopupClose}
+                  aria-label="Close"
+                  className="shrink-0 self-start -mt-1 -mr-2 p-2 rounded-full transition-colors hover:opacity-70"
+                  style={{ color: theme.colors.text.muted }}
+                >
+                  <X size={20} />
+                </button>
               </div>
               <select
-                defaultValue={detectedCountry || 'Global'}
+                defaultValue={COUNTRIES.some((c) => c.name === detectedCountry) ? detectedCountry : 'Global'}
                 id="country-popup-select"
                 className="w-full mt-4 px-4 py-3 rounded-xl border-2 font-medium text-sm focus:outline-none focus:border-blue-500 transition-colors"
                 style={{ backgroundColor: theme.colors.background.muted, borderColor: theme.colors.border.DEFAULT, color: theme.colors.text.primary }}
