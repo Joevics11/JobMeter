@@ -227,7 +227,7 @@ function SalaryTable({ rows }: { rows: SalaryRow[] }) {
         </tbody>
       </table>
       <p className="text-xs text-gray-400 px-4 py-2 bg-gray-50 border-t border-gray-100">
-        All figures are tax-free monthly salaries in the Gulf region. Actual offers vary by employer and experience.
+        Figures are indicative pay ranges in the currency and period shown. Actual offers vary by employer and experience.
       </p>
     </div>
   );
@@ -469,7 +469,7 @@ function JobsWidget({ page, rawJobs, loading }: { page: CategoryJobPage; rawJobs
       <div className="mt-8 text-center">
         <Link prefetch={false} href="/jobs"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors">
-          Browse All Gulf Jobs <ChevronRight size={16} />
+          Browse all jobs <ChevronRight size={16} />
         </Link>
       </div>
     </section>
@@ -562,7 +562,7 @@ export default function CategoryPageClient({ page }: { page: CategoryJobPage }) 
         <header className="mb-8">
           <div className="flex flex-wrap items-center gap-2 text-sm text-blue-600 font-medium mb-3">
             <MapPin size={14} />
-            {page.filter_city ?? page.filter_country ?? 'Gulf Region'}
+            {page.filter_city ?? page.filter_country ?? 'Worldwide'}
             {page.filter_sector && (
               <>
                 <span className="text-gray-300">·</span>
@@ -717,7 +717,7 @@ export default function CategoryPageClient({ page }: { page: CategoryJobPage }) 
               <Prose html={page.conclusion_html} />
               <Link prefetch={false} href="/jobs"
                 className="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors">
-                Browse All Gulf Jobs <ArrowRight size={16} />
+                Browse all jobs <ArrowRight size={16} />
               </Link>
             </div>
           </section>

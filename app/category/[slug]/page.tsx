@@ -5,6 +5,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import CategoryPageClient from './client';
+import { SITE_URL } from '@/lib/site';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -126,13 +127,13 @@ export async function generateMetadata(
     title: page.meta_title,
     description: page.meta_description,
     alternates: {
-      canonical: `https://gulf.jobmeter.app/category/${page.slug}`,
+      canonical: `${SITE_URL}/category/${page.slug}`,
     },
     openGraph: {
       title: page.meta_title,
       description: page.meta_description,
-      url: `https://gulf.jobmeter.app/category/${page.slug}`,
-      siteName: 'Gulf JobMeter',
+      url: `${SITE_URL}/category/${page.slug}`,
+      siteName: 'JobMeter',
       type: 'article',
       modifiedTime: page.updated_at,
     },
@@ -167,49 +168,21 @@ function buildBreadcrumbSchema(page: CategoryJobPage) {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://gulf.jobmeter.app',
+        item: SITE_URL,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Categories',
-        item: 'https://gulf.jobmeter.app/category',
+        item: `${SITE_URL}/category`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: page.h1,
-        item: `https://gulf.jobmeter.app/category/${page.slug}`,
+        item: `${SITE_URL}/category/${page.slug}`,
       },
     ],
-  };
-}
-
-function buildJobPostingSchema(page: CategoryJobPage) {
-  // Only emit for role_in_location — gives Google a JobPosting signal
-  if (page.page_type !== 'role_in_location') return null;
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'JobPosting',
-    title: page.filter_role
-      ? page.filter_role.charAt(0).toUpperCase() + page.filter_role.slice(1)
-      : page.h1,
-    description: page.meta_description,
-    jobLocation: {
-      '@type': 'Place',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: page.filter_city ?? '',
-        addressCountry: page.filter_country ?? 'AE',
-      },
-    },
-    datePosted: page.updated_at.split('T')[0],
-    employmentType: 'FULL_TIME',
-    hiringOrganization: {
-      '@type': 'Organization',
-      name: 'Gulf JobMeter',
-      sameAs: 'https://gulf.jobmeter.app',
-    },
   };
 }
 
@@ -220,8 +193,6 @@ export default async function CategoryPage(
 ) {
   const page = await getPage(params.slug);
   if (!page) notFound();
-
-  const jobPostingSchema = buildJobPostingSchema(page);
 
   return (
     <>
@@ -236,14 +207,6 @@ export default async function CategoryPage(
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(buildFAQSchema(page.faq_json)),
-          }}
-        />
-      )}
-      {jobPostingSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jobPostingSchema),
           }}
         />
       )}

@@ -1,9 +1,7 @@
 // app/sitemap-category.xml/route.ts
-// The old version filtered website_country = 'gulf' and defaulted to
-// gulf.jobmeter.app, while /category itself filters 'nigeria' — so this
-// sitemap was returning zero URLs for the live site. The filter now matches
-// app/category/page.tsx.
-
+// Lists every published category page (jobs-in-location and role-in-location),
+// on the live host. The old version filtered website_country and defaulted to
+// gulf.jobmeter.app, so it returned zero URLs for the live site.
 import { SITE_URL, buildUrlset, errorResponse, fetchAllRows, getSitemapSupabase, xmlResponse } from '@/lib/sitemap';
 
 export const revalidate = 3600;
@@ -24,7 +22,6 @@ export async function GET() {
         .from('category_job_pages')
         .select('id, slug, updated_at')
         .eq('is_published', true)
-        .eq('website_country', 'nigeria')
         .order('id', { ascending: true })
         .range(from, to)
     );
