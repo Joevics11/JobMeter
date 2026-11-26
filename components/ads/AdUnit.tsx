@@ -22,6 +22,9 @@ interface AdUnitProps {
  *   - Never add the script inside this component.
  *   - Each placement on the same page MUST use a unique slot ID.
  */
+// AdSense DISABLED (2026-11-26): set to true to render ad units again.
+const ADSENSE_ENABLED = false;
+
 export default function AdUnit({
   slot,
   format = 'auto',
@@ -33,6 +36,7 @@ export default function AdUnit({
   const adRef = useRef<HTMLModElement>(null);
 
   useEffect(() => {
+    if (!ADSENSE_ENABLED) return;
     if (typeof window === 'undefined') return;
 
     const ins = adRef.current;
@@ -66,6 +70,8 @@ export default function AdUnit({
       return () => clearInterval(interval);
     }
   }, [slot]);
+
+  if (!ADSENSE_ENABLED) return null;
 
   return (
     <ins
