@@ -10,7 +10,8 @@ import {
   ChevronDown
 } from 'lucide-react';
 import { CategoryJobPage, SalaryRow, SkillRow, AgencyRow, LinkRow, FAQRow } from './page';
-import { getCountryDisplay } from '@/lib/countrySlugMap';
+import { getCountryDisplay, getCountrySlug } from '@/lib/countrySlugMap';
+import { FAMILY_BY_KEY } from '@/lib/locations/roleFamilies';
 
 const WORKER_URL = 'https://jobs-api.joevicspro.workers.dev/jobs';
 const JOBS_PER_PAGE = 20;
@@ -22,6 +23,7 @@ type RawJob = {
   title: string;
   company: { name: string; website?: string | null } | string;
   location: { city?: string; country?: string; state?: string; remote?: boolean } | string;
+  country?: string[] | null;
   salary_range: { min: number | null; max: number | null; currency?: string; period?: string } | null;
   employment_type: string;
   job_type: string;
@@ -40,6 +42,7 @@ type JobUI = {
   company: string; location: string; salary: string;
   type: string; sector: string; role_category: string; postedDate: string;
   isExpired: boolean;
+  href: string;
 };
 
 function isJobExpired(job: RawJob): boolean {
@@ -100,6 +103,11 @@ function formatRelativeDate(dateStr: string): string {
   } catch { return ''; }
 }
 
+function jobHref(j: RawJob): string {
+  const countryRaw = j.country?.[0] ?? (typeof j.location === 'object' ? j.location?.country : null);
+  return countryRaw ? `/jobs/${getCountrySlug(countryRaw)}/${j.slug}` : `/jobs/${j.slug}`;
+}
+
 function transformJob(j: RawJob): JobUI {
   const company = typeof j.company === 'string' ? j.company : j.company?.name ?? 'Unknown';
   let location = 'Location not specified';
@@ -118,6 +126,7 @@ function transformJob(j: RawJob): JobUI {
     sector: j.sector || '', role_category: j.role_category || '',
     postedDate: formatRelativeDate(j.posted_date || j.created_at),
     isExpired: isJobExpired(j),
+    href: jobHref(j),
   };
 }
 
@@ -333,7 +342,7 @@ function ExpiredBadge() {
 
 function JobCard({ job }: { job: JobUI }) {
   return (
-    <Link prefetch={false} href={`/jobs/${job.slug}`}
+    <Link prefetch={false} href={job.href}
       className={`group block rounded-xl border border-gray-100 bg-white p-4 shadow-sm hover:border-blue-200 hover:shadow-md transition-all duration-200 ${job.isExpired ? 'opacity-70' : ''}`}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
@@ -359,12 +368,12 @@ function JobCard({ job }: { job: JobUI }) {
   );
 }
 
-function RelatedJobsSection({ rawJobs, page, excludeIds }: {
-  rawJobs: RawJob[]; page: CategoryJobPage; excludeIds: Set<string>;
+function RelatedJobsSection({ rawJobs, page, excludeIds, override }: {
+  rawJobs: RawJob[]; page: CategoryJobPage; excludeIds: Set<string>; override?: RawJob[];
 }) {
   const related = useMemo(
-    () => buildRelatedJobs(rawJobs, page, excludeIds, RELATED_JOBS_LIMIT),
-    [rawJobs, page, excludeIds]
+    () => (override ? override.map(transformJob) : buildRelatedJobs(rawJobs, page, excludeIds, RELATED_JOBS_LIMIT)),
+    [rawJobs, page, excludeIds, override]
   );
 
   if (related.length === 0) return null;
@@ -381,16 +390,18 @@ function RelatedJobsSection({ rawJobs, page, excludeIds }: {
   );
 }
 
-function JobsWidget({ page, rawJobs, loading }: { page: CategoryJobPage; rawJobs: RawJob[]; loading: boolean }) {
+function JobsWidget({ page, rawJobs, loading, preMatched }: { page: CategoryJobPage; rawJobs: RawJob[]; loading: boolean; preMatched?: boolean }) {
   const [search, setSearch] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
 
   const allJobs = useMemo(() => {
-    const matched = rawJobs.filter((j) => matchesPage(j, page)).map(transformJob);
+    const matched = (preMatched ? rawJobs : rawJobs.filter((j) => matchesPage(j, page))).map(transformJob);
     // Active jobs first, then expired ones — never hide expired jobs outright,
     // just deprioritize them so the page stays populated over time.
     return [...matched].sort((a, b) => Number(a.isExpired) - Number(b.isExpired));
-  }, [rawJobs, page]);
+  }, [rawJobs, page, preMatched]);
+
+  const openCount = useMemo(() => allJobs.filter((j) => !j.isExpired).length, [allJobs]);
 
   const matchedIds = useMemo(() => new Set(allJobs.map((j) => j.id)), [allJobs]);
 
@@ -410,12 +421,17 @@ function JobsWidget({ page, rawJobs, loading }: { page: CategoryJobPage; rawJobs
       <div className="flex items-center justify-between mb-4">
         <h2 className="flex items-center gap-2 text-xl font-bold text-gray-900">
           <Briefcase size={20} className="text-blue-500" />
-          {loading ? 'Loading jobs…' : `${filtered.length} Live Jobs`}
+          {loading ? 'Loading jobs…' : `${filtered.length} jobs`}
         </h2>
         <span className="text-xs bg-green-50 text-green-600 px-2 py-1 rounded-full font-medium">
-          Updated daily
+          {openCount} open now
         </span>
       </div>
+      {openCount < allJobs.length && (
+        <p className="text-sm text-gray-500 -mt-2 mb-4">
+          Listings marked Expired are closed, but they are kept here so you can see what employers here hire for. Open roles are shown first.
+        </p>
+      )}
 
       <div className="relative mb-4">
         <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -522,11 +538,23 @@ function TableOfContents({ page }: { page: CategoryJobPage }) {
   );
 }
 
-export default function CategoryPageClient({ page }: { page: CategoryJobPage }) {
-  const [rawJobs, setRawJobs] = useState<RawJob[]>([]);
-  const [jobsLoading, setJobsLoading] = useState(true);
+export default function CategoryPageClient({
+  page,
+  initialJobs,
+  initialRelated,
+}: {
+  page: CategoryJobPage;
+  initialJobs?: RawJob[];
+  initialRelated?: RawJob[];
+}) {
+  // Server-matched pages arrive with their jobs already in the HTML. Older pages
+  // (no initialJobs) still load everything in the browser and filter there.
+  const preMatched = initialJobs !== undefined;
+  const [rawJobs, setRawJobs] = useState<RawJob[]>(initialJobs ?? []);
+  const [jobsLoading, setJobsLoading] = useState(!preMatched);
 
   useEffect(() => {
+    if (preMatched) return;
     let cancelled = false;
     fetch(WORKER_URL)
       .then((r) => r.json())
@@ -537,11 +565,11 @@ export default function CategoryPageClient({ page }: { page: CategoryJobPage }) 
       .catch(console.error)
       .finally(() => !cancelled && setJobsLoading(false));
     return () => { cancelled = true; };
-  }, []);
+  }, [preMatched]);
 
   const matchedIds = useMemo(
-    () => new Set(rawJobs.filter((j) => matchesPage(j, page)).map((j) => j.id)),
-    [rawJobs, page]
+    () => new Set((preMatched ? rawJobs : rawJobs.filter((j) => matchesPage(j, page))).map((j) => j.id)),
+    [rawJobs, page, preMatched]
   );
 
   return (
@@ -562,7 +590,7 @@ export default function CategoryPageClient({ page }: { page: CategoryJobPage }) 
         <header className="mb-8">
           <div className="flex flex-wrap items-center gap-2 text-sm text-blue-600 font-medium mb-3">
             <MapPin size={14} />
-            {page.filter_city ?? page.filter_country ?? 'Worldwide'}
+            {[page.filter_city, page.filter_state, page.filter_country].filter(Boolean).join(', ') || 'Worldwide'}
             {page.filter_sector && (
               <>
                 <span className="text-gray-300">·</span>
@@ -572,7 +600,7 @@ export default function CategoryPageClient({ page }: { page: CategoryJobPage }) 
             {page.filter_role && (
               <>
                 <span className="text-gray-300">·</span>
-                <Briefcase size={14} /> {page.filter_role}
+                <Briefcase size={14} /> {FAMILY_BY_KEY[page.filter_role]?.label ?? page.filter_role}
               </>
             )}
           </div>
@@ -581,7 +609,7 @@ export default function CategoryPageClient({ page }: { page: CategoryJobPage }) 
           </h1>
         </header>
 
-        <JobsWidget page={page} rawJobs={rawJobs} loading={jobsLoading} />
+        <JobsWidget page={page} rawJobs={rawJobs} loading={jobsLoading} preMatched={preMatched} />
         <TableOfContents page={page} />
         <Prose html={page.intro_html} />
 
@@ -728,7 +756,7 @@ export default function CategoryPageClient({ page }: { page: CategoryJobPage }) 
             <RelatedLinks title="Related Roles" links={page.related_roles_json ?? []} />
           </section>
         )}
-        <RelatedJobsSection rawJobs={rawJobs} page={page} excludeIds={matchedIds} />
+        <RelatedJobsSection rawJobs={rawJobs} page={page} excludeIds={matchedIds} override={initialRelated} />
       </div>
     </div>
   );

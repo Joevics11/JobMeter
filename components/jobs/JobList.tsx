@@ -1818,7 +1818,7 @@ if (filters.remote) {
                 </button>
               </div>
               <select
-                defaultValue={COUNTRIES.some((c) => c.name === detectedCountry) ? detectedCountry : 'Global'}
+                defaultValue={COUNTRIES.some((c) => c.name === detectedCountry) ? (detectedCountry ?? 'Global') : 'Global'}
                 id="country-popup-select"
                 className="w-full mt-4 px-4 py-3 rounded-xl border-2 font-medium text-sm focus:outline-none focus:border-blue-500 transition-colors"
                 style={{ backgroundColor: theme.colors.background.muted, borderColor: theme.colors.border.DEFAULT, color: theme.colors.text.primary }}

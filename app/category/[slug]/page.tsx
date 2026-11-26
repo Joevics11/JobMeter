@@ -6,6 +6,9 @@ import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import CategoryPageClient from './client';
 import { SITE_URL } from '@/lib/site';
+import { cache } from 'react';
+import { fetchLocationJobs, fetchRelatedJobs } from '@/lib/locations/fetchJobs';
+import { getCountrySlug } from '@/lib/countrySlugMap';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -45,6 +48,7 @@ export type CategoryJobPage = {
 
   // Worker filters
   filter_city: string | null;
+  filter_state: string | null;
   filter_country: string | null;
   filter_sector: string | null;
   filter_role: string | null;
@@ -103,6 +107,27 @@ async function getPage(slug: string): Promise<CategoryJobPage | null> {
   return data as CategoryJobPage;
 }
 
+// One load per request/render: the page row plus its server-matched jobs.
+// Pages that filter by sector keep the old in-browser matching (sector is not
+// part of the server match).
+const loadPage = cache(async (slug: string) => {
+  const page = await getPage(slug);
+  if (!page) return null;
+  if (page.filter_sector) return { page, jobs: undefined as any[] | undefined, related: undefined as any[] | undefined, activeCount: 0 };
+  const result = await fetchLocationJobs({
+    country: page.filter_country,
+    state: page.filter_state,
+    town: page.filter_city,
+    role: page.filter_role,
+  });
+  // Lookup failed: fall back to the old in-browser matching rather than
+  // rendering an empty (and noindexed) page.
+  if (!result) return { page, jobs: undefined as any[] | undefined, related: undefined as any[] | undefined, activeCount: 0 };
+  const { jobs, activeCount } = result;
+  const related = await fetchRelatedJobs(page.filter_country, new Set(jobs.map((j) => j.id)));
+  return { page, jobs, related, activeCount };
+});
+
 // ─── Static params ────────────────────────────────────────────────────────────
 
 export async function generateStaticParams() {
@@ -120,10 +145,13 @@ export async function generateStaticParams() {
 export async function generateMetadata(
   { params }: { params: { slug: string } }
 ): Promise<Metadata> {
-  const page = await getPage(params.slug);
-  if (!page) return { title: 'Not Found' };
+  const loaded = await loadPage(params.slug);
+  if (!loaded) return { title: 'Not Found' };
+  const { page, jobs } = loaded;
 
   return {
+    // A page with no matching jobs at all stays out of the index.
+    robots: jobs !== undefined && jobs.length === 0 ? { index: false, follow: true } : undefined,
     title: page.meta_title,
     description: page.meta_description,
     alternates: {
@@ -159,6 +187,32 @@ function buildFAQSchema(faqs: FAQRow[]) {
   };
 }
 
+function jobUrl(j: any): string {
+  const c = j.country?.[0];
+  return c ? `${SITE_URL}/jobs/${getCountrySlug(c)}/${j.slug}` : `${SITE_URL}/jobs/${j.slug}`;
+}
+
+// The page lists real jobs, so describe it as a list of them (each job has its
+// own page with its own JobPosting markup).
+function buildItemListSchema(page: CategoryJobPage, jobs: any[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: page.h1,
+    url: `${SITE_URL}/category/${page.slug}`,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: jobs.length,
+      itemListElement: jobs.slice(0, 20).map((j, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: jobUrl(j),
+        name: j.title,
+      })),
+    },
+  };
+}
+
 function buildBreadcrumbSchema(page: CategoryJobPage) {
   return {
     '@context': 'https://schema.org',
@@ -191,8 +245,9 @@ function buildBreadcrumbSchema(page: CategoryJobPage) {
 export default async function CategoryPage(
   { params }: { params: { slug: string } }
 ) {
-  const page = await getPage(params.slug);
-  if (!page) notFound();
+  const loaded = await loadPage(params.slug);
+  if (!loaded) notFound();
+  const { page, jobs, related } = loaded;
 
   return (
     <>
@@ -211,7 +266,14 @@ export default async function CategoryPage(
         />
       )}
 
-      <CategoryPageClient page={page} />
+      {jobs && jobs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildItemListSchema(page, jobs)) }}
+        />
+      )}
+
+      <CategoryPageClient page={page} initialJobs={jobs} initialRelated={related} />
     </>
   );
 }
