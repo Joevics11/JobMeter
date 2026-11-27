@@ -118,6 +118,61 @@ function buildFallbackJobText(job: any): string {
   return `Hiring: ${job.title}\nLocation: ${locationStr}\nCompany: ${companyName}`;
 }
 
+// ─── One-message digest ──────────────────────────────────────────────────────
+const NUM_EMOJI = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣'];
+
+function escapeMd(s: string): string {
+  return s.replace(/([_*`\[])/g, '\\$1');
+}
+
+function shortTitle(s: string, max = 30): string {
+  const t = s.replace(/[*_`\[\]]/g, '').trim();
+  return t.length > max ? t.slice(0, max - 1) + '…' : t;
+}
+
+// Title + location + up to 2 requirement bullets, so 3 jobs fit comfortably in one Telegram message.
+function compactJobBlock(job: any, index: number, maxBullets = 2): string {
+  const lines = formatJobMessage(job).split('\n').map((l) => l.trim()).filter(Boolean);
+  const rawTitle = (lines[0] || job.title || 'New job').replace(/^(💼|\d️⃣)\s*/, '').replace(/^\*+|\*+$/g, '');
+  const loc = lines.find((l) => l.startsWith('📍'));
+  const bullets = lines
+    .filter((l) => /^[•\-*]\s/.test(l))
+    .slice(0, maxBullets)
+    .map((b) => b.replace(/^[•\-*]\s*/, '').trim())
+    .map((b) => (b.length > 110 ? b.slice(0, 109) + '…' : b))
+    .map((b) => `• ${escapeMd(b)}`);
+  const out = [`${NUM_EMOJI[index] || `${index + 1}.`} *${escapeMd(rawTitle)}*`];
+  if (loc) out.push(`📍 ${escapeMd(loc.replace(/^📍\s*/, ''))}`);
+  out.push(...bullets);
+  return out.join('\n');
+}
+
+function buildDigestMessage(jobs: any[], nameStr: string, sector: string | null, showSetCountry: boolean) {
+  const header = `☀️ *Good morning${nameStr}!* Here's what's fresh${sector ? ` in *${escapeMd(sector)}*` : ''} today:`;
+  let bulletCount = 2;
+  let text = '';
+  for (; bulletCount >= 0; bulletCount--) {
+    text = [header, ...jobs.map((j, i) => compactJobBlock(j, i, bulletCount))].join('\n\n');
+    if (text.length <= 3800) break; // Telegram's limit is 4096
+  }
+  const keyboard = [
+    ...jobs.map((j, i) => [{ text: `${NUM_EMOJI[i] || i + 1} ${shortTitle(j.title || 'View job')}`, url: buildJobUrl(j) }]),
+    [{ text: '🔍 See more jobs', url: `https://t.me/JobMeter_Bot?start=browse` }],
+    ...(showSetCountry ? [[{ text: '📍 Set my country', callback_data: 'change_country' }]] : []),
+  ];
+  return { text, reply_markup: { inline_keyboard: keyboard } };
+}
+
+// Send as Markdown; if Telegram rejects the formatting, resend as plain text so the digest is never lost.
+async function sendDigestMessage(chatId: number, text: string, reply_markup: unknown): Promise<boolean> {
+  let r = await sendMessage(chatId, text, { disable_web_page_preview: true, reply_markup });
+  if (!r?.ok) {
+    const plain = text.replace(/\\([_*`\[])/g, '$1').replace(/\*/g, '');
+    r = await tgCall('sendMessage', { chat_id: chatId, text: plain, disable_web_page_preview: true, reply_markup });
+  }
+  return !!r?.ok;
+}
+
 const JOB_SELECT = 'id, title, slug, company, country, location, sector, role, social, posted_date';
 
 function roleOrFilter(roles: string[]): string {
@@ -270,30 +325,12 @@ serve(async (req) => {
         const rawName = (profileRow?.full_name || '').trim().split(/\s+/)[0] || (tgUser.telegram_first_name || '').trim();
         const nameStr = rawName ? ` ${rawName.replace(/([_*`\[])/g, '\\$1')}` : '';
 
-        await sendMessage(
-          tgUser.chat_id,
-          `☀️ *Good morning${nameStr}!* Here's what's fresh${brief ? ` in *${brief.sector}*` : ''} today:`
-        );
-
-        for (const job of jobs) {
-          await sendMessage(tgUser.chat_id, formatJobMessage(job), {
-            disable_web_page_preview: true,
-            reply_markup: { inline_keyboard: [[{ text: '✅ View & apply', url: buildJobUrl(job) }]] },
-          });
+        const digest = buildDigestMessage(jobs, nameStr, brief?.sector || null, !!brief && !brief.country);
+        const delivered = await sendDigestMessage(tgUser.chat_id, digest.text, digest.reply_markup);
+        if (!delivered) {
+          errorCount++;
+          continue; // not marked as sent, so a re-run the same day can retry
         }
-
-        const closingText = brief?.sector
-          ? `👀 ${rawName ? rawName.replace(/([_*`\[])/g, '\\$1') + ', m' : 'M'}ore *${brief.sector}* roles just dropped — see which ones fit you`
-          : `👀 ${rawName ? rawName.replace(/([_*`\[])/g, '\\$1') + ', m' : 'M'}ore roles just dropped that fit your profile — see which ones`;
-        await sendMessage(tgUser.chat_id, closingText, {
-          reply_markup: {
-            inline_keyboard: [
-              [{ text: '🔍 See my matches', url: `https://t.me/JobMeter_Bot?start=browse` }],
-              // Country not known yet → one tap to set it, so tomorrow's picks are filtered to where they work.
-              ...(brief && !brief.country ? [[{ text: '📍 Set my country', callback_data: 'change_country' }]] : []),
-            ],
-          },
-        });
 
         const newSeenIds = [...seenIds, ...jobs.map((j: any) => j.id)].slice(-30);
         await supabase
