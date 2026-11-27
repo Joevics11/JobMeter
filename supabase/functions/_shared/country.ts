@@ -72,23 +72,56 @@ export function canonicalCountry(input: string | null | undefined): string | nul
   return COUNTRY_ALIASES[t] || canonicalExact(t);
 }
 
-// One country per user: an explicit pick in preferred_locations wins; otherwise the country in
-// their JobMeter profile location ("Lagos, Nigeria" → Nigeria). null = unknown.
-export function resolveCountry(o: { cv_location?: string | null; preferred_locations?: string[] | null }): string | null {
+// One country per user, in this order:
+//  1. an explicit pick stored in preferred_locations (what the Telegram bot saves: "Nigeria", "Global"/"Remote")
+//  2. the country in their JobMeter profile location ("Lagos, Nigeria" -> Nigeria)
+//  3. the country in their CV location
+//  4. a Nigerian city/state written without the country ("Lagos", "Ogun State")
+// null = unknown (no filtering is applied for them).
+export function resolveCountry(o: {
+  profile_location?: string | null;
+  cv_location?: string | null;
+  preferred_locations?: string[] | null;
+}): string | null {
   const prefs = o.preferred_locations || [];
   for (let i = prefs.length - 1; i >= 0; i--) {
+    const raw = String(prefs[i] || '').trim().toLowerCase();
+    if (raw === 'remote') return GLOBAL_TAG;
     const c = canonicalExact(prefs[i]);
     if (c) return c;
   }
-  const parts = (o.cv_location || '').split(',').map((s) => s.trim()).filter(Boolean);
-  for (let i = parts.length - 1; i >= 0; i--) {
-    const c = canonicalCountry(parts[i]);
-    if (c) return c;
+  const profParts = (o.profile_location || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const cvParts = (o.cv_location || '').split(',').map((s) => s.trim()).filter(Boolean);
+  for (const parts of [profParts, cvParts]) {
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const c = canonicalCountry(parts[i]);
+      if (c) return c;
+    }
   }
-  for (const p of [...parts, ...prefs]) {
+  for (const p of [...profParts, ...cvParts, ...prefs]) {
     if (NIGERIA_HINTS.has(p.trim().toLowerCase().replace(/\s+state$/, ''))) return 'Nigeria';
   }
   return null;
+}
+
+// Loads everything resolveCountry needs for a user (profile + onboarding) and resolves it.
+// Pass `ob` when onboarding_data was already fetched with cv_location + preferred_locations.
+export async function loadUserCountry(
+  supabase: any,
+  userId: string,
+  ob?: { cv_location?: string | null; preferred_locations?: string[] | null } | null,
+): Promise<string | null> {
+  const [obRes, profRes] = await Promise.all([
+    ob
+      ? Promise.resolve({ data: ob })
+      : supabase.from('onboarding_data').select('cv_location, preferred_locations').eq('user_id', userId).maybeSingle(),
+    supabase.from('profiles').select('location').eq('id', userId).maybeSingle(),
+  ]);
+  return resolveCountry({
+    profile_location: profRes?.data?.location,
+    cv_location: obRes?.data?.cv_location,
+    preferred_locations: obRes?.data?.preferred_locations,
+  });
 }
 
 // Every jobs.country tag a user in `country` should see:

@@ -15,7 +15,7 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { countryOrFilter, resolveCountry } from '../_shared/country.ts';
+import { countryOrFilter, loadUserCountry } from '../_shared/country.ts';
 
 const SITE_URL = 'https://www.jobmeter.app';
 const RECENT_DAYS = 14;
@@ -167,16 +167,18 @@ async function getOnboardingBrief(supabase: any, userId: string): Promise<Onboar
   return {
     sector,
     targetRoles: Array.isArray(data.target_roles) ? data.target_roles : [],
-    country: resolveCountry({ cv_location: data.cv_location, preferred_locations: data.preferred_locations }),
+    country: await loadUserCountry(supabase, userId, data),
   };
 }
 
 // Role match first, then the user's sector, then related sectors — mirrors telegram-bot's browsing logic.
-async function fetchDigestJobs(supabase: any, brief: OnboardingBrief | null, seenIds: string[]) {
+async function fetchDigestJobs(supabase: any, brief: OnboardingBrief | null, seenIds: string[], userId: string) {
   const recentSinceISO = new Date(Date.now() - RECENT_DAYS * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
 
   if (!brief) {
-    return await queryCandidates(supabase, 'status.eq.active', seenIds, recentSinceISO, DIGEST_BATCH_SIZE);
+    // No sector yet: still respect the user's country (profile/CV/pick) when we know it.
+    const country = await loadUserCountry(supabase, userId);
+    return await queryCandidates(supabase, 'status.eq.active', seenIds, recentSinceISO, DIGEST_BATCH_SIZE, country);
   }
 
   const tiers: string[] = [];
@@ -253,7 +255,7 @@ serve(async (req) => {
         const brief = await getOnboardingBrief(supabase, tgUser.user_id);
 
         const seenIds: string[] = Array.isArray(tgUser.digest_seen_job_ids) ? tgUser.digest_seen_job_ids : [];
-        const jobs = await fetchDigestJobs(supabase, brief, seenIds);
+        const jobs = await fetchDigestJobs(supabase, brief, seenIds, tgUser.user_id);
 
         if (jobs.length === 0) {
           skippedNoJobs++;

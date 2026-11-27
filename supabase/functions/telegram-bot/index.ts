@@ -20,7 +20,7 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { GLOBAL_TAG, acceptedTags, canonicalCountry, countryOrFilter, resolveCountry } from '../_shared/country.ts';
+import { GLOBAL_TAG, acceptedTags, canonicalCountry, countryOrFilter, loadUserCountry } from '../_shared/country.ts';
 
 const SITE_URL = 'https://www.jobmeter.app';
 const RECENT_DAYS = 14; // "recent" jobs window for browsing/digest
@@ -407,7 +407,7 @@ async function getOnboardingBrief(supabase: any, userId: string): Promise<Onboar
   return {
     sector,
     targetRoles: Array.isArray(data.target_roles) ? data.target_roles : [],
-    country: resolveCountry({ cv_location: data.cv_location, preferred_locations: data.preferred_locations }),
+    country: await loadUserCountry(supabase, userId, data),
   };
 }
 
@@ -529,13 +529,7 @@ async function browseJobs(supabase: any, chatId: number, userId: string, tgUser?
 // globally-remote-friendly markets (US/UK), then any remaining remote job.
 
 async function getUserCountryOnly(supabase: any, userId: string): Promise<string | null> {
-  const { data } = await supabase
-    .from('onboarding_data')
-    .select('cv_location, preferred_locations')
-    .eq('user_id', userId)
-    .maybeSingle();
-  if (!data) return null;
-  return resolveCountry({ cv_location: data.cv_location, preferred_locations: data.preferred_locations });
+  return await loadUserCountry(supabase, userId);
 }
 
 async function queryRemoteCandidates(supabase: any, countryOrFilter: string | null, excludeIds: string[], recentSinceISO: string, fetchSize: number) {
@@ -673,12 +667,7 @@ async function handleLoginPassword(
   await linkAccount(supabase, chatId, data.user.id);
 
   // Existing JobMeter users usually already have a country on their profile — use it, don't re-ask.
-  const { data: ob } = await supabase
-    .from('onboarding_data')
-    .select('cv_location, preferred_locations')
-    .eq('user_id', data.user.id)
-    .maybeSingle();
-  const profileCountry = ob ? resolveCountry({ cv_location: ob.cv_location, preferred_locations: ob.preferred_locations }) : null;
+  const profileCountry = await loadUserCountry(supabase, data.user.id);
 
   if (profileCountry) {
     await sendMessage(
