@@ -20,7 +20,7 @@ export const ROLE_FAMILIES: RoleFamily[] = [
   { key: 'nursing', label: 'Nursing', noun: 'nursing jobs', include: 'nurse|nursing|midwife', exclude: 'nursery' },
   { key: 'teaching', label: 'Teaching', noun: 'teaching jobs', include: 'teacher|teaching|lecturer|tutor|instructor' },
   { key: 'accounting', label: 'Accounting', noun: 'accounting jobs', include: 'accountant|accounting|bookkeep' },
-  { key: 'sales', label: 'Sales', noun: 'sales jobs', include: 'sales', exclude: 'manager|head of sales|engineer' },
+  { key: 'sales', label: 'Sales representative', noun: 'sales representative jobs', include: 'sales', exclude: 'manager|head of sales|engineer' },
   { key: 'sales-manager', label: 'Sales manager', noun: 'sales manager jobs', include: 'sales manager|head of sales' },
   { key: 'customer-service', label: 'Customer service', noun: 'customer service jobs', include: 'customer service|customer care|customer support|call cent|helpdesk|help desk', exclude: 'manager' },
   { key: 'marketing', label: 'Marketing', noun: 'marketing jobs', include: 'marketing', exclude: 'manager' },
