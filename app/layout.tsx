@@ -113,7 +113,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* AdSense DISABLED (2026-11-26): <meta name="google-adsense-account" content="ca-pub-1119289641389825" /> */}
+        <meta name="google-adsense-account" content="ca-pub-1119289641389825" />
         <meta name="monetag" content="4b1183cf39f1445fa33423f15417cc21" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

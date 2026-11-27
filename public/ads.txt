@@ -1,2 +1,1 @@
-# AdSense DISABLED (2026-11-26) - uncomment the line below to re-enable
-# google.com, pub-1119289641389825, DIRECT, f08c47fec0942fa0
+google.com, pub-1119289641389825, DIRECT, f08c47fec0942fa0
