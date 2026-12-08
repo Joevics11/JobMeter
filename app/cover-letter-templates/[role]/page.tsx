@@ -16,9 +16,8 @@ export async function generateStaticParams() {
 
 export const revalidate = 3600;
 
-export async function generateMetadata(
-  { params }: { params: { role: string } }
-): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ role: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const page = await getCoverLetterRolePage(params.role);
   if (!page) return { title: 'Not Found' };
 
@@ -73,9 +72,8 @@ function buildSchema(page: NonNullable<Awaited<ReturnType<typeof getCoverLetterR
   return schemas;
 }
 
-export default async function CoverLetterRolePage(
-  { params }: { params: { role: string } }
-) {
+export default async function CoverLetterRolePage(props: { params: Promise<{ role: string }> }) {
+  const params = await props.params;
   const page = await getCoverLetterRolePage(params.role);
   if (!page) notFound();
 

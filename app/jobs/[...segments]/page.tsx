@@ -119,11 +119,12 @@ const getRelatedJobs = cache(async (currentJob: any) => {
 });
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
-export async function generateMetadata({
-  params,
-}: {
-  params: { segments?: string[] };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ segments?: string[] }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const { slug } = parseSegments(params.segments);
 
   // /jobs listing page
@@ -197,11 +198,12 @@ export async function generateMetadata({
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
-export default async function JobPage({
-  params,
-}: {
-  params: { segments?: string[] };
-}) {
+export default async function JobPage(
+  props: {
+    params: Promise<{ segments?: string[] }>;
+  }
+) {
+  const params = await props.params;
   const { slug } = parseSegments(params.segments);
 
   // /jobs — show the job listing page

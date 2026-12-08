@@ -9,7 +9,7 @@ import AdUnit from '@/components/ads/AdUnit';
 import CompanyLogoPlaceholder from '@/components/company/CompanyLogoPlaceholder';
 
 interface Props {
-  searchParams?: { [key: string]: string | string[] | undefined };
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
@@ -104,7 +104,8 @@ async function getIndustries(): Promise<string[]> {
 // listing within an hour instead of staying cached indefinitely.
 export const revalidate = 3600;
 
-export default async function CompanyDirectoryPage({ searchParams }: Props) {
+export default async function CompanyDirectoryPage(props: Props) {
+  const searchParams = await props.searchParams;
   const companyName = searchParams?.name;
 
   // Handle ?name= redirect

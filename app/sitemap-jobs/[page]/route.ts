@@ -33,7 +33,8 @@ function buildJobUrl(job: { slug: string; country: string[] | null; created_at: 
   return `${SITE_URL}/jobs/${job.slug}`;
 }
 
-export async function GET(_request: Request, { params }: { params: { page: string } }) {
+export async function GET(_request: Request, props: { params: Promise<{ page: string }> }) {
+  const params = await props.params;
   // The index links to "/sitemap-jobs/3.xml", so the param arrives as "3.xml".
   const page = Number(params.page.replace(/\.xml$/i, ''));
   if (!Number.isInteger(page) || page < 1) {

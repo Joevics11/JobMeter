@@ -9,7 +9,8 @@ const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
 // Hide/restore an applicant, or set their status (viewed / shortlisted / not selected).
 // Never deletes the underlying application row, so this is always reversible.
-export async function PATCH(req: NextRequest, { params }: { params: { applicationId: string } }) {
+export async function PATCH(req: NextRequest, props: { params: Promise<{ applicationId: string }> }) {
+  const params = await props.params;
   try {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const applicationId = params.applicationId;
@@ -67,7 +68,8 @@ export async function PATCH(req: NextRequest, { params }: { params: { applicatio
   }
 }
 
-export async function GET(req: NextRequest, { params }: { params: { applicationId: string } }) {
+export async function GET(req: NextRequest, props: { params: Promise<{ applicationId: string }> }) {
+  const params = await props.params;
   try {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const userId = await getAuthedUserId(req);

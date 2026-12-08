@@ -17,11 +17,12 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function BuildPage({
-  searchParams,
-}: {
-  searchParams: { role?: string; start?: string; historyId?: string };
-}) {
+export default async function BuildPage(
+  props: {
+    searchParams: Promise<{ role?: string; start?: string; historyId?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const roleSlug = searchParams.role || '';
   const start = searchParams.start || 'blank';
   const historyId = searchParams.historyId || '';

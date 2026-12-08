@@ -21,7 +21,8 @@ export async function generateStaticParams() {
   return pages.map((p) => ({ role: p.role_slug, country: p.country_slug }));
 }
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await props.params;
   const page = await getSalaryPage(params.role, params.country);
   if (!page) return { title: 'Not Found | JobMeter', robots: { index: false, follow: false } };
 
@@ -46,7 +47,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 
-export default async function SalaryPage({ params }: { params: Params }) {
+export default async function SalaryPage(props: { params: Promise<Params> }) {
+  const params = await props.params;
   const role = ROLE_BY_SLUG[params.role];
   const country = COUNTRY_BY_SLUG[params.country];
   if (!role || !country) notFound();

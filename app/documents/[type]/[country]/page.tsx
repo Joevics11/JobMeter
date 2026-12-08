@@ -48,11 +48,12 @@ function resolveDocCountry(code: string): DocumentCountryDef {
 }
 
 // ── Metadata ──────────────────────────────────────────────────────
-export async function generateMetadata({
-  params,
-}: {
-  params: { type: string; country: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ type: string; country: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const template = await getDocumentTemplate(params.type, params.country);
   if (!template) return { title: 'Document Not Found | JobMeter' };
 
@@ -104,11 +105,12 @@ function TemplateSchema({
   );
 }
 
-export default async function TemplateDocumentPage({
-  params,
-}: {
-  params: { type: string; country: string };
-}) {
+export default async function TemplateDocumentPage(
+  props: {
+    params: Promise<{ type: string; country: string }>;
+  }
+) {
+  const params = await props.params;
   // Supabase decides existence now, not the fixed DOCUMENT_TYPES list.
   const template = await getDocumentTemplate(params.type, params.country);
   if (!template) notFound();

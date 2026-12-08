@@ -156,11 +156,12 @@ async function fetchSimilarCompanies(company: Company): Promise<RelatedCompany[]
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ slug: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const company = await getCompany(params.slug);
   if (!company) return { title: 'Company Not Found | JobMeter' };
 
@@ -220,11 +221,12 @@ export async function generateStaticParams() {
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
-export default async function CompanyProfilePage({
-  params,
-}: {
-  params: { slug: string };
-}) {
+export default async function CompanyProfilePage(
+  props: {
+    params: Promise<{ slug: string }>;
+  }
+) {
+  const params = await props.params;
   const company = await getCompany(params.slug);
   if (!company) notFound();
 

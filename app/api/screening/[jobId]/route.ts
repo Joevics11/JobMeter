@@ -42,10 +42,8 @@ async function findMatchingRoleGroup(
   return null;
 }
 
-export async function GET(
-  req: NextRequest,
-  { params }: { params: { jobId: string } }
-) {
+export async function GET(req: NextRequest, props: { params: Promise<{ jobId: string }> }) {
+  const params = await props.params;
   try {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const { jobId } = params;

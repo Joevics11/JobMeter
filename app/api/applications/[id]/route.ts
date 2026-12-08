@@ -7,7 +7,8 @@ const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
 // Withdraw an application. Only the applicant who submitted it can do this, and it removes the
 // application (the recruiter no longer sees it). The applicant can apply again afterwards.
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     const userId = await getAuthedUserId(req);
     if (!userId) {

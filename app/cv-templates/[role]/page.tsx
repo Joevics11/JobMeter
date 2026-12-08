@@ -19,9 +19,8 @@ export async function generateStaticParams() {
 // force an immediate refresh if needed.
 export const revalidate = 3600;
 
-export async function generateMetadata(
-  { params }: { params: { role: string } }
-): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ role: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const page = await getRolePage('cv', params.role);
   if (!page) return { title: 'Not Found' };
 
@@ -76,9 +75,8 @@ function buildSchema(page: NonNullable<Awaited<ReturnType<typeof getRolePage>>>,
   return schemas;
 }
 
-export default async function CVRolePage(
-  { params }: { params: { role: string } }
-) {
+export default async function CVRolePage(props: { params: Promise<{ role: string }> }) {
+  const params = await props.params;
   const page = await getRolePage('cv', params.role);
   if (!page) notFound();
 
