@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-// Runs on Vercel's Edge runtime rather than a Node serverless function —
-// cheaper and faster for a simple "lookup + redirect" with no rendering.
-export const runtime = 'edge';
+// Simple "lookup + redirect" with no rendering. Uses the default (Node) runtime
+// so it works with the Cloudflare adapter, which does not support the edge runtime.
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;

@@ -5,7 +5,7 @@ import { handleSuccessfulPayment } from '@/lib/services/paymentService';
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
-// Runs daily via Vercel Cron (see vercel.json). Catches the case where
+// Runs daily via an external cron trigger (cron-job.org), not vercel.json. Catches the case where
 // Paystack successfully charged someone but our webhook never processed
 // it — a deploy happening mid-request, a transient network blip, etc.
 // handleSuccessfulPayment is idempotent (checked by reference), so it's
