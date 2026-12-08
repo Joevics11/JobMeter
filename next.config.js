@@ -47,6 +47,11 @@ const nextConfig = {
     '@radix-ui/react-slot',
     'cmdk',
   ],
+  // Path-by-path migration: when ASSET_PREFIX is set at build time (e.g.
+  // https://cf-assets.jobmeter.app), JS/CSS/fonts load from the Cloudflare Worker's
+  // assets host so they never collide with the Vercel build's /_next/static files.
+  // Leave unset for staging (workers.dev) and for the final full cutover.
+  assetPrefix: process.env.ASSET_PREFIX || undefined,
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error', 'warn'] } : false,
   },
